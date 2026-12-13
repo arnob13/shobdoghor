@@ -45,6 +45,7 @@ progress{width:100%;height:10px;accent-color:#ffb02e}
 .bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(min-width:900px){main[data-page=learn],main[data-page=weak]{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 14px}main[data-page]>select,main[data-page]>button.main{grid-column:1/-1}}
+#auth.avatar{width:46px;height:46px;padding:0;border-radius:50%;overflow:hidden;font-weight:700;font-size:20px}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -1062,8 +1063,16 @@ q={x,text:blank?x.ex.replace(re,'_____'):`What does "${x.w}" mean?`,key:blank?'w
 q.opts=mix([x,...mix(all().filter(y=>y.w!==x.w&&y.en!==x.en)).slice(0,3)])}
 const ICONS=['🌱','💬','🧠','🔄','🔍','❤️','⏳','🎁','⭐'];
 function tiles(q){q=q.trim().toLowerCase();const W=all(),us=[...new Set(W.map(x=>x.u))].map((u,i)=>({u,i}));let l=q?us.filter(o=>o.u.toLowerCase().includes(q)||W.some(x=>x.u===o.u&&x.w.toLowerCase().includes(q))):us;const more=false;return l.map(o=>{const ws=W.filter(x=>x.u===o.u),n=ws.filter(x=>S.p[x.w]).length;return`<button data-unit="${esc(o.u)}"><span>${ICONS[o.i%ICONS.length]}</span><b>${esc(o.u)}</b><br><small class="mut">${n}/${ws.length} started</small></button>`}).join('')+(more?`<p class="mut">Showing 12 of ${us.length} units. Search to find the rest.</p>`:'')||'<p class="mut">No match.</p>'}
+function avatar(b){
+const who=user?user.email||user.displayName||'account':'',key=user?who+'|'+(user.photoURL||''):'out';
+if(b.dataset.key===key)return;b.dataset.key=key;
+b.className=user?'avatar':'main';b.title=user?who+' (tap to sign out)':'';b.setAttribute('aria-label',user?'Account: '+who+'. Sign out':'Sign in with Google');
+if(!user){b.textContent='Sign in with Google';return}
+const letter=(user.displayName||who)[0].toUpperCase();
+if(!user.photoURL){b.textContent=letter;return}
+const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.onerror=()=>b.textContent=letter;i.src=user.photoURL;b.replaceChildren(i)}
 function paint(){if(S.theme)document.documentElement.dataset.mode=S.theme;$('theme').textContent=isDark()?'☀️ Light':'🌙 Dark';
-$('need').hidden=!!user;$('auth').textContent=user?'Sign out':'Sign in with Google';$('sync').textContent=[user?user.email||user.displayName:'',syncMsg].filter(Boolean).join(' · ')}
+$('need').hidden=!!user;avatar($('auth'));$('sync').textContent=[user?user.email||user.displayName:'',syncMsg].filter(Boolean).join(' · ')}
 function render(){paint();app.dataset.page=page;document.querySelector('footer').hidden=page!=='home';
 $('nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-go="${k}" class="${k===page?'on':''}">${v}</button>`).join('');
 let h='';
@@ -1143,7 +1152,7 @@ fb.onAuthStateChanged(fb.auth,u=>{user=u;synced=false;syncMsg=u?'Syncing…':'';
 document.addEventListener('click',e=>{if(!e.target.closest('[data-auth]'))return;
 if(!FIREBASE_CONFIG)return note('Login is not set up yet: add your Firebase config in the file.');
 if(!fb)return note('Still connecting, try again in a moment.');
-if(user)return fb.signOut(fb.auth);
+if(user){if(confirm('Sign out of '+(user.email||'this account')+'?'))fb.signOut(fb.auth);return}
 fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()).catch(x=>note('Sign-in failed: '+(x.code||x.message)))});
 initCloud();
 render();
