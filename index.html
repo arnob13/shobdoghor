@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shobdoghor</title>
+<meta name="claude:search" content="Shobdoghor is an English vocabulary trainer with Bangla meanings. Learners study short units, flip flashcards with spaced repetition, take quizzes, review weak words and add their own words. Also a flashcard app or vocabulary builder.">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#12302f;--mut:#55706f;--line:#d4e5e3;--ac:#17696a;--acink:#fff;--ok:#23824a;--bad:#c2413b;--shadow:0 8px 24px #0d3b3c18}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#0c1718;--card:#142526;--ink:#e6f4f2;--mut:#98b8b6;--line:#274243;--ac:#58c4c2;--acink:#062021;--ok:#6fd695;--bad:#ff8f86;--shadow:0 8px 24px #0006;color-scheme:dark}}
+:root[data-mode=dark]{--bg:#0c1718;--card:#142526;--ink:#e6f4f2;--mut:#98b8b6;--line:#274243;--ac:#58c4c2;--acink:#062021;--ok:#6fd695;--bad:#ff8f86;--shadow:0 8px 24px #0006;color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Hind Siliguri',system-ui,sans-serif}
+.wrap{width:100%;padding:16px clamp(16px,3vw,48px)}
+.top{flex-wrap:wrap;gap:8px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.dua,.shahada{text-align:center;border:2px solid #d4a53a;border-radius:20px;padding:16px;background:var(--card);box-shadow:var(--shadow);font-family:'Hind Siliguri',Georgia,serif}
+.dua{margin-top:12px}.dua b{display:block;font-size:24px;letter-spacing:1px;color:var(--ac)}
+.shahada{margin-bottom:14px}.shahada .ar{font:32px/2 Amiri,'Noto Naskh Arabic',serif;color:var(--ac)}.shahada p{margin:4px 0;font-size:19px;font-style:italic}
+h1{margin:0;font-size:30px;color:var(--ac)}h2{font-size:20px;margin:6px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}nav button{border-radius:99px;padding:6px 13px;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:9px 14px}
+button{cursor:pointer;transition:transform .15s,border-color .15s}button:hover{transform:translateY(-2px);border-color:var(--ac)}button:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button.on,button.main{background:var(--ac);color:var(--acink);border-color:var(--ac);font-weight:700}
+input,textarea,select{width:100%;margin-bottom:10px}
+main{animation:up .3s}@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero{background:linear-gradient(135deg,#17696a,#0f4a4c);color:#fff;border:0}
+.stats{display:flex;gap:8px;margin:12px 0;text-align:center}.stats div{flex:1;background:#ffffff26;border-radius:14px;padding:8px}.stats b{display:block;font-size:24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px}.tiles button{text-align:left;padding:14px}.tiles span{font-size:30px;display:block}
+.word{font-size:34px;font-weight:700;color:var(--ac)}.mut{color:var(--mut)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+progress{width:100%;height:10px;accent-color:#ffb02e}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.right{border-color:var(--ok);box-shadow:inset 0 0 0 2px var(--ok)}.wrong{border-color:var(--bad);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.scene{perspective:900px;margin-bottom:14px;touch-action:pan-y}
+.flipper{display:grid;transform-style:preserve-3d;transition:transform .5s}.flipper.turned{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0;min-height:300px;text-align:center}.back{transform:rotateY(180deg)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}.match button{min-height:62px}.match .sel{background:var(--ac);color:var(--acink)}.match .gone{opacity:.25;pointer-events:none}
+.bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(min-width:900px){main[data-page=learn],main[data-page=weak]{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 14px}main[data-page]>select,main[data-page]>button.main{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Shobdoghor</h1><div class="acts"><button id="auth" data-auth="1" class="main"></button><button id="theme"></button></div></div>
+<div id="need" style="text-align:right;font-weight:700;color:var(--ac)">🔒 Progress save রাখতে Sign in করতে হবে</div>
+<div class="mut" id="sync" role="status"></div>
+<div class="mut">Learn, recall, test</div>
+<nav id="nav"></nav>
+<main id="app"></main>
+<footer><div class="dua">🤲 Please pray to Allah Subhanahu wa Ta'ala for<b>MAHATHIR MAHMUD</b><span class="mut">EEE, RUET</span></div></footer>
+</div>
+<script>
+// word | pronunciation | Bangla | English | example | memory tip
+const UNITS={
+"Unit 1: benevolent to obsolete":`benevolent|বেনেভোলেন্ট|পরোপকারী|kind and eager to help|The benevolent shopkeeper fed the flood victims.|bene = good
+malevolent|ম্যালেভোলেন্ট|অনিষ্টকামী|wishing harm to others|He gave his rival a malevolent smile.|mal = bad
+benign|বিনাইন|নিরীহ, ক্ষতিকর নয়|gentle or harmless|The doctor said the lump was benign.|starts like bene (good)
+malicious|ম্যালিশাস|বিদ্বেষপূর্ণ|intending to hurt|Someone spread a malicious rumor about her.|mal = bad
+benefactor|বেনিফ্যাক্টর|উপকারকারী, দাতা|a person who gives help or money|An unknown benefactor paid his tuition.|bene (good) + fact (do)
+loquacious|লোকোয়েশাস|বাচাল|very talkative|My loquacious uncle talked through the whole film.|loqu = speak
+taciturn|ট্যাসিটার্ন|স্বল্পভাষী|saying very little|The taciturn driver only nodded.|tacit = silent
+eloquent|এলোকোয়েন্ট|বাগ্মী|speaking with skill and force|Her eloquent speech moved the audience.|e (out) + loqu (speak)
+verbose|ভার্বোস|শব্দবহুল|using more words than needed|The verbose report could fit on one page.|verb = word
+candid|ক্যান্ডিড|অকপট|honest and direct|Give me your candid opinion.|a candid photo is not posed
+diligent|ডিলিজেন্ট|পরিশ্রমী|careful and hardworking|A diligent student revises every day.|DILIGENT: Does It Late Into the night
+frugal|ফ্রুগাল|মিতব্যয়ী|careful with money|His frugal habits helped him buy land.|frugal people look for the free option
+arrogant|অ্যারোগ্যান্ট|অহংকারী|feeling superior to others|The arrogant player refused advice.|arrogate = to claim without right
+gregarious|গ্রিগেরিয়াস|মিশুক|enjoying company|She is gregarious and joins every club.|greg = flock, group
+obstinate|অবস্টিনেট|একগুঁয়ে|refusing to change one's mind|The obstinate child would not eat.|ob (against) + stin (stand)
+mitigate|মিটিগেট|লাঘব করা|to make less severe|Trees help mitigate the summer heat.|MITigate sounds like "make it" milder
+exacerbate|এগজ্যাসারবেট|আরও খারাপ করা|to make worse|Scratching will exacerbate the rash.|acer = sharp, so it makes pain sharper
+ephemeral|এফেমেরাল|ক্ষণস্থায়ী|lasting a very short time|Fame on the internet is often ephemeral.|a mayfly belongs to the order Ephemeroptera and lives briefly
+augment|অগমেন্ট|বৃদ্ধি করা|to increase|He tutors at night to augment his income.|aug = increase
+obsolete|অবসোলিট|অচল, সেকেলে|no longer in use|Typewriters are nearly obsolete.|OBSOLete = Old, Out, no longer SOLd`,
+"Unit 2: deceive to lavish":`deceive|ডিসিভ|প্রতারণা করা|to make someone believe something false|Fake offers deceive many buyers.|de- often signals something going wrong
+credible|ক্রেডিবল|বিশ্বাসযোগ্য|able to be believed|We need a credible source for this news.|cred = believe
+incredulous|ইনক্রেডিউলাস|অবিশ্বাসী, সন্দিহান|unwilling to believe|She looked incredulous when she heard the price.|in (not) + cred (believe)
+veracity|ভেরাসিটি|সত্যতা|truthfulness|The judge questioned the veracity of the story.|ver = true
+fabricate|ফ্যাব্রিকেট|বানিয়ে বলা|to invent something false|He tried to fabricate an excuse.|a fabric is made, and so is this story
+elated|ইলেটেড|উল্লসিত|extremely happy|He was elated to pass the exam.|elated sounds like lifted
+apathy|অ্যাপাথি|উদাসীনতা|lack of interest or feeling|Voter apathy worried the leaders.|a (without) + path (feeling)
+empathy|এমপ্যাথি|সহমর্মিতা|understanding how another feels|A good nurse shows empathy.|em (in) + path (feeling)
+anxious|অ্যাংশাস|উদ্বিগ্ন|worried about what may happen|She felt anxious before the interview.|anxious and anxiety go together
+serene|সিরিন|প্রশান্ত|calm and peaceful|The village pond looked serene at dawn.|serene scene
+chronic|ক্রনিক|দীর্ঘস্থায়ী|lasting a long time|The city has a chronic traffic problem.|chron = time
+contemporary|কনটেম্পরারি|সমসাময়িক|belonging to the same time or to now|The museum shows contemporary art.|con (together) + tempor (time)
+precede|প্রিসিড|আগে ঘটা|to come before|Dark clouds often precede a storm.|pre = before
+perennial|পেরেনিয়াল|চিরস্থায়ী, বারবার ফিরে আসা|lasting or returning for many years|Flooding is a perennial challenge here.|per (through) + enn (year)
+imminent|ইমিনেন্ট|আসন্ন|about to happen|The black sky showed that rain was imminent.|imminent: in a minute
+generous|জেনারাস|উদার|willing to give|My generous aunt shares everything.|generous people generate smiles
+avarice|অ্যাভারিস|অর্থলোভ|extreme greed for money|His avarice cost him his friends.|avar = to crave
+bestow|বিস্টো|প্রদান করা|to give an honor or gift|The college will bestow a medal on her.|bestow the best
+hoard|হোর্ড|মজুত করা|to collect and hide away|Traders who hoard rice raise prices.|a hoard is a hidden heap
+lavish|ল্যাভিশ|অঢেল, জাঁকজমকপূর্ণ|very generous or costly|They held a lavish wedding feast.|lavish: lots and lots`,
+"Unit 3: abate to astute":`abate|অ্যাবেট|কমে যাওয়া|to become weaker|We waited for the storm to abate.|a bait taken away, and the fish lose interest
+aberration|অ্যাবারেশন|ব্যতিক্রম, বিচ্যুতি|something unusual that departs from normal|One low score was an aberration in her record.|ab (away) + err (wander)
+abstain|অ্যাবস্টেইন|বিরত থাকা|to choose not to do something|Two members chose to abstain from voting.|abs (away) + tain (hold)
+acumen|অ্যাকিউমেন|তীক্ষ্ণ বুদ্ধি|skill in making quick, good judgments|Her business acumen saved the shop.|acu = sharp
+admonish|অ্যাডমনিশ|ভর্ৎসনা করা, সতর্ক করা|to warn or gently scold|The teacher had to admonish the noisy class.|mon = warn
+adversity|অ্যাডভার্সিটি|দুর্দিন, প্রতিকূলতা|a difficult situation|He stayed hopeful in adversity.|adverse means against you
+aesthetic|এস্থেটিক|নান্দনিক|concerned with beauty|The garden has great aesthetic appeal.|think of art and beauty
+affable|অ্যাফেবল|অমায়িক|friendly and easy to talk to|The affable clerk helped everyone.|af (to) + fa (speak): easy to speak to
+alleviate|অ্যালিভিয়েট|উপশম করা|to make pain or trouble less|This medicine will alleviate the pain.|lev = light, so make lighter
+aloof|অ্যালুফ|নির্লিপ্ত, দূরে থাকা|distant and not friendly|He stood aloof from the crowd.|aloof stays all off by himself
+ambiguous|অ্যামবিগিউয়াস|দ্ব্যর্থক|having more than one meaning|His ambiguous reply confused us.|ambi = both
+ameliorate|অ্যামিলিওরেট|উন্নতি করা|to make something better|New drains will ameliorate the problem.|melior = better
+amiable|এইমিয়েবল|সদালাপী|pleasant and friendly|Our amiable neighbor always smiles.|ami = friend
+anomaly|অ্যানোমালি|অস্বাভাবিকতা|something that does not fit the pattern|Snow here would be an anomaly.|an (not) + omal (even, regular)
+antipathy|অ্যান্টিপ্যাথি|বিরাগ|a strong dislike|She has an antipathy to loud music.|anti (against) + path (feeling)
+arbitrary|আরবিট্রারি|খেয়ালখুশিমতো|based on whim, not reason|The fine seemed completely arbitrary.|an arbiter deciding just as he likes
+arduous|আরজুয়াস|শ্রমসাধ্য|very hard and tiring|The climb was long and arduous.|arduous sounds like "hard for us"
+articulate|আর্টিকুলেট|সুস্পষ্টভাষী|able to express ideas clearly|She is an articulate speaker.|each article of speech is clear
+ascetic|অ্যাসেটিক|কৃচ্ছ্রসাধক|living without comforts|The monk led an ascetic life.|a monk's ascetic life has few assets
+astute|অ্যাস্টিউট|চতুর, বিচক্ষণ|quick to understand and use a situation|An astute buyer checks the details.|astute sounds like "a smart student"`,
+"Unit 4: audacious to cursory":`audacious|অডেশাস|দুঃসাহসী|very bold and daring|They made an audacious plan.|aud = dare
+austere|অস্টিয়ার|অনাড়ম্বর, কঠোর|plain and without luxury|The room was small and austere.|austerity means cutting comforts
+banal|বানাল|গতানুগতিক|dull because it is too common|The film had a banal ending.|banal and boring both start with b
+belligerent|বেলিজারেন্ট|যুদ্ধংদেহী|eager to fight|The man became belligerent and shouted.|bell = war
+bolster|বোলস্টার|জোরদার করা|to support or strengthen|Good marks will bolster your confidence.|a bolster pillow supports you
+brevity|ব্রেভিটি|সংক্ষিপ্ততা|shortness|The audience liked the brevity of his speech.|brev = short
+cajole|কাজোল|তোষামোদ করে রাজি করানো|to persuade by sweet talk|She tried to cajole her father into a trip.|কাজল-মাখা মিষ্টি কথায় রাজি করানো
+capricious|ক্যাপ্রিশাস|খামখেয়ালি|changing suddenly without reason|The capricious weather ruined our picnic.|a caprice is a sudden whim
+censure|সেনশার|তীব্র নিন্দা করা|to criticize formally|The council voted to censure the member.|censure sounds like censor: both disapprove
+coerce|কোয়ার্স|জোর করে বাধ্য করা|to force by threats|No one can coerce you to sign.|coerce = co + force
+cogent|কোজেন্ট|জোরালো, যুক্তিপূর্ণ|clear and convincing|He gave a cogent argument.|cogent convinces
+complacent|কমপ্লেসেন্ট|আত্মতুষ্ট|too satisfied to try harder|One win should not make us complacent.|plac = please: pleased with oneself
+concise|কনসাইস|সংক্ষিপ্ত ও স্পষ্ট|short and clear|Write a concise answer.|cis = cut: extra words cut off
+condone|কনডোন|ক্ষমার চোখে দেখা|to accept or overlook wrong behavior|We cannot condone cheating.|don = give: giving it a pass
+conspicuous|কনস্পিকিউয়াস|সহজে চোখে পড়া|easy to notice|His red cap was conspicuous.|spic = look
+contempt|কনটেম্পট|অবজ্ঞা|the feeling that someone is worthless|She spoke of liars with contempt.|contempt: counting someone as nothing
+conundrum|কনানড্রাম|ধাঁধা, জটিল সমস্যা|a puzzling problem|Housing the new students is a conundrum.|a drum of confusion
+copious|কোপিয়াস|প্রচুর|large in amount|She took copious notes.|many copies mean plenty
+corroborate|করোবরেট|সমর্থন করে প্রমাণ দেওয়া|to confirm with evidence|Two witnesses can corroborate his story.|robor = strength
+cursory|কার্সরি|ভাসাভাসা|quick and not careful|A cursory look missed the error.|curs = run: eyes running over it`,
+"Unit 5: dearth to esoteric":`dearth|ডার্থ|অভাব|a lack of something|There is a dearth of trained nurses.|dear things are scarce
+debilitate|ডিবিলিটেট|দুর্বল করে দেওয়া|to make weak|The fever can debilitate a child.|de (remove) + ability
+decorum|ডেকোরাম|শিষ্টাচার|proper and polite behavior|Please maintain decorum in the library.|decor makes a room proper, decorum makes conduct proper
+deference|ডেফারেন্স|সম্মান প্রদর্শন|respectful acceptance of another's wishes|We stood up in deference to the elders.|defer = give way to someone
+deride|ডিরাইড|উপহাস করা|to mock|It is cruel to deride a beginner.|rid = laugh
+desolate|ডেসোলেট|জনশূন্য|empty and lonely|The island was cold and desolate.|sol = alone
+deter|ডিটার|নিবৃত্ত করা|to discourage from acting|High fines deter careless drivers.|de (away) + ter (frighten)
+didactic|ডাইড্যাকটিক|উপদেশমূলক|meant to teach a lesson|The story is too didactic for children.|didac = teach
+discern|ডিসার্ন|বুঝতে পারা, ঠাহর করা|to notice or understand with effort|I could discern a boat in the fog.|dis (apart) + cern (sift)
+disparage|ডিসপ্যারেজ|খাটো করে দেখা|to speak of as unimportant|Do not disparage honest work.|dis (down) + par (equal)
+dogmatic|ডগম্যাটিক|গোঁড়া|insisting that one's views are right|He is too dogmatic to listen.|dogma = fixed belief
+dubious|ডিউবিয়াস|সন্দেহজনক|doubtful|The offer sounds dubious to me.|dub = doubt
+eclectic|এক্লেকটিক|নানা উৎস থেকে বাছাই করা|taken from many different sources|Her taste in music is eclectic.|e (out) + lect (choose)
+elusive|ইলুসিভ|ধরা কঠিন|hard to catch or understand|Sleep was elusive that night.|elude = escape
+emulate|এমিউলেট|অনুকরণ করে সমকক্ষ হতে চাওয়া|to copy someone you admire|Young players try to emulate their captain.|emulate to be an equal mate
+enigma|এনিগমা|রহস্য|something hard to explain|His sudden silence is an enigma.|enigma: a puzzle inside
+enumerate|ইনিউমারেট|একে একে উল্লেখ করা|to list one by one|Let me enumerate the reasons.|numer = number
+equivocal|ইকুইভোকাল|অস্পষ্ট, দ্বিমুখী|unclear, open to two readings|The minister gave an equivocal answer.|equi (equal) + voc (voice)
+erudite|এরুডাইট|পণ্ডিত|having great knowledge from study|The erudite professor quoted many sources.|e (out of) + rude: no longer unlearned
+esoteric|এসোটেরিক|অল্প লোকের বোধগম্য|understood by only a few|The talk was on an esoteric subject.|eso = inner circle`,
+"Unit 6: exemplary to inept":`exemplary|এগজেমপ্লারি|অনুকরণীয়|so good that it is a model|Her conduct was exemplary.|exemplary sets an example
+exonerate|এগজনারেট|দোষমুক্ত করা|to clear of blame|New evidence may exonerate him.|ex (out) + oner (burden)
+expedite|এক্সপিডাইট|ত্বরান্বিত করা|to make something happen faster|An online form will expedite the process.|ex (out) + ped (foot): free the feet
+fastidious|ফ্যাস্টিডিয়াস|খুঁতখুঁতে|very hard to please about details|He is fastidious about clean clothes.|fussy and fastidious both start with f
+feasible|ফিজিবল|বাস্তবায়নযোগ্য|possible to do|Is the plan feasible within a month?|feas = do
+fervent|ফারভেন্ট|ঐকান্তিক, আবেগপূর্ণ|showing strong feeling|She is a fervent supporter of girls' education.|ferv = boil
+flagrant|ফ্লেইগ্রান্ট|প্রকাশ্য ও নির্লজ্জ|shockingly obvious and wrong|It was a flagrant violation of the rule.|flag = burn: glaring
+fortuitous|ফরচুইটাস|আকস্মিক, দৈবাৎ|happening by chance|Our meeting was entirely fortuitous.|fort = chance
+futile|ফিউটাইল|নিষ্ফল|having no useful result|It is futile to argue with him.|futile: no future in it
+garrulous|গ্যারুলাস|বকবকে|talking too much about small things|The garrulous barber never stopped.|garr = chatter
+hackneyed|হ্যাকনিড|বহু ব্যবহারে জীর্ণ|used so often that it is dull|Avoid hackneyed phrases in your essay.|a hackney was an overworked hired horse
+hamper|হ্যাম্পার|বাধা দেওয়া|to make progress difficult|Heavy rain may hamper the rescue work.|a heavy hamper slows you down
+haughty|হটি|উদ্ধত|proud and looking down on others|Her haughty tone offended us.|haut = high
+hypocrisy|হিপোক্রিসি|ভণ্ডামি|pretending to be better than one is|Preaching honesty while cheating is hypocrisy.|hypo (under) a mask
+impartial|ইমপার্শিয়াল|নিরপেক্ষ|not favoring any side|A referee must be impartial.|im (not) + partial
+impede|ইমপিড|ব্যাহত করা|to slow or block|Poor roads impede trade.|im (in) + ped (foot): feet stuck
+implicit|ইমপ্লিসিট|অন্তর্নিহিত|suggested but not said directly|There was an implicit warning in her words.|plic = fold: folded inside
+indifferent|ইনডিফারেন্ট|উদাসীন|not caring either way|He seemed indifferent to the result.|no difference to him
+indigenous|ইনডিজেনাস|দেশীয়, আদিবাসী|native to a place|Jute is an important indigenous crop.|indi (within) + gen (born)
+inept|ইনেপ্ট|অদক্ষ|lacking skill|The inept repairman made it worse.|in (not) + ept (fit)`,
+"Unit 7: inevitable to prudent":`inevitable|ইনএভিটেবল|অনিবার্য|certain to happen|Change is inevitable.|in (not) + evit (avoid)
+innate|ইনেইট|সহজাত|present from birth|She has an innate gift for drawing.|in + nat (born)
+innocuous|ইনকিউয়াস|নিরীহ|causing no harm|It was an innocuous joke.|in (not) + noc (harm)
+intrepid|ইনট্রেপিড|নির্ভীক|fearless|The intrepid diver went deeper.|in (not) + trep (tremble)
+jeopardize|জেপার্ডাইজ|বিপন্ন করা|to put at risk|Do not jeopardize your health for marks.|jeopardy = danger
+judicious|জুডিশাস|সুবিবেচনাপূর্ণ|showing good judgment|Make judicious use of your time.|jud = judge
+lament|ল্যামেন্ট|বিলাপ করা, আক্ষেপ করা|to express sorrow|Farmers lament the loss of their crops.|a lament is a crying song
+lethargic|লিথার্জিক|অবসন্ন|slow and lacking energy|The heat made us lethargic.|Lethe was the river of forgetfulness and sleep
+lucid|লুসিড|প্রাঞ্জল|clear and easy to understand|He gave a lucid explanation.|luc = light
+meticulous|মেটিকিউলাস|অতি যত্নশীল|very careful about details|She keeps meticulous records.|meticulous checks every tick
+mundane|মানডেইন|সাধারণ, একঘেয়ে|ordinary and dull|He was tired of mundane tasks.|mund = world: everyday things
+nonchalant|ননশালান্ট|নিরুদ্বিগ্ন|calm and seeming not to care|She stayed nonchalant before the exam.|non (not) + chal (heat up)
+novice|নভিস|নবিশ|a beginner|Even a novice can cook this dish.|nov = new
+ominous|অমিনাস|অশুভ ইঙ্গিতপূর্ণ|suggesting that something bad is coming|We heard an ominous crack in the wall.|an omen is a sign
+opaque|ওপেইক|অস্বচ্ছ|not letting light through or not clear|The window is made of opaque glass.|opposite of transparent
+ostentatious|অস্টেনটেশাস|লোকদেখানো|showing off wealth|He wore an ostentatious gold chain.|ostent = to display
+paucity|পসিটি|স্বল্পতা|a very small amount|A paucity of data weakens the study.|pauc = few
+placate|প্লেইকেট|শান্ত করা|to make someone less angry|He bought sweets to placate his sister.|plac = please
+pragmatic|প্র্যাগম্যাটিক|বাস্তববাদী|dealing with things practically|We need a pragmatic solution.|pragmatic is practical
+prudent|প্রুডেন্ট|দূরদর্শী, বিচক্ষণ|careful about the future|It is prudent to save some money.|prudent people provide ahead`,
+"Unit 8: abash to acute":`abash|অ্যাবাশ|লজ্জিত করা|to make someone feel embarrassed|A sudden question can abash a nervous speaker.|a bash of shame at a party
+abdicate|অ্যাবডিকেট|সিংহাসন বা দায়িত্ব ছেড়ে দেওয়া|to give up a throne or a duty|The old king chose to abdicate in favor of his son.|ab (away) + dic (declare): declare yourself away
+abhor|অ্যাবহর|ঘৃণা করা|to hate deeply|I abhor cruelty to animals.|ab (away) + hor (shudder)
+abject|অ্যাবজেক্ট|শোচনীয়|very bad and hopeless|They lived in abject misery after the flood.|ab (away) + ject (throw): thrown down
+abnegate|অ্যাবনিগেট|নিজের সুখ ত্যাগ করা|to give up something for oneself|He chose to abnegate his own comfort for his family.|neg = deny
+abortive|অ্যাবর্টিভ|বিফল|failing before it is finished|Their abortive attempt to cross the river ended in a retreat.|abort = stop early
+abridge|অ্যাব্রিজ|সংক্ষিপ্ত করা|to shorten a text|The publisher will abridge the novel for young readers.|picture a bridge cut short
+absolute|অ্যাবসলিউট|পূর্ণ, নিঃশর্ত|complete and without limits|I have absolute trust in my sister.|ab (away) + solve: free of conditions
+absolve|অ্যাবজলভ|দায়মুক্ত করা|to free from blame|The report will absolve the driver of any fault.|ab + solve: loosen the blame
+abstinent|অ্যাবস্টিনেন্ট|সংযমী|staying away from something by choice|He stayed abstinent from sugar during his diet.|abs + tin (hold): holds himself back
+abstract|অ্যাবস্ট্র্যাক্ট|বিমূর্ত|existing as an idea, not a thing|Freedom is an abstract idea.|abs (away) + tract (pull): pulled away from real things
+abstruse|অ্যাবস্ট্রুস|দুর্বোধ্য|hard to understand|The lecture on quantum theory was too abstruse for us.|abs + trus (push): pushed out of sight
+abysmal|অ্যাবিজমাল|অতি নিম্নমানের|extremely bad|The team's abysmal defense lost the match.|abyss = a bottomless pit
+accolade|অ্যাকোলেড|সম্মাননা|praise or an award|She won many an accolade for her research.|a medal on the neck: "col" = neck
+accost|অ্যাকস্ট|গায়ে পড়ে কথা বলা|to approach someone and speak boldly|A stranger tried to accost us near the station.|ac (to) + cost (side): comes to your side
+acerbic|অ্যাসার্বিক|কটু, তিক্ত|sharp and bitter in tone|Her acerbic reply silenced the room.|acer = sharp
+acquiesce|অ্যাকুইএস|নীরবে মেনে নেওয়া|to agree quietly without protest|After a long debate, he had to acquiesce.|quies = quiet
+acrid|অ্যাক্রিড|ঝাঁঝালো|sharp and bitter in smell or taste|Acrid smoke filled the kitchen.|acr = sharp
+acrimonious|অ্যাক্রিমোনিয়াস|তিক্ততাপূর্ণ|angry and bitter|The meeting ended in an acrimonious quarrel.|acri = sharp
+acute|অ্যাকিউট|তীব্র, তীক্ষ্ণ|sharp or severe|She felt an acute pain in her knee.|acu = sharp`,
+"Unit 9: adamant to altruism":`adamant|অ্যাডামান্ট|অনড়|refusing to change one's mind|The manager was adamant about the deadline.|adamant is hard like a diamond
+address|অ্যাড্রেস|ভাষণ দেওয়া, মোকাবিলা করা|to speak to a group or deal with a problem|The minister will address the problem of floods.|ad (to) + dress: direct it toward
+adherent|অ্যাডহিয়ারেন্ট|অনুসারী|a follower or supporter|He is an adherent of simple living.|ad (to) + her (stick)
+adroit|অ্যাড্রয়েট|নিপুণ|skillful and quick|The adroit goalkeeper saved three shots.|French à droit: toward the skilled right hand
+adulation|অ্যাডিউলেশন|অতিরিক্ত স্তুতি|too much praise|The singer enjoyed the adulation of her fans.|a dog wagging its tail to please
+adulterate|অ্যাডাল্টারেট|ভেজাল মেশানো|to make impure by adding something|Some sellers adulterate milk with water.|adulter = to corrupt
+adverse|অ্যাডভার্স|প্রতিকূল|unfavorable|Adverse weather delayed the flight.|ad + verse (turn): turned against you
+affectation|অ্যাফেকটেশন|লোকদেখানো আচরণ|false behavior meant to impress|His foreign accent was an affectation.|affect = pretend
+affinity|অ্যাফিনিটি|সহজাত টান|a natural liking or connection|She has an affinity for languages.|af (to) + fin (border): neighbors
+affluent|অ্যাফ্লুয়েন্ট|সমৃদ্ধ|wealthy|They live in an affluent neighborhood.|af + flu (flow): money flows in
+agenda|অ্যাজেন্ডা|কর্মসূচি|a list of things to be done|The first item on the agenda is the budget.|ag = do: things to be done
+aggregate|অ্যাগ্রিগেট|সমষ্টি|a total made of many parts|The aggregate score decided the winner.|ag + greg (flock): flocked together
+agnostic|অ্যাগনস্টিক|অজ্ঞেয়বাদী|one who says the existence of God cannot be known|He calls himself an agnostic, not an atheist.|a (not) + gnos (know)
+agrarian|অ্যাগ্রেরিয়ান|কৃষিভিত্তিক|relating to farming land|Bengal has a long agrarian tradition.|agr = field
+alacrity|অ্যালাক্রিটি|সোৎসাহ তৎপরতা|quick and cheerful readiness|She accepted the job with alacrity.|alacer = brisk
+allege|অ্যালেজ|প্রমাণ ছাড়া অভিযোগ করা|to claim without proof|Police allege that he took the money.|allege is only a claim until proved
+allocate|অ্যালোকেট|বরাদ্দ করা|to assign for a purpose|The school will allocate funds for books.|al + loc (place): give it a place
+alloy|অ্যালয়|সংকর ধাতু|a mixture of metals|Bronze is an alloy of copper and tin.|metals become allies
+allusion|অ্যালুশন|পরোক্ষ ইঙ্গিত|an indirect reference|His speech had an allusion to an old folk tale.|al + lus (play): a playful hint
+altruism|অ্যালট্রুইজম|পরার্থপরতা|caring for others without selfishness|The volunteers' altruism touched everyone.|altrui = other people`,
+"Unit 10: ambience to apocryphal":`ambience|অ্যাম্বিয়েন্স|পরিবেশ|the mood of a place|The cafe has a warm ambience.|ambi = around
+ambivalent|অ্যাম্বিভ্যালেন্ট|দ্বিধাগ্রস্ত|having mixed feelings|I feel ambivalent about moving abroad.|ambi (both) + val (strength): pulled both ways
+amenable|অ্যামিনাবল|সহজে রাজি|willing to agree or be guided|He was amenable to our suggestion.|say "amen" and agree
+amenity|অ্যামেনিটি|সুযোগ-সুবিধা|a useful or pleasant feature|A swimming pool is a nice amenity of the hotel.|amen = pleasant
+amnesty|অ্যামনেস্টি|সাধারণ ক্ষমা|an official pardon for many people|The government declared an amnesty for late taxes.|a + mnes (memory): officially forgotten
+amoral|অ্যামরাল|নীতিবোধহীন|having no sense of right or wrong|A newborn is amoral, not immoral.|a (without) + moral
+amorous|অ্যামারাস|প্রেমময়|showing romantic love|The poem is full of amorous words.|amor = love
+amorphous|অ্যামরফাস|আকারহীন|without a clear shape|The cloud turned into an amorphous gray mass.|a (without) + morph (form)
+anachronism|অ্যানাক্রনিজম|কালবিরুদ্ধ বিষয়|something placed in the wrong time|A phone in a film about the 1800s is an anachronism.|ana (against) + chron (time)
+analogy|অ্যানালজি|সাদৃশ্য, উপমা|a comparison used to explain|The teacher drew an analogy between the heart and a pump.|ana + logy: a matching of ideas
+anarchy|অ্যানার্কি|অরাজকতা|no government and complete disorder|After the storm, there was anarchy in the market.|an (without) + arch (ruler)
+anecdote|অ্যানিকডোট|ছোট মজার ঘটনা|a short story about a real event|He told an anecdote about his school days.|an (not) + ekdot (published): a story not yet in print
+anguish|অ্যাংগুইশ|তীব্র যন্ত্রণা|severe pain or distress|She cried in anguish at the news.|ang = tight: a tight, choking feeling
+animosity|অ্যানিমসিটি|বিদ্বেষ|strong hostility|There was animosity between the two families.|animus = a spirit set against
+antecedent|অ্যান্টিসিডেন্ট|পূর্বসূরি|something that came before|Radio is an antecedent of television.|ante (before) + ced (go)
+antithesis|অ্যান্টিথিসিস|সম্পূর্ণ বিপরীত|the exact opposite|Hope is the antithesis of despair.|anti (against) + thesis
+apartheid|অ্যাপার্থেইড|বর্ণবৈষম্যমূলক বিচ্ছিন্নতা|a system of keeping races apart by law|Apartheid in South Africa ended in the 1990s.|apart + heid: keeping people apart
+aphorism|অ্যাফরিজম|প্রবাদবাক্য|a short wise saying|"Haste makes waste" is a well-known aphorism.|apo + horos (boundary): a brief definition of truth
+apocalypse|অ্যাপকালিপ্স|মহাপ্রলয়|a disaster that ends the world|The film showed a world after the apocalypse.|apo (off) + calypt (cover): the cover removed
+apocryphal|অ্যাপক্রিফাল|অপ্রমাণিত|of doubtful truth|The story about his childhood is probably apocryphal.|apocryphal stories stay hidden and unproved`,
+"Unit 11: apotheosis to atheist":`apotheosis|অ্যাপথিওসিস|চূড়ান্ত আদর্শ রূপ|the highest or perfect example|The song was the apotheosis of her career.|apo + theos (god): raised to a god
+appease|অ্যাপিজ|তুষ্ট করে শান্ত করা|to calm by giving what is wanted|The coach tried to appease the angry fans.|appease sounds like peace
+appreciate|অ্যাপ্রিশিয়েট|মূল্য বাড়া, কদর করা|to rise in value or to value|Old coins can appreciate over time.|appreciate = appraise the price
+apprehensive|অ্যাপ্রিহেনসিভ|শঙ্কিত|worried about what may happen|I felt apprehensive before the results.|apprehend = grasp, as fear grasps you
+approbation|অ্যাপ্রোবেশন|অনুমোদন|approval|The plan won the approbation of the committee.|prob = prove, as in approve
+appropriate|অ্যাপ্রোপ্রিয়েট|নিজের দখলে নেওয়া|to take something for one's own use|He tried to appropriate the idea as his own.|ad + propri (own): make it your own
+aptitude|অ্যাপটিটিউড|সহজাত যোগ্যতা|natural ability|She shows an aptitude for mathematics.|apt = fit for something
+arbiter|আর্বিটার|মীমাংসাকারী|a person who settles a dispute|The elder acted as arbiter in the dispute.|arbiter decides, so arbitrary decisions follow
+arcane|আর্কেইন|গূঢ়|secret and known to few|The club follows arcane rituals.|arc = chest: kept locked away
+archaic|আর্কেইক|সেকেলে|very old-fashioned|The word "thou" is archaic.|arch = ancient
+archetype|আর্কিটাইপ|আদিরূপ|a typical original model|Sherlock Holmes is an archetype of the clever detective.|arche (first) + type
+ardent|আর্ডেন্ট|উদ্দীপ্ত|full of passion|He is an ardent fan of cricket.|ard = burn
+aristocratic|অ্যারিস্টোক্র্যাটিক|অভিজাত|noble or upper class|She has an aristocratic manner.|aristo = best + crat = rule
+artful|আর্টফুল|চতুর|clever in a sly way|The artful boy talked his way out of trouble.|full of art, full of tricks
+artifice|আর্টিফিস|ছলনা, কৌশল|a clever trick|He won her trust by artifice.|arti (art) + fic (make)
+ascendancy|অ্যাসেন্ডেন্সি|প্রাধান্য|a position of power|The new party gained ascendancy in the city.|a + scend (climb): climbing up
+assiduous|অ্যাসিডিউয়াস|অধ্যবসায়ী|careful and hardworking|An assiduous student never skips revision.|as + sid (sit): keeps sitting at the work
+assimilate|অ্যাসিমিলেট|আত্মস্থ করা|to absorb and make part of oneself|It takes time to assimilate new ideas.|as + simil (like): become like it
+assuage|অ্যাসোয়েজ|প্রশমিত করা|to ease pain or fear|A kind word can assuage fear.|as + suav (sweet): make it sweeter
+atheist|এইথিস্ট|নাস্তিক|a person who does not believe in any god|An atheist does not believe in any god.|a (without) + theos (god)`,
+"Unit 12: attrition to beset":`attrition|অ্যাট্রিশন|ধীরে ক্ষয়|a slow loss or wearing away|The firm reduced staff by attrition.|at + trit (rub): rubbed away
+audacity|অডাসিটি|ধৃষ্টতা|bold and rude daring|He had the audacity to ask for more.|aud = dare
+auspicious|অসপিশাস|শুভ|promising good luck|It was an auspicious start to the season.|ancient Romans read birds for omens
+autocratic|অটোক্র্যাটিক|স্বৈরাচারী|ruling with total power|The autocratic boss never asks for opinions.|auto (self) + crat (rule)
+autonomous|অটনমাস|স্বায়ত্তশাসিত|self-governing|The region is autonomous.|auto (self) + nom (law)
+avow|অ্যাভাউ|খোলাখুলি স্বীকার করা|to declare openly|He chose to avow his mistake.|a + vow: a promise to tell the truth
+avuncular|অ্যাভাঙ্কুলার|স্নেহশীল কাকার মতো|kind like an uncle|The avuncular coach cheered up the team.|avunc = uncle
+awry|অ্যারাই|বেঠিক|off course|The plan went awry.|a + wry (twisted)
+axiom|অ্যাক্সিয়াম|স্বতঃসিদ্ধ|a self-evident truth|It is an axiom that the whole is greater than its part.|ax = worthy of being accepted
+bane|বেইন|অভিশাপ|a cause of constant trouble|Mosquitoes are the bane of summer.|bane = poison
+bastion|ব্যাস্টিয়ন|রক্ষাদুর্গ|a stronghold|The old fort was a bastion against invaders.|bast = build: a built defense
+beget|বিগেট|জন্ম দেওয়া, ঘটানো|to cause or produce|Violence tends to beget more violence.|be + get: to get something started
+belabor|বিলেবার|একই কথা বারবার টানা|to explain a point too long|Don't belabor the point.|be + labor: labor over it again and again
+beleaguer|বিলিগার|ঘিরে ধরে উত্ত্যক্ত করা|to surround and trouble|Complaints beleaguer the mayor.|be + leaguer (an army camp): besieged
+belie|বিলাই|আড়াল করা, মিথ্যা প্রমাণ করা|to give a false picture of something|His calm face belied his fear.|be + lie: it tells a lie
+belittle|বিলিটল|ছোট করে দেখা|to make something seem unimportant|Never belittle someone's effort.|be + little: make it little
+bemused|বিমিউজড|হতবুদ্ধি|puzzled|He looked bemused by the strange question.|be + muse: lost in thought
+bequest|বিকোয়েস্ট|উইলে দেওয়া সম্পদ|something left to someone in a will|The library received a bequest of books.|related to bequeath
+bereaved|বিরিভড|শোকার্ত|left grieving after a death|The bereaved family thanked the neighbors.|reave = take away: someone was taken
+beset|বিসেট|চারদিক থেকে ঘিরে ধরা|to trouble from all sides|The project was beset by delays.|be + set: set upon from all sides`,
+"Unit 13: blasphemy to catalyst":`blasphemy|ব্লাসফেমি|ধর্মনিন্দা|disrespect toward what is held sacred|Some viewers accused the play of blasphemy.|blas = to speak ill
+blatant|ব্লেইটেন্ট|নির্লজ্জভাবে স্পষ্ট|openly obvious in a bad way|That was a blatant lie.|blatant is loud like a bleating goat
+blight|ব্লাইট|ধসা রোগ, ক্ষতিকর প্রভাব|a plant disease or something that harms|Blight destroyed the potato crop.|blight spoils the whole field
+blithe|ব্লাইদ|নিশ্চিন্ত|carefree and cheerful|She gave a blithe wave and left.|blithe sounds like bliss
+bourgeois|বুরঝোয়া|মধ্যবিত্ত|middle class, often said with mockery|He mocked their bourgeois tastes.|bourg = town: town dwellers
+bovine|বোভাইন|গরুসংক্রান্ত|relating to cows|The bovine herd rested under the tree.|bov = cow
+broach|ব্রোচ|প্রসঙ্গ তোলা|to bring up a topic|I will broach the subject at dinner.|broach means to open a cask
+bucolic|বিউকলিক|পল্লিসুলভ|peaceful and rural|They enjoyed a bucolic weekend in the village.|bucol = cowherd
+bureaucracy|বুরোক্রেসি|আমলাতন্ত্র|a slow system of many offices and rules|Bureaucracy slowed down the approval.|bureau (office) + cracy (rule)
+burgeon|বার্জন|দ্রুত বেড়ে ওঠা|to grow fast|The city's population began to burgeon.|burgeon = a bud opening
+burlesque|বারলেস্ক|ব্যঙ্গাত্মক নকল|a mocking imitation|The film is a burlesque of old spy movies.|burla = a joke
+cacophony|ক্যাকফনি|কর্কশ শব্দের জগাখিচুড়ি|a harsh mixture of noises|A cacophony of horns filled the street.|caco (bad) + phon (sound)
+cadence|কেইডেন্স|ছন্দ|the rhythm of speech or music|Her voice had a gentle cadence.|cad = fall: the rise and fall of sound
+callow|ক্যালো|অপরিপক্ক|young and inexperienced|A callow clerk made the error.|callow originally meant a bird without feathers
+candor|ক্যান্ডার|অকপটতা|honest and open speech|Thank you for your candor.|cand = white, pure
+capitalism|ক্যাপিটালিজম|পুঁজিবাদ|an economy of private ownership and profit|Capitalism relies on private ownership.|capit = head: the capital, the main money
+capitulate|ক্যাপিচুলেট|আত্মসমর্পণ করা|to give in|The army had to capitulate.|surrender by agreed terms, like chapter headings
+caricature|ক্যারিকেচার|ব্যঙ্গচিত্র|an exaggerated portrait|The cartoonist drew a caricature of the mayor.|caricare = to overload the features
+castigate|ক্যাস্টিগেট|কড়া সমালোচনা করা|to criticize harshly|The editor will castigate lazy writers.|cast (pure) + ig (make): to correct harshly
+catalyst|ক্যাটালিস্ট|অনুঘটক|something that speeds up change|The protest was a catalyst for reform.|cata (down) + lyst (loosen)`,
+"Unit 14: categorical to circumvent":`categorical|ক্যাটাগরিক্যাল|সুনিশ্চিত, নিঃশর্ত|clear and without exceptions|He gave a categorical denial.|related to category: no exceptions
+catharsis|ক্যাথারসিস|আবেগমোচন|emotional release|Writing was a catharsis for her.|cathar = pure: feelings washed clean
+catholic|ক্যাথলিক|সর্বজনীন, উদার|broad and including many things|He has catholic tastes in music.|written with a small c, it means universal
+caustic|কস্টিক|ক্ষয়কারী, কটূ|burning or bitingly harsh|Caustic soda can burn skin.|caust = burn
+celibacy|সেলিবেসি|ব্রহ্মচর্য|the choice not to marry or have sex|The monk took a vow of celibacy.|caelebs = unmarried
+cerebral|সেরিব্রাল|বুদ্ধিনির্ভর|using the intellect|Chess is a cerebral game.|cerebrum = the brain
+chagrin|শাগ্রিন|আশাভঙ্গের লজ্জা|annoyed embarrassment|To his chagrin, he forgot the answer.|chagrin is a shame that makes you grin weakly
+charisma|ক্যারিজমা|ব্যক্তিত্বের আকর্ষণ|a power to attract people|The leader's charisma drew crowds.|charis = grace, a gift
+charlatan|শার্লাটান|ভণ্ড হাতুড়ে|a fraud who pretends to have skill|The charlatan sold fake cures.|think of a charming liar
+chasm|ক্যাজম|গভীর ফাটল|a deep gap|A wide chasm separated the cliffs.|the ch sounds like k
+chastise|চ্যাস্টাইজ|তিরস্কার করা|to scold or punish|The coach chastised the players for being late.|chaste = pure: to make someone correct
+chicanery|শিকেনারি|ছলচাতুরি|clever trickery|They won by legal chicanery.|chicane = a trick
+chimera|কাইমিরা|অলীক কল্পনা|an impossible dream|Lasting fame proved a chimera.|a chimera was a mythical mixed-up monster
+choleric|কলেরিক|খিটখিটে|easily angered|The choleric chef shouted at everyone.|choler = bile, once thought to cause anger
+chronicle|ক্রনিকল|ঘটনাপঞ্জি|a record of events in time order|The book is a chronicle of the village's history.|chron = time
+circuitous|সার্কিউইটাস|ঘোরানো|taking a long roundabout way|We took a circuitous route home.|circ = circle
+circumlocution|সার্কামলোকিউশন|ঘুরিয়ে বলা|using many words to avoid being direct|His circumlocution hid the bad news.|circum (around) + locu (speak)
+circumscribe|সার্কামস্ক্রাইব|সীমাবদ্ধ করা|to limit|Rules circumscribe our freedom here.|circum (around) + scrib (write): draw a line around
+circumspect|সার্কামস্পেক্ট|সতর্ক|careful about risks|Be circumspect when sharing personal information.|circum (around) + spect (look)
+circumvent|সার্কামভেন্ট|এড়িয়ে যাওয়া|to get around a rule|Some try to circumvent the rules.|circum (around) + vent (come)`,
+"Unit 15: civil to concurrent":`civil|সিভিল|ভদ্র|polite|Please stay civil even when you disagree.|civis = citizen: behaves well in society
+clemency|ক্লেমেন্সি|দয়া|mercy|The judge showed clemency to the young offender.|clem = gentle
+cliché|ক্লিশে|বহুব্যবহৃত বুলি|an overused expression|"Time heals all wounds" is a cliché.|a phrase worn out by use
+clique|ক্লিক|গোষ্ঠী|a small group that keeps others out|A clique of students ate lunch together.|sounds like click: they click only with each other
+coalesce|কোয়ালেস|মিলে এক হওয়া|to join into one|Small groups began to coalesce into a movement.|co (together) + alesc (grow)
+cognitive|কগনিটিভ|জ্ঞানগত|related to thinking and knowing|Reading improves cognitive skills.|co + gnosc (know)
+cognizant|কগনিজেন্ট|সচেতন|aware|Be cognizant of the risks.|cogn = know
+coherent|কোহিয়ারেন্ট|সুসংগত|logical and clear|She gave a coherent answer.|co (together) + her (stick): ideas stick together
+colloquial|কলোকুইয়াল|কথ্য|used in informal speech|The word "gonna" is colloquial.|col + loqu (speak)
+collusion|কলিউশন|গোপন যোগসাজশ|secret agreement for a wrong aim|The traders were accused of collusion to raise prices.|col (together) + lud (play): playing together in secret
+commensurate|কমেনসিউরেট|সমানুপাতিক|in proportion|Pay should be commensurate with skill.|com + mensur (measure): measured together
+compelling|কম্পেলিং|জোরালো|very convincing or gripping|She made a compelling case for change.|com + pel (drive): it drives you
+compendium|কম্পেন্ডিয়াম|সংক্ষিপ্ত সংকলন|a short collection of information|The book is a compendium of recipes.|com + pend (weigh): weighed up in brief
+complement|কমপ্লিমেন্ট|পরিপূরক হওয়া|to complete or go well with|Rice and lentils complement each other.|complement completes
+complicity|কমপ্লিসিটি|অন্যায়ে সহযোগিতা|taking part in wrongdoing|He denied any complicity in the fraud.|com + plic (fold): folded together in the act
+comprehensive|কমপ্রিহেনসিভ|সর্বাঙ্গীণ|covering everything|The guide gives a comprehensive review.|com + prehend (grasp): grasps it all
+comprise|কমপ্রাইজ|নিয়ে গঠিত হওয়া|to consist of|The team will comprise eleven players.|com + prise (take): takes in all parts
+conciliatory|কনসিলিয়েটরি|মীমাংসামূলক|trying to make peace|He made a conciliatory gesture.|con + cil (call): call people together
+concord|কনকর্ড|সম্প্রীতি|harmony|The neighbors lived in concord.|con (together) + cord (heart)
+concurrent|কনকারেন্ট|একই সময়ের|happening at the same time|Two concurrent events clashed in the same hall.|con (together) + curr (run)`,
+"Unit 16: condescend to corollary":`condescend|কনডিসেন্ড|অবজ্ঞাভরে আচরণ করা|to act as if you are above others|Do not condescend to beginners.|con + descend: come down to their level
+conducive|কনডিউসিভ|সহায়ক|helping something to happen|Quiet rooms are conducive to study.|con + duc (lead): leads toward it
+confluence|কনফ্লুয়েন্স|মিলনস্থল|a place where things flow together|The town grew at the confluence of two rivers.|con (together) + flu (flow)
+congenial|কনজিনিয়াল|মনের মতো|pleasant and friendly|It was a congenial gathering.|con + genial: shared good spirit
+congenital|কনজেনিটাল|জন্মগত|present from birth|The doctor checked for congenital problems.|con + genit (born)
+congregate|কংগ্রিগেট|জড়ো হওয়া|to gather in a group|People congregate at the market every Friday.|con + greg (flock)
+conjecture|কনজেকচার|অনুমান করা|to guess without proof|We can only conjecture about the cause.|con + ject (throw): throw out a guess
+conjure|কনজার|মন্ত্রবলে হাজির করা, মনে ফুটিয়ে তোলা|to call up as if by magic|The smell of rain can conjure memories of childhood.|con (together) + jur (swear): to summon by oath
+connoisseur|কনাসার|সমঝদার|an expert judge of art, food or taste|My uncle is a connoisseur of fine tea.|connoisseur knows (cognoscere) the finest
+consecrate|কনসিক্রেট|পবিত্র করা, উৎসর্গ করা|to make sacred or dedicate|They will consecrate the new hall with a prayer.|con + sacr (holy)
+consensus|কনসেনসাস|সর্বসম্মতি|general agreement|The group reached a consensus on the date.|con (together) + sens (feel)
+consonant|কনসোনান্ট|সঙ্গতিপূর্ণ|in harmony or agreement|His actions are consonant with his words.|con + son (sound): sounding together
+construe|কনস্ট্রু|ব্যাখ্যা করা, অর্থ করা|to interpret in a certain way|Do not construe my silence as consent.|con + struct (build): build a meaning
+contentious|কনটেনশাস|বিতর্কিত, কলহপ্রিয়|likely to cause argument|Land rights are a contentious issue.|content sounds like contend: to fight
+contiguous|কনটিগুয়াস|সংলগ্ন|touching along a border|Bangladesh is contiguous with India on three sides.|con + tig (touch)
+contingent|কনটিনজেন্ট|শর্তসাপেক্ষ|depending on something else|Our trip is contingent on good weather.|con + ting (touch): depends on touching events
+contrived|কনট্রাইভড|কৃত্রিম, সাজানো|artificial and forced|The film's ending felt contrived.|con + trive: devised to look natural
+conventional|কনভেনশনাল|প্রচলিত|following common custom|He chose a conventional career in banking.|con + vent (come): where people have come together
+convivial|কনভিভিয়াল|আনন্দমুখর, মিশুক|friendly and lively|The dinner had a convivial mood.|con + viv (live): living together
+corollary|করোলারি|স্বাভাবিক পরিণতি|a result that follows naturally|Higher prices are a corollary of shortages.|corolla = a small garland given as a bonus`,
+"Unit 17: cosmopolitan to deduce":`cosmopolitan|কসমোপলিটান|বিশ্বজনীন|belonging to the whole world|Dhaka is becoming a cosmopolitan city.|cosmo (world) + polit (citizen)
+countenance|কাউন্টেনান্স|মুখভাব; অনুমোদন দেওয়া|a face, or to approve of|The teacher will not countenance cheating.|count + tenance: to keep a face for it
+coup|কু|হঠাৎ ক্ষমতা দখল, দুর্দান্ত সাফল্য|a sudden seizure of power or great success|The army leaders planned a coup.|French for a blow
+covenant|কভেন্যান্ট|চুক্তি|a formal agreement|The two clubs signed a covenant to share the ground.|co + ven (come): they come together
+covert|কোভার্ট|গোপন|hidden or secret|The police ran a covert operation.|covert = covered
+covet|কভেট|লোভ করা|to want what belongs to another|He began to covet his friend's new phone.|covet sounds like "cover it": wants to take it
+credulous|ক্রেডুলাস|সহজে বিশ্বাসী|too ready to believe|Credulous buyers fell for the fake offer.|cred = believe
+criterion|ক্রাইটিরিয়ন|মাপকাঠি|a standard for judging|Honesty is our main criterion for choosing a leader.|crit = judge
+cryptic|ক্রিপটিক|দুর্বোধ্য, রহস্যময়|puzzling and secret in meaning|She left a cryptic note on the door.|crypt = hidden
+culinary|কিউলিনারি|রন্ধনসংক্রান্ত|relating to cooking|She studied culinary arts in Paris.|culina = kitchen
+culminate|কালমিনেট|চূড়ান্ত পর্যায়ে পৌঁছানো|to reach the highest point|The festival will culminate in a grand concert.|culmen = peak
+curtail|কার্টেইল|ছেঁটে ফেলা, কমানো|to cut short|The rain forced us to curtail the match.|cur (short) + tail: cut the tail
+cynic|সিনিক|সন্দেহবাদী|a person who doubts people's good motives|A cynic believes everyone acts for profit.|cynic = doglike, sneering
+daunt|ডন্ট|ভয় দেখিয়ে দমিয়ে দেওয়া|to make someone feel afraid or less confident|The steep climb did not daunt the hikers.|daunt sounds like "don't": don't be afraid
+debacle|ডিবাকল|চরম বিপর্যয়|a total failure|The product launch was a debacle.|de + bacle (bar): the bar breaks and floods
+debauchery|ডিবচারি|উচ্ছৃঙ্খল ভোগবিলাস|excessive indulgence in pleasure|The prince's debauchery shocked the court.|de + bauch (workshop): leaving work for pleasure
+decadent|ডেকাডেন্ট|অবক্ষয়ী|in moral or cultural decline|The decadent empire slowly collapsed.|de + cad (fall)
+decimate|ডেসিমেট|প্রায় নিশ্চিহ্ন করে দেওয়া|to destroy a large part of|The flood will decimate the crops.|decem = ten: once killed one in ten
+decorous|ডেকোরাস|শালীন, শোভন|polite and proper|The guests were quiet and decorous.|decor = fitting
+deduce|ডিডিউস|সিদ্ধান্তে পৌঁছানো|to reach a conclusion by reasoning|From the muddy shoes, I deduce that he walked home.|de + duc (lead): lead out a conclusion`,
+"Unit 18: defame to dictum":`defame|ডিফেইম|মানহানি করা|to harm someone's good name|The article tried to defame the minister.|de + fame: take away fame
+definitive|ডিফিনিটিভ|চূড়ান্ত, নির্ণায়ক|final and complete|This is the definitive guide to the subject.|de + fin (end)
+degenerate|ডিজেনারেট|অধঃপতিত হওয়া|to become worse|The quarrel began to degenerate into a fight.|de + gener (race): fall below the type
+deleterious|ডেলিটিরিয়াস|ক্ষতিকর|harmful|Smoking has a deleterious effect on health.|delet = to erase
+delineate|ডিলিনিয়েট|রূপরেখা আঁকা|to describe or outline clearly|The report will delineate our plan.|de + lin (line): draw lines
+delude|ডিলুড|প্রতারণা করা|to mislead|Don't delude yourself about the risks.|de + lud (play): play a trick on
+deluge|ডেলিউজ|প্লাবন|a great flood|A deluge of complaints reached the office.|de + luge (wash)
+demagogue|ডেমাগগ|জনতাভোলানো নেতা|a leader who stirs emotions for power|The demagogue promised everything to everyone.|demos (people) + agogos (leader)
+denizen|ডেনিজেন|বাসিন্দা|an inhabitant|Tigers are denizens of the Sundarbans.|deniz = from within
+depravity|ডিপ্র্যাভিটি|নৈতিক অধঃপতন|moral corruption|The story describes the depravity of the tyrant.|de + prav (crooked)
+deprecate|ডেপ্রিকেট|অস্বীকৃতি জানানো, ছোট করা|to express disapproval|She tends to deprecate her own talent.|de + prec (pray): pray against
+derogatory|ডিরগেটরি|অবমাননাকর|insulting|He made a derogatory remark about her.|de + rog (ask): take something away from her
+desiccate|ডেসিকেট|শুকিয়ে ফেলা|to dry out completely|The sun will desiccate the soil.|de + sicc (dry)
+despondent|ডিস্পন্ডেন্ট|হতাশ, মনমরা|sad and without hope|He felt despondent after failing the test.|de + spond (promise): lost the promise
+despot|ডেসপট|স্বৈরশাসক|a ruler with absolute power|The despot silenced all critics.|despot = master of the house
+destitute|ডেস্টিটিউট|নিঃস্ব|extremely poor|The flood left many families destitute.|de + stitut (stand): left standing with nothing
+desultory|ডেসাল্টরি|এলোমেলো, লক্ষ্যহীন|jumping from one thing to another|They had a desultory chat about nothing.|desultor = a circus rider who jumps between horses
+dextrous|ডেক্সট্রাস|দক্ষ হাতের|skillful with the hands|The dextrous tailor finished the shirt in an hour.|dexter = right hand
+dialectical|ডাইয়ালেকটিক্যাল|তর্কভিত্তিক|using debate to reach the truth|Socrates used a dialectical method of teaching.|dia (between) + lect (speak)
+dictum|ডিকটাম|উক্তি, রায়|a formal statement or saying|His dictum was to waste nothing.|dict = say`,
+"Unit 19: diffident to efface":`diffident|ডিফিডেন্ট|লাজুক ও আত্মবিশ্বাসহীন|shy and lacking self-confidence|The diffident boy rarely raised his hand.|dif (not) + fid (trust): no trust in himself
+digress|ডাইগ্রেস|প্রসঙ্গ থেকে সরে যাওয়া|to wander off the topic|Let me digress for a moment.|di (away) + gress (step)
+dilettante|ডিলেটান্টি|শৌখিন, অগভীর জ্ঞানী|a person with only a shallow interest|He is a dilettante who tries every hobby.|Italian dilettare = to delight
+discreet|ডিসক্রিট|বিচক্ষণ ও গোপনীয়তা-রক্ষাকারী|careful not to reveal secrets|Please be discreet about the surprise party.|discreet keeps a secret
+discrete|ডিসক্রিট|আলাদা, স্বতন্ত্র|separate and distinct|The exam has two discrete sections.|discrete has the e's apart: separate
+discriminate|ডিসক্রিমিনেট|পার্থক্য করা, বৈষম্য করা|to tell apart or to treat unfairly|Schools must not discriminate against girls.|dis + crimin (separate)
+disdain|ডিসডেইন|অবজ্ঞা|scornful dislike|She looked at the cheap gift with disdain.|dis + dain (worthy): not worthy
+disinterested|ডিসইন্টারেস্টেড|নিরপেক্ষ|fair and without personal gain|We need a disinterested judge.|not "uninterested": it means without a stake
+disparate|ডিসপারেট|সম্পূর্ণ ভিন্ন|completely different|The two brothers have disparate interests.|dis + par (equal): not equal
+dissipate|ডিসিপেট|ক্রমে মিলিয়ে যাওয়া|to scatter and disappear|The fog will dissipate by noon.|dis + sip (throw): thrown apart
+dissolution|ডিসোলিউশন|বিলুপ্তি, ভেঙে দেওয়া|the breaking up of something|The dissolution of the club made us sad.|dis + solu (loosen)
+distend|ডিস্টেন্ড|ফুলে ওঠা|to swell|Gas can distend a balloon.|dis (apart) + tend (stretch)
+distinguish|ডিস্টিংগুইশ|আলাদা করে চেনা|to recognize the difference|Can you distinguish a crow from a raven?|dis + sting: to prick apart
+doctrinaire|ডক্ট্রিনেয়ার|গোঁড়া তাত্ত্বিক|rigidly following a theory|The doctrinaire planner ignored real problems.|doctrine + aire
+domestic|ডমেস্টিক|পারিবারিক, দেশীয়|of the home or the country|The airline operates domestic flights only.|dom = house
+dormant|ডর্মান্ট|সুপ্ত|sleeping or inactive|The volcano has been dormant for years.|dorm = sleep
+duplicity|ডিউপ্লিসিটি|দ্বিমুখী প্রতারণা|dishonest double dealing|His duplicity cost him his friends.|dupl = two: two-faced
+ebullient|ইবুলিয়েন্ট|উচ্ছ্বল|full of cheerful energy|The ebullient crowd cheered all night.|e (out) + bull (bubble): bubbling over
+edify|এডিফাই|জ্ঞান ও চরিত্রে উন্নত করা|to improve by teaching|The lecture was meant to edify students.|aedes = a building: build up the mind
+efface|ইফেইস|মুছে ফেলা|to erase|Time cannot efface the memory of that day.|ef (out) + face: wipe out the face`,
+"Unit 20: egalitarian to euphemism":`egalitarian|ইগ্যালিটেরিয়ান|সাম্যবাদী|believing all people are equal|They dream of an egalitarian society.|equal → egal
+egocentric|ইগোসেনট্রিক|আত্মকেন্দ্রিক|thinking only about oneself|The egocentric player never passed the ball.|ego (I) + centric
+egregious|ইগ্রিজিয়াস|জঘন্য রকমের|shockingly bad|It was an egregious error in the accounts.|e (out of) + greg (flock): stands out from the flock
+elicit|ইলিসিট|বের করে আনা|to draw out a response|The joke failed to elicit a laugh.|e (out) + lic (lure)
+elliptical|ইলিপটিক্যাল|ডিম্বাকার; ইঙ্গিতপূর্ণ|oval, or saying things indirectly|The planet moves in an elliptical orbit.|ellipse = oval
+emigrate|এমিগ্রেট|দেশ ছেড়ে যাওয়া|to leave one's country|Many young people emigrate for better jobs.|e (out) + migr (move)
+eminent|এমিনেন্ট|বিখ্যাত|famous and respected|An eminent scientist visited our school.|e (out) + min (jut): stands out
+empirical|এমপিরিক্যাল|পরীক্ষালব্ধ|based on observation or experiment|We need empirical proof, not guesses.|empeiria = experience
+encroach|এনক্রোচ|অনধিকার প্রবেশ করা|to move into someone's space or rights|The river began to encroach on the village.|en + croc (hook): hook onto what's not yours
+endemic|এন্ডেমিক|এলাকাবিশেষে সীমাবদ্ধ|found only in a certain place|Some orchids are endemic to this hill.|en (in) + dem (people): among the people
+enfranchise|এনফ্র্যানচাইজ|ভোটাধিকার দেওয়া|to give the right to vote|The law will enfranchise young adults.|en + franch (free)
+engender|এনজেন্ডার|জন্ম দেওয়া, সৃষ্টি করা|to cause a feeling or situation|Fair play will engender trust.|en + gener (birth)
+enormity|ইনরমিটি|ভয়াবহতা|great wickedness or seriousness|We felt the enormity of the disaster.|e (out of) + norm: far out of the norm
+epigram|এপিগ্রাম|ছোট চটুল উক্তি|a short witty saying|His essay ended with a clever epigram.|epi + gram: written on something
+epitome|ইপিটমি|মূর্ত প্রতীক|a perfect example|She is the epitome of kindness.|epi + tome (cut): a cut-down summary
+equanimity|ইকোয়ানিমিটি|মনের স্থিরতা|calmness under stress|She faced the crisis with equanimity.|equ (equal) + anim (mind): even-minded
+equitable|এক্যুইটেবল|ন্যায্য|fair and just|They agreed on an equitable share of the profit.|equ = equal
+espouse|ইসপাউজ|সমর্থন করা, গ্রহণ করা|to adopt a cause or belief|She will espouse the cause of clean water.|spous = promise: to wed an idea
+ethereal|ইথিরিয়াল|স্বর্গীয়, অতি সূক্ষ্ম|light and delicate|The singer's voice was ethereal.|ether = the upper air
+euphemism|ইউফিমিজম|সুমিষ্ট বাক্যবন্ধ|a mild word for something unpleasant|"Passed away" is a euphemism for "died."|eu (good) + pheme (speech)`,
+"Unit 21: evanescent to farcical":`evanescent|ইভানেসেন্ট|ক্ষণস্থায়ী|quickly fading away|The rainbow was evanescent.|e + vanesc (vanish)
+exacting|এগজ্যাক্টিং|কড়া, কঠোর দাবির|demanding great care|The exacting coach expects perfect drills.|exact: demands exactness
+exalt|এগজল্ট|উচ্চে তোলা, প্রশংসা করা|to raise in rank or praise highly|The poem will exalt the heroes of the war.|ex + alt (high)
+exemplify|এগজেমপ্লিফাই|উদাহরণ হয়ে ওঠা|to be a typical example|Her work will exemplify honesty.|exempl = example + fy
+exhaustive|এগজস্টিভ|পুঙ্খানুপুঙ্খ|complete and thorough|They made an exhaustive search of the house.|exhaust = drain everything
+exhort|এগজর্ট|জোরালোভাবে উৎসাহ দেওয়া|to urge strongly|The captain will exhort the team to try harder.|ex + hort (urge)
+existential|এগজিস্টেনশিয়াল|অস্তিত্ববিষয়ক|about human existence|The film asks existential questions.|exist + ential
+expatriate|এক্সপেট্রিয়েট|প্রবাসী|a person living abroad|Many expatriates send money home.|ex (out) + patri (country)
+expedient|এক্সপিডিয়েন্ট|সুবিধাজনক|useful for a purpose, though maybe not fair|Cutting the budget was expedient but unfair.|ex + ped (foot): frees your feet
+explicit|এক্সপ্লিসিট|সুস্পষ্ট|clearly stated|The rules are explicit about late entries.|ex + plic (fold): unfolded
+extol|এক্সটোল|উচ্চ প্রশংসা করা|to praise highly|Critics extol the author's clear style.|ex + toll (lift): lift up
+extraneous|এক্সট্রেনিয়াস|অপ্রাসঙ্গিক|not relevant|Remove extraneous details from the essay.|extra: outside the point
+extrapolate|এক্সট্র্যাপোলেট|বর্তমান তথ্য থেকে অনুমান করা|to estimate beyond known facts|We can extrapolate next year's sales from these figures.|extra + polat (smooth): stretch the line
+extricate|এক্সট্রিকেট|মুক্ত করা|to free from a difficult situation|The rescuers tried to extricate the driver.|ex (out) + tric (tangles)
+extrovert|এক্সট্রোভার্ট|বহির্মুখী|an outgoing person|My sister is an extrovert who loves parties.|extro (outside) + vert (turn)
+exult|এগজাল্ট|উল্লাস করা|to rejoice loudly|Fans exult when their team scores.|ex + sult (leap): leap with joy
+fabrication|ফ্যাব্রিকেশন|বানোয়াট কথা, নির্মাণ|something made up, or the act of making|His story was a complete fabrication.|a fabric is made, so is a lie
+facetious|ফাসিশাস|ঠাট্টাচ্ছলে বলা|joking at the wrong time|Don't be facetious in a serious meeting.|facet = joke (Latin facetus: witty)
+faction|ফ্যাকশন|উপদল|a small group within a larger one|A rebel faction split from the party.|fact + ion: a group that does its own act
+farcical|ফার্সিক্যাল|হাস্যকর, অর্থহীন|absurd like a comedy|The trial became farcical when the witness fell asleep.|farce = a silly play`,
+"Unit 22: fatuous to gesticulate":`fatuous|ফ্যাচুয়াস|নির্বোধ|silly and pointless|He made a fatuous remark about the weather.|fatu = foolish
+fauna|ফনা|প্রাণীকুল|the animals of a region|The island has rich fauna.|flora = plants, fauna = animals
+fecund|ফেকান্ড|উর্বর|fertile|The delta has fecund soil.|fec = produce
+felicity|ফেলিসিটি|পরম সুখ|great happiness|The couple lived in felicity.|felic = happy
+fervor|ফারভার|তীব্র আবেগ|intense passion|He sang with great fervor.|ferv = boil
+fetter|ফেটার|শিকল পরানো, বাধা দেওয়া|to chain or restrain|Fear can fetter creativity.|fet = foot: a chain on the feet
+figurative|ফিগারেটিভ|রূপক|not literal, using images|"Time flies" is figurative language.|figure of speech
+finesse|ফিনেস|সূক্ষ্ম দক্ষতা|delicate skill|She handled the dispute with finesse.|fine + sse: fine skill
+flout|ফ্লাউট|প্রকাশ্যে অমান্য করা|to openly disobey|Drivers who flout the signals risk accidents.|flout vs flaunt: flout breaks rules
+foible|ফয়েবল|ছোটখাটো দুর্বলতা|a minor weakness in character|Being late is his only foible.|foible = feeble
+foment|ফোমেন্ট|উসকে দেওয়া|to stir up trouble|Rumors can foment panic.|foment = warm compress that inflames
+forego|ফোরগো|আগে যাওয়া|to go before|A calm often will forego a storm.|fore (before) + go
+forsake|ফোরসেইক|ত্যাগ করা|to abandon|He would never forsake his friends.|for (away) + sake: give up for good
+founder|ফাউন্ডার|ডুবে যাওয়া, ব্যর্থ হওয়া|to sink or fail|The business may founder without new funds.|a ship's bottom (found) gives way
+fraternal|ফ্রাটার্নাল|ভ্রাতৃসুলভ|brotherly|The two clubs share a fraternal bond.|frater = brother
+frenetic|ফ্রেনেটিক|উন্মত্ত গতির|wildly fast and excited|The kitchen was frenetic at dinner time.|phren = mind: a frenzied mind
+furtive|ফার্টিভ|চোরাচোখে, গোপন|secretive and sly|He took a furtive glance at her notes.|fur = thief
+gauche|গোশ|আনাড়ি, অমার্জিত|awkward in social manners|His loud joke was rather gauche.|French for left: clumsy
+genre|জনর|ধরন, শ্রেণি|a type of art or writing|Mystery is her favorite genre.|gen = kind
+gesticulate|জেসটিকিউলেট|হাত নেড়ে ইশারা করা|to make lively hand movements|He began to gesticulate wildly while arguing.|gest = carry: the body carries the message`,
+"Unit 23: glut to iconoclast":`glut|গ্লাট|অতিরিক্ত যোগান|too much of something|A glut of mangoes lowered the price.|glut sounds like gulp: swallowing too much
+grandiloquent|গ্র্যান্ডিলোকোয়েন্ট|আড়ম্বরপূর্ণ ভাষণের|using pompous, lofty language|The grandiloquent speech bored the audience.|grand + loqu (speak)
+grandiose|গ্র্যান্ডিওস|জমকালো, উচ্চাভিলাষী|impressive in a showy way|He announced a grandiose plan to build a tower.|grand + ose
+gratuitous|গ্র্যাটিউইটাস|অকারণ|done without need or reason|The film has gratuitous violence.|grat = free: given for nothing
+gravity|গ্র্যাভিটি|গুরুত্ব, মাধ্যাকর্ষণ|seriousness, or the pull of the earth|He understood the gravity of the situation.|grav = heavy
+guile|গাইল|ছলনা|clever deceit|She won the game by guile, not strength.|guile sounds like "wile"
+hapless|হ্যাপলেস|হতভাগ্য|unlucky|The hapless traveler missed his train again.|hap = luck + less
+harbinger|হারবিঞ্জার|অগ্রদূত|a sign of what is coming|The first cuckoo is a harbinger of spring.|harbor + inger: one who finds lodging ahead
+hegemony|হিজেমনি|আধিপত্য|dominance of one over others|The empire held hegemony over the sea.|hegemon = leader
+heresy|হেরেসি|ধর্মবিরোধী মত|a belief against accepted teaching|The new idea was called heresy.|hairesis = choice: choosing your own belief
+hermetic|হারমেটিক|বায়ুরোধী|airtight, sealed|Keep the food in a hermetic jar.|Hermes the sealer of magical vessels
+heyday|হেইডে|স্বর্ণযুগ|the peak time|The mill was at its heyday in the 1960s.|hey day: a day of joy
+hiatus|হাইএইটাস|বিরতি|a pause|The band returned after a long hiatus.|hiare = gape: a gap
+hierarchy|হাইয়ারার্কি|ক্রমোচ্চ স্তরবিন্যাস|a ranking of levels|The army has a strict hierarchy.|hier (sacred) + arch (rule)
+histrionic|হিস্ট্রিওনিক|নাটকীয়|overly dramatic|Her histrionic crying fooled no one.|histrio = actor
+homily|হোমিলি|নীতিকথা|a moral talk|Dad gave a homily on honesty.|homil = a gathering talk
+homogeneous|হোমোজিনিয়াস|সমজাতীয়|the same in kind|The class is a homogeneous group of beginners.|homo (same) + gen (kind)
+husbandry|হাজব্যান্ড্রি|কৃষি ও পশুপালন, সঞ্চয়ী ব্যবস্থাপনা|farming or careful management|Animal husbandry is his family business.|house + bond: managing the house and land
+hypothetical|হাইপথেটিক্যাল|কাল্পনিক, অনুমাননির্ভর|based on an idea, not fact|Let's discuss a hypothetical case.|hypo (under) + thesis
+iconoclast|আইকনোক্ল্যাস্ট|প্রচলিত বিশ্বাস ভাঙা ব্যক্তি|one who attacks accepted beliefs|The young iconoclast questioned every old rule.|icon (image) + clast (break)`,
+"Unit 24: ideology to incisive":`ideology|আইডিওলজি|মতাদর্শ|a system of ideas and beliefs|The party's ideology is based on equality.|idea + logy
+idiosyncrasy|ইডিওসিনক্রাসি|ব্যক্তিগত অদ্ভুত স্বভাব|a personal odd habit|Sleeping with socks on is his idiosyncrasy.|idio = own
+idyllic|আইডিলিক|স্বপ্নের মতো সুন্দর|perfectly peaceful and pretty|They spent an idyllic week by the lake.|idyll = a pretty rural poem
+ignominy|ইগনমিনি|কলঙ্ক, অপমান|public shame|He left the post in ignominy.|ig (not) + nomen (name): lost his good name
+illicit|ইলিসিট|অবৈধ|not allowed by law|Police seized illicit goods at the border.|il (not) + lic (allowed)
+immigrate|ইমিগ্রেট|অন্য দেশ থেকে এসে বসবাস করা|to come to live in a new country|Her parents decided to immigrate to Canada.|im (into) + migr (move)
+immutable|ইমিউটেবল|অপরিবর্তনীয়|unable to change|The laws of nature are immutable.|im (not) + mut (change)
+impeccable|ইমপেকেবল|নিখুঁত|perfect and faultless|Her manners are impeccable.|im (not) + pecc (sin)
+imperial|ইমপিরিয়াল|সাম্রাজ্যের|relating to an empire|The imperial palace is open to visitors.|imper = command
+impervious|ইমপার্ভিয়াস|ভেদ্য নয়|not letting anything through|The coat is impervious to rain.|im (not) + per (through) + via (way)
+impetuous|ইমপেচুয়াস|হঠকারী|acting too quickly without thought|His impetuous decision caused trouble.|im + pet (rush)
+implement|ইমপ্লিমেন্ট|কার্যকর করা|to put into action|The school will implement the new rules next week.|im + plere (fill): fill the plan with action
+impugn|ইমপিউন|সন্দেহ প্রকাশ করা|to attack the truth of something|Don't impugn his honesty without proof.|im + pugn (fight): fight against
+inane|ইনেইন|অর্থহীন|silly and empty|Stop asking inane questions.|in + ane: empty
+inaugurate|ইনঅগিউরেট|উদ্বোধন করা|to formally open or begin|The mayor will inaugurate the new bridge.|augur = to take omens at a start
+incandescent|ইনক্যানডেসেন্ট|দীপ্তিমান|glowing with heat|The incandescent bulb glowed warm.|in + cand (shine)
+incantation|ইনক্যানটেশন|মন্ত্র|words said as a magic spell|The magician whispered an incantation.|in + cant (sing): a chant
+incense|ইনসেন্স|ক্ষুব্ধ করা|to make very angry|The unfair ruling will incense the fans.|in + cens (burn): set on fire
+incessant|ইনসেসেন্ট|অবিরাম|never stopping|The incessant noise kept us awake.|in (not) + cess (stop)
+incisive|ইনসাইসিভ|ধারালো, তীক্ষ্ণ|sharp and clear|She asked an incisive question.|in + cis (cut)`,
+"Unit 25: incongruous to instigate":`incongruous|ইনকঙ্গ্রুয়াস|বেমানান|out of place|A tie looked incongruous on the beach.|in (not) + congru (agree)
+incorrigible|ইনকরিজিবল|সংশোধনের অযোগ্য|unable to be reformed|The incorrigible boy never did homework.|in + corrig (correct)
+increment|ইনক্রিমেন্ট|ক্রমিক বৃদ্ধি|a small regular increase|Her pay rises by a yearly increment.|in + cre (grow)
+indignant|ইনডিগন্যান্ট|ক্ষুব্ধ|angry about unfair treatment|He was indignant at the false charge.|in (not) + dign (worthy): treated unworthily
+indolent|ইনডোলেন্ট|অলস|lazy|The indolent clerk slept at his desk.|in (not) + dol (pain): avoids pain, avoids work
+indulgent|ইনডালজেন্ট|প্রশ্রয়দাতা|too lenient|Indulgent parents spoil children.|indulge = to give in
+ineffable|ইনএফেবল|অবর্ণনীয়|too great to put into words|They felt ineffable joy at the news.|in (not) + eff (speak) + able
+inert|ইনার্ট|নিশ্চল|not moving or active|The body lay inert on the grass.|in (not) + ert (skill): without art or action
+inexorable|ইনেকসরেবল|অপ্রতিরোধ্য|impossible to stop|The inexorable rise of the river flooded the town.|in + ex + or (pray): cannot be moved by prayer
+infamous|ইনফেমাস|কুখ্যাত|famous for something bad|The infamous thief was finally caught.|in (not) + fame: bad fame
+infer|ইনফার|অনুমান করে নেওয়া|to conclude from evidence|I infer from the wet road that it rained.|in + fer (carry): carry in a conclusion
+ingenuous|ইনজেনিউয়াস|সরল, অকপট|innocent and honest|The ingenuous child told the whole truth.|in + genu (native): natural
+inherent|ইনহিয়ারেন্ট|অন্তর্নিহিত|a built-in part|Risk is inherent in any business.|in + her (stick): sticks inside
+injunction|ইনজাংকশন|নিষেধাজ্ঞা|a court order|The court issued an injunction against the factory.|in + junct (join): an order laid upon
+inordinate|ইনঅর্ডিনেট|অতিরিক্ত|too much|He spent an inordinate amount of time on games.|in (not) + order: out of order
+insatiable|ইনসেশিয়েবল|অতৃপ্ত|never satisfied|She has an insatiable hunger for books.|in + sat (enough)
+insinuate|ইনসিনিউয়েট|ইঙ্গিত দেওয়া|to hint at something bad|Are you trying to insinuate that I cheated?|in + sinu (curve): a curving, sly way
+insipid|ইনসিপিড|বিস্বাদ, নীরস|dull and tasteless|The soup was insipid.|in (not) + sap (taste)
+insolent|ইনসোলেন্ট|ঔদ্ধত্যপূর্ণ|rude and disrespectful|The insolent boy answered back to the teacher.|in + sol (be used to): unusual rudeness
+instigate|ইনস্টিগেট|উসকানি দেওয়া|to start by urging|Who will instigate the quarrel?|in + stig (prick): prick into action`,
+"Unit 26: insular to laud":`insular|ইনসুলার|সংকীর্ণমনা|narrow-minded|The insular village distrusted outsiders.|insula = island
+insurgent|ইনসার্জেন্ট|বিদ্রোহী|a rebel|The insurgent forces took the town.|in + surg (rise): rise against
+integral|ইন্টিগ্রাল|অপরিহার্য অংশ|essential as a part of a whole|Teamwork is integral to our success.|integer = whole
+integrate|ইন্টিগ্রেট|একীভূত করা|to combine into one whole|The school will integrate computers into every class.|integer = whole
+intractable|ইনট্র্যাকটেবল|একরোখা, সমাধানে অনমনীয়|hard to control or solve|The war was an intractable problem.|in + tract (pull): cannot be pulled
+intrinsic|ইনট্রিনসিক|সহজাত|belonging to the real nature of something|Honesty has intrinsic value.|intra (within) + secus
+introspective|ইন্ট্রোস্পেকটিভ|আত্মমগ্ন, আত্মসমালোচনামূলক|looking into one's own thoughts|He is a quiet, introspective student.|intro (inside) + spect (look)
+invective|ইনভেকটিভ|তীব্র গালাগাল|harsh insulting language|The crowd shouted invective at the referee.|in + vect (carry): carries an attack
+inveterate|ইনভেটেরেট|চিরাচরিত, পাকা|firmly fixed by long habit|He is an inveterate gambler.|in + vet (old)
+irascible|ইরাসিবল|রাগী|easily angered|The irascible old man shouted at kids.|ira = anger
+ironic|আইরনিক|বিদ্রূপাত্মক, বিপরীতধর্মী|strange because the result is the opposite|It was ironic that the firehouse caught fire.|irony = opposite of what is expected
+irrevocable|ইরেভোকেবল|অপরিবর্তনীয়|impossible to take back|It was an irrevocable decision.|ir + re (back) + voc (call)
+itinerant|আইটিনারেন্ট|ভ্রাম্যমাণ|traveling from place to place|An itinerant doctor visited the villages.|iter = journey
+juxtapose|জাক্সটাপোজ|পাশাপাশি রাখা|to place side by side for contrast|The photo will juxtapose rich and poor homes.|juxta = near + pose
+kinetic|কিনেটিক|গতিশীল|relating to motion|A moving ball has kinetic energy.|kin = move
+labyrinth|ল্যাবিরিন্থ|গোলকধাঁধা|a maze|We got lost in the labyrinth of lanes.|laby sounds like "lost baby"
+lampoon|ল্যামপুন|ব্যঙ্গ করা|to mock in writing|The magazine will lampoon the minister.|lampoon from French lampons: let us drink, a mocking song
+languish|ল্যাংগুইশ|ম্লান হয়ে থাকা|to suffer in a weak state|The project began to languish without money.|langu = weak
+largess|লারজেস|উদার দান|generous giving|The rich man's largess fed the whole village.|large + ss: a large gift
+laud|লড|প্রশংসা করা|to praise|Critics laud the film's acting.|laud = loud praise`,
+"Unit 27: legacy to matriculate":`legacy|লেগাসি|উত্তরাধিকার|something handed down|She left a legacy of kindness.|leg = law, by will
+lethargy|লেথার্জি|জড়তা|a sleepy lack of energy|Lethargy set in after the heavy lunch.|Lethe = river of forgetting
+levity|লেভিটি|লঘুতা, হালকা মেজাজ|lightness in a serious moment|He added some levity to the dull meeting.|lev = light
+libel|লাইবেল|লিখিত মানহানি|false written statement that harms a name|The paper was sued for libel.|libel = little book
+litigate|লিটিগেট|মামলা লড়া|to take a dispute to court|They chose to litigate rather than settle.|lit (lawsuit) + ig (drive)
+lugubrious|লুগিউব্রিয়াস|বিষণ্ণ, শোকাকুল|sad and gloomy|A lugubrious tune played at the funeral.|lugubr = mourn
+luminous|লুমিনাস|আলোকোজ্জ্বল|giving off light|The moon was luminous that night.|lumin = light
+machination|ম্যাকিনেশন|ষড়যন্ত্র|a secret scheme|The machinations of his rivals ruined him.|machina = a tool, a plot
+magnanimous|ম্যাগন্যানিমাস|মহানুভব|generous and forgiving|The magnanimous winner praised the loser.|magna (great) + anim (spirit)
+malaise|ম্যালেইজ|অস্বস্তি|a vague feeling of unease|A general malaise settled over the town.|mal (bad) + aise (ease)
+malfeasance|ম্যালফিজেন্স|অসদাচরণ|wrongdoing by an official|The officer was fired for malfeasance.|mal + fais (do)
+malignant|ম্যালিগন্যান্ট|ক্ষতিকর, মারাত্মক|harmful and spreading|The doctor feared the growth was malignant.|mal + gn (born): born bad
+malinger|ম্যালিংগার|অসুস্থতার ভান করা|to pretend to be ill to avoid work|He tried to malinger to skip school.|mal + linger
+malleable|ম্যালিয়েবল|নমনীয়|easily shaped or influenced|Gold is a malleable metal.|malleus = hammer: can be hammered into shape
+mandate|ম্যানডেট|আদেশ, জনরায়|an official order or authority|The voters gave the party a clear mandate.|man (hand) + dat (give): handed down
+manifesto|ম্যানিফেস্টো|ইশতেহার|a public statement of plans|The party released its election manifesto.|mani (hand) + fest (struck): made plain
+marshal|মার্শাল|সংগঠিত করা|to gather and arrange|She tried to marshal her thoughts before speaking.|marshal was a horse servant who later led armies
+martial|মার্শাল|যুদ্ধসংক্রান্ত|relating to war|Karate is a martial art.|Mars = god of war
+martyr|মার্টার|শহীদ|a person who dies for a cause|The martyr's sacrifice is remembered every year.|martyr = witness
+matriculate|ম্যাট্রিকিউলেট|বিশ্ববিদ্যালয়ে ভর্তি হওয়া|to enroll in a college|She will matriculate at the university in July.|matric = register`,
+"Unit 28: maudlin to nebulous":`maudlin|মডলিন|অতি আবেগপ্রবণ|too sentimental, often when drunk or tearful|The maudlin song made everyone roll their eyes.|from Mary Magdalene, shown weeping
+maxim|ম্যাক্সিম|নীতিবাক্য|a short rule of conduct|"Honesty is the best policy" is a maxim.|max = greatest saying
+mediate|মিডিয়েট|মধ্যস্থতা করা|to help settle a dispute|A neutral elder will mediate the dispute.|medi = middle
+mellifluous|মেলিফ্লুয়াস|মধুর কণ্ঠের|sweet-sounding|The singer has a mellifluous voice.|mel = honey + flu (flow)
+mendicant|মেনডিক্যান্ট|ভিক্ষুক|a beggar|A mendicant sat at the temple gate.|mend = defect, one who begs
+mentor|মেন্টর|পথপ্রদর্শক|a trusted guide and teacher|My mentor taught me how to write.|Mentor was Odysseus's wise friend
+mercenary|মার্সিনারি|টাকার জন্য কাজ করা|working only for money|The mercenary soldier fought for the highest pay.|merc = pay
+metamorphosis|মেটামরফোসিস|রূপান্তর|a complete change of form|A caterpillar's metamorphosis ends in a butterfly.|meta (change) + morph (form)
+microcosm|মাইক্রোকজম|ক্ষুদ্র সংস্করণ|a small version of a larger whole|The village is a microcosm of the country.|micro (small) + cosm (world)
+minuscule|মিনাসকিউল|অতি ক্ষুদ্র|extremely small|A minuscule insect crawled across the page.|minus = less
+misanthropic|মিসানথ্রপিক|মানুষবিদ্বেষী|hating or distrusting people|The misanthropic writer lived alone.|mis (hate) + anthrop (human)
+mollify|মলিফাই|শান্ত করা|to calm someone's anger|A kind apology helped mollify the customer.|moll = soft: make soft
+monolithic|মনোলিথিক|একশিলা, অনমনীয়|large, uniform and unchanging|The monolithic system resisted change.|mono (one) + lith (stone)
+moribund|মরিবান্ড|মুমূর্ষু|near death or an end|The moribund industry needs new ideas.|mor = death
+morose|মরোস|বিষণ্ণ ও গোমড়া|sad and sulky|He grew morose after losing the match.|mor = habit: a sad habit of mind
+mortify|মর্টিফাই|চরম লজ্জায় ফেলা|to cause deep shame|Forgetting her name will mortify me.|mort (death) + fy: die of shame
+munificent|মিউনিফিসেন্ট|অতি উদার|very generous|A munificent donor built the library.|muni (gift) + fic (make)
+myriad|মিরিয়াড|অসংখ্য|countless|Myriad stars filled the night sky.|myria = ten thousand
+narcissism|নারসিসিজম|আত্মমুগ্ধতা|too much admiration of oneself|His narcissism made him hard to work with.|Narcissus loved his own reflection
+nebulous|নেবিউলাস|অস্পষ্ট|vague and unclear|He has only a nebulous idea of the plan.|nebula = cloud`,
+"Unit 29: nefarious to pacify":`nefarious|নিফেরিয়াস|জঘন্য, দুষ্ট|wicked|The villain had a nefarious plan.|ne (not) + fas (law)
+neologism|নিওলজিজম|নতুন শব্দ|a newly made word|"Selfie" was once a neologism.|neo (new) + log (word)
+nepotism|নেপটিজম|স্বজনপ্রীতি|favoring relatives|Nepotism filled the office with cousins.|nepos = nephew
+nominal|নমিনাল|নামমাত্র|small, in name only|The museum charges a nominal fee.|nomin = name
+nostalgia|নস্টালজিয়া|অতীতের জন্য মন কেমন|a longing for the past|Old songs fill me with nostalgia.|nostos (return home) + algia (pain)
+notorious|নটোরিয়াস|কুখ্যাত|famous for something bad|The road is notorious for accidents.|not = known
+novel|নভেল|নতুন, অভিনব|new and unusual|She had a novel idea for the fair.|nov = new
+nuance|নিউয়ান্স|সূক্ষ্ম পার্থক্য|a subtle difference|Translators must catch every nuance.|nu = cloud: shades of color
+obdurate|অবডিউরেট|একগুঁয়ে, কঠোরহৃদয়|stubborn and hard-hearted|The obdurate landlord refused to listen.|ob + dur (hard)
+obfuscate|অবফাস্কেট|ঘোলাটে করে তোলা|to make unclear on purpose|Don't obfuscate the facts with jargon.|ob + fusc (dark): darken it
+oblique|অব্লিক|তির্যক, পরোক্ষ|slanted or indirect|He made an oblique reference to the failure.|ob + liqu (bent)
+oblivion|অব্লিভিয়ন|বিস্মৃতি|the state of being forgotten|The old poet faded into oblivion.|ob + livi (smear out)
+obsequious|অবসিকুইয়াস|তোষামোদে অতি নত|too eager to please|The obsequious waiter bowed again and again.|ob + sequ (follow): follows like a shadow
+obtuse|অবটিউস|স্থূলবুদ্ধি|slow to understand|He is too obtuse to take a hint.|ob + tus (beat): blunt
+officious|অফিশাস|অযাচিত খবরদারি করা|too eager to give unwanted advice|The officious guard kept giving orders.|offici = duty, overdoing it
+onerous|ওনারাস|কষ্টসাধ্য|heavy and burdensome|Filling the long form was an onerous task.|oner = burden
+opulent|অপিউলেন্ট|বিলাসবহুল|rich and luxurious|They stayed in an opulent hotel.|opul = wealth
+orthodox|অর্থোডক্স|গোঁড়া, প্রথাগত|following traditional beliefs|He holds orthodox views about teaching.|ortho (right) + dox (opinion)
+ostensible|অস্টেনসিবল|প্রকাশ্য, বাহ্যিক|apparent but maybe not true|The ostensible reason was illness.|osten = show
+pacify|প্যাসিফাই|শান্ত করা|to calm|A lullaby will pacify the baby.|pac = peace + fy`,
+"Unit 30: palliate to peremptory":`palliate|প্যালিয়েট|সাময়িক উপশম করা|to ease without curing|Medicine can palliate the pain.|pall = cloak: to cover the pain
+palpable|প্যালপেবল|স্পষ্ট অনুভবযোগ্য|clear enough to feel|The tension in the room was palpable.|palp = touch
+paltry|পলট্রি|তুচ্ছ|very small and worthless|He earned a paltry sum for the job.|paltry sounds like "pelt-ry": worthless skins
+panacea|প্যানাসিয়া|সর্বরোগহর ওষুধ|a cure for everything|Money is not a panacea for all problems.|pan (all) + ace (cure)
+paradigm|প্যারাডাইম|আদর্শ নমুনা|a typical pattern or model|The study created a new paradigm for teaching.|para (beside) + deigma (example)
+parochial|প্যারোকিয়াল|সংকীর্ণ দৃষ্টির|limited to a small area of view|The paper has a parochial outlook.|paroch = parish: a small district
+parody|প্যারডি|ব্যঙ্গানুকৃতি|a funny imitation|The show is a parody of old movies.|para (beside) + ode (song)
+parsimonious|পার্সিমোনিয়াস|অতি কৃপণ|very unwilling to spend|The parsimonious uncle never gave gifts.|pars = spare
+patent|প্যাটেন্ট|স্পষ্ট; আবিষ্কারের স্বত্ব|obvious, or an official right to an invention|The patent lies with the inventor.|patent = open
+paternal|প্যাটার্নাল|পিতৃসুলভ|like a father|He gave paternal advice to the young staff.|pater = father
+patriarch|প্যাট্রিয়ার্ক|পরিবারের প্রধান পুরুষ|the male head of a family or group|The patriarch blessed the whole family.|patri (father) + arch (rule)
+patrician|প্যাট্রিশিয়ান|অভিজাত|of a noble family|The patrician family owned half the town.|patri (father): sons of senators
+patronize|প্যাট্রনাইজ|অনুগ্রহের ভাব দেখানো; পৃষ্ঠপোষকতা করা|to treat as inferior, or to support|Don't patronize me, I understand fine.|patron = father figure
+pedantic|পেড্যান্টিক|খুঁতখুঁতে পণ্ডিতি|too fussy about small rules|The pedantic teacher corrected every comma.|paidagogos = a boy's tutor
+pedestrian|পেডেস্ট্রিয়ান|সাদামাটা; পথচারী|dull, or one who walks|His essay was clear but pedestrian.|ped = foot: walking slowly
+pejorative|পেজরেটিভ|অবমাননাসূচক|expressing contempt|"Lazy" can be a pejorative word.|pejor = worse
+penchant|পেনশান্ত|ঝোঁক|a strong liking|She has a penchant for old films.|French pencher = lean toward
+penitent|পেনিটেন্ট|অনুতপ্ত|feeling sorry for wrongdoing|The penitent boy apologized to everyone.|pen = pain: pained by guilt
+pensive|পেনসিভ|চিন্তামগ্ন|quietly thoughtful|She sat pensive by the window.|pens = think
+peremptory|পেরেম্পটরি|কর্তৃত্বপূর্ণ|commanding and not open to refusal|He gave a peremptory order to leave.|per + empt (take): takes away all choice`,
+"Unit 31: perfunctory to poignant":`perfunctory|পারফাংকটরি|দায়সারা|done without care|He gave the report a perfunctory glance.|per + funct (do): just get it done
+peripatetic|পেরিপ্যাটেটিক|ঘুরে বেড়ানো|walking about from place to place|A peripatetic tutor taught in several villages.|peri (around) + pat (walk)
+periphery|পেরিফেরি|প্রান্তসীমা|the outer edge|Slums spread along the periphery of the city.|peri (around) + pher (carry)
+perjury|পারজারি|মিথ্যা সাক্ষ্য|lying under oath|The witness was jailed for perjury.|per (through) + jur (swear): swearing falsely
+permeate|পার্মিয়েট|ভেতরে ছড়িয়ে পড়া|to spread through everything|The smell of spices will permeate the house.|per (through) + me (go)
+pernicious|পার্নিশাস|মারাত্মক ক্ষতিকর|harmful in a slow, hidden way|Gossip can be pernicious to a team.|per (through) + nec (death): deadly
+perquisite|পারকুইজিট|বাড়তি সুবিধা|an extra benefit of a job|A free car is a perquisite of the post.|per + quis (seek): extra sought
+pertinent|পারটিনেন্ট|প্রাসঙ্গিক|relevant to the matter|Please ask only pertinent questions.|per + tin (hold): holds to the point
+perturb|পারটার্ব|অস্থির করা|to disturb or worry|The strange noise began to perturb us.|per + turb (confuse)
+peruse|পারুজ|মনোযোগ দিয়ে পড়া|to read carefully|She will peruse the contract before signing.|per (thoroughly) + use
+pervade|পারভেড|সর্বত্র ছড়িয়ে থাকা|to spread through every part|A sense of joy will pervade the town at Eid.|per (through) + vad (go)
+petulant|পেটিউল্যান্ট|খিটখিটে, অভিমানী|childishly bad-tempered|The petulant boy slammed the door.|pet = rush at: lashes out
+philistine|ফিলিস্টাইন|শিল্প-সংস্কৃতিতে অনাগ্রহী ব্যক্তি|a person who does not care for art|The philistine laughed at the poetry.|a name for an uncultured people
+pious|পাইয়াস|ধর্মপ্রাণ|deeply religious|The pious woman prayed every dawn.|pi = dutiful
+pivotal|পিভটাল|মূল চাবিকাঠি|of central importance|She played a pivotal role in the project.|pivot = the point things turn on
+plaintive|প্লেইনটিভ|করুণ সুরের|sad and mournful|A plaintive cry came from the well.|plaint = complaint
+platitude|প্ল্যাটিটিউড|গতানুগতিক উপদেশ|a dull, overused remark|He offered a platitude instead of real help.|plat = flat: a flat, dull saying
+plebeian|প্লিবিয়ান|সাধারণ মানুষের|common, of the lower class|His plebeian tastes amused the nobles.|pleb = the crowd
+plethora|প্লেথোরা|প্রাচুর্য|an excessive amount|A plethora of choices confused her.|pleth = full
+poignant|পয়েন্যান্ট|মর্মস্পর্শী|deeply touching|The film's ending was poignant.|poign = prick: pricks the heart`,
+"Unit 32: polarize to prodigious":`polarize|পোলারাইজ|দুই মেরুতে ভাগ করা|to divide into opposite groups|The issue will polarize the voters.|polar = two opposite poles
+polemic|পলেমিক|তীব্র বিতর্কমূলক লেখা|a strong written attack or argument|His essay was a polemic against waste.|polem = war
+portent|পোর্টেন্ট|অশুভ লক্ষণ|a sign of something to come|The dark sky was a portent of a storm.|por (forth) + tend (stretch)
+postulate|পস্টিউলেট|প্রস্তাব বা ধরে নেওয়া|to assume as a basis for argument|Scientists postulate that the universe is expanding.|postul = demand
+precedent|প্রেসিডেন্ট|নজির|an earlier example used as a guide|The ruling set a precedent for later cases.|pre (before) + ced (go)
+precept|প্রিসেপ্ট|নীতি, উপদেশ|a rule for behavior|"Do no harm" is her guiding precept.|pre + cept (take): taken beforehand
+precipitate|প্রিসিপিটেট|তড়িঘড়ি ঘটানো|to cause suddenly|The news may precipitate a crisis.|pre + cap (head): headlong
+precipitous|প্রিসিপিটাস|খাড়া; হঠাৎ|very steep or sudden|They walked along a precipitous path.|pre + cap (head): head first
+preclude|প্রিক্লুড|আগেই বন্ধ করে দেওয়া|to make impossible|Rain may preclude a picnic.|pre + clud (shut)
+precursor|প্রিকার্সর|অগ্রদূত|something that comes before|The telegraph was a precursor of the telephone.|pre + curs (run): runs ahead
+predilection|প্রিডিলেকশন|বিশেষ পছন্দ|a special liking|She has a predilection for sweets.|pre + dilect (love)
+preeminent|প্রিএমিনেন্ট|শ্রেষ্ঠ|outstanding above all others|He is the preeminent poet of his age.|pre + eminent
+preempt|প্রিএমপ্ট|আগেভাগে ব্যবস্থা নেওয়া|to act first to prevent|We must preempt the problem before it grows.|pre + empt (buy): buy it first
+premise|প্রেমিস|ধরে নেওয়া ভিত্তি|a statement an argument is based on|The premise of his plan is wrong.|pre + mis (send): sent before
+prepossess|প্রিপজেস|আগেই প্রভাবিত করা|to impress favorably in advance|Her warm smile will prepossess the judges.|pre + possess: take hold in advance
+prerogative|প্রিরগাটিভ|বিশেষ অধিকার|a special right|Choosing the team is the captain's prerogative.|pre + rog (ask): asked first
+prevail|প্রিভেইল|জয়ী হওয়া|to win or be widespread|Truth will prevail in the end.|pre + vail (strong)
+pristine|প্রিস্টিন|অক্ষত, আদিম বিশুদ্ধ|clean and untouched|The lake remains pristine.|prist = earliest
+prodigal|প্রডিগ্যাল|অমিতব্যয়ী|wastefully spending|The prodigal heir spent his fortune in a year.|pro + ag (drive): drives money away
+prodigious|প্রডিজাস|বিশাল, অসাধারণ|huge and amazing|He has a prodigious memory.|prodigy = marvel`,
+"Unit 33: prodigy to provincial":`prodigy|প্রডিজি|প্রতিভাধর শিশু|a very gifted young person|The boy was a chess prodigy.|prod = forth: something amazing set forth
+profane|প্রফেইন|অপবিত্র, অশ্রদ্ধাপূর্ণ|disrespectful toward sacred things|He was scolded for his profane language.|pro (outside) + fan (temple)
+profess|প্রফেস|ঘোষণা করা, দাবি করা|to declare openly|She did profess her love for music.|pro (forth) + fess (speak)
+proficient|প্রফিশিয়েন্ট|দক্ষ|skilled|She is proficient in three languages.|pro + fic (do): does well
+profligate|প্রফ্লিগেট|উচ্ছৃঙ্খল ও অপব্যয়ী|wasteful and careless|The profligate heir ruined the estate.|pro + flig (strike): struck down
+profound|প্রফাউন্ড|গভীর|very deep|The speech made a profound impression.|pro + fund (bottom)
+profuse|প্রফিউস|প্রচুর|plentiful and flowing|He offered profuse thanks.|pro + fus (pour)
+proletariat|প্রোলিটেরিয়াট|শ্রমজীবী শ্রেণি|the working class|The party claimed to speak for the proletariat.|prole = offspring: the class with only children as wealth
+proliferate|প্রলিফারেট|দ্রুত বেড়ে যাওয়া|to increase rapidly|Shops proliferate near the new station.|proli (offspring) + fer (bear)
+prolific|প্রলিফিক|প্রচুর ফলনশীল|producing a lot|She is a prolific writer.|proli (offspring) + fic (make)
+propensity|প্রপেনসিটি|প্রবণতা|a natural tendency|He has a propensity to talk too much.|pro + pend (hang): hangs toward
+propitious|প্রপিশাস|অনুকূল|favorable|It was a propitious time to start a business.|pro + pet (seek): sought as favorable
+proponent|প্রপোনেন্ট|সমর্থক|a person who supports an idea|He is a strong proponent of free education.|pro (for) + pon (put)
+proprietary|প্রপ্রাইটারি|মালিকানাধীন|owned and protected by a company|The recipe is proprietary.|propri = own
+propriety|প্রপ্রাইটি|শিষ্টাচার|proper behavior|They behaved with propriety at the ceremony.|propri = proper
+proscribe|প্রস্ক্রাইব|নিষিদ্ধ করা|to forbid|The school will proscribe phones in class.|pro (before) + scrib (write): written down as banned
+proselytize|প্রসেলিটাইজ|মত পরিবর্তনে প্ররোচিত করা|to try to convert people to a belief|He did not proselytize, he only listened.|prosel = newcomer
+protagonist|প্রোট্যাগনিস্ট|মূল চরিত্র|the main character|The protagonist of the novel is a young teacher.|prot (first) + agon (contest)
+protract|প্রোট্র্যাক্ট|দীর্ঘায়িত করা|to make longer|Don't protract the meeting with small talk.|pro + tract (pull): pull out longer
+provincial|প্রভিনশিয়াল|সংকীর্ণ মনের, প্রাদেশিক|narrow-minded, or of a province|His provincial views surprised the visitors.|province = far from the capital`,
+"Unit 34: provisional to refute":`provisional|প্রভিজনাল|সাময়িক|temporary|The provisional result will be confirmed later.|provis = foresee
+proximity|প্রক্সিমিটি|নৈকট্য|nearness|The school's proximity to home is a plus.|proxim = nearest
+purported|পার্পোর্টেড|কথিত, দাবিকৃত|claimed, but maybe not true|The purported author denied it.|pur + port (carry): carries a claim
+putative|পিউটেটিভ|অনুমিত|generally supposed|The putative leader of the gang was arrested.|put = think
+qualify|কোয়ালিফাই|যোগ্য হওয়া; শর্ত জুড়ে দেওয়া|to be fit, or to limit a statement|She will qualify for the final round.|qual = kind: of the right kind
+qualitative|কোয়ালিটেটিভ|গুণগত|about quality, not number|We did a qualitative study of reader opinions.|qual = kind
+querulous|কোয়েরুলাস|অভিযোগপ্রবণ|always complaining|The querulous customer kept finding faults.|quer = complain
+quixotic|কুইকসটিক|অবাস্তব আদর্শবাদী|romantic but unrealistic|His quixotic plan to end all traffic failed.|from the novel hero Don Quixote
+ramification|র্যামিফিকেশন|শাখা-প্রভাব|a complicated consequence|The law has many ramifications for small shops.|ram = branch
+rancor|র্যাঙ্কার|পুরনো তিক্ততা|deep, lasting bitterness|There was no rancor after the match.|rancor sounds like rank odor: something gone bad
+rebuke|রিবিউক|তিরস্কার করা|to scold sharply|The teacher will rebuke any latecomer.|re + buke (hit)
+rebut|রিবাট|খণ্ডন করা|to argue against with evidence|She tried to rebut the claim with facts.|re (back) + but (strike)
+recalcitrant|রিক্যালসিট্র্যান্ট|অবাধ্য|stubbornly disobedient|The recalcitrant mule would not move.|re + calc (heel): kicks back with the heel
+recant|রিক্যান্ট|আগের কথা প্রত্যাহার করা|to take back a statement|The witness had to recant his earlier story.|re + cant (sing): sing it back
+reclusive|রিক্লুসিভ|নির্জনবাসী|preferring to live alone|The reclusive painter never gave interviews.|re + clus (shut)
+recondite|রেকনডাইট|দুর্বোধ্য, গভীর|little known and hard to grasp|He studies a recondite branch of math.|re + cond (hide)
+recrimination|রিক্রিমিনেশন|পাল্টা দোষারোপ|blaming each other|The meeting ended in bitter recrimination.|re (back) + crimin (accuse)
+redolent|রেডোলেন্ট|সুগন্ধি; স্মৃতিবাহী|smelling of, or suggesting|The kitchen was redolent of fresh bread.|re + ol (smell)
+redundant|রিডান্ডান্ট|অপ্রয়োজনীয় পুনরাবৃত্ত|unnecessary because repeated|Delete the redundant sentence.|re + und (wave): overflowing
+refute|রিফিউট|খণ্ডন করে ভুল প্রমাণ করা|to prove wrong|The data refute his theory.|re + fut (beat down)`,
+"Unit 35: reiterate to revere":`reiterate|রিইটারেট|পুনরায় বলা|to say again|Let me reiterate the main point.|re + iter (again)
+relegate|রেলিগেট|নিচে নামিয়ে দেওয়া|to move to a lower position|The team was relegated to the second division.|re + leg (send): sent down
+relentless|রিলেন্টলেস|নাছোড়, নির্মম|never giving up or easing|The relentless heat tired everyone.|re + lent (soft) + less: never softens
+remonstrate|রিমনস্ট্রেইট|প্রতিবাদ জানানো|to protest or argue against|Parents came to remonstrate with the principal.|re + monstr (show): show objection
+renaissance|রেনেসাঁস|নবজাগরণ|a revival|The city saw a renaissance of art.|re (again) + nais (born)
+renounce|রিনাউন্স|পরিত্যাগ করা|to give up formally|He chose to renounce his claim to the land.|re + nunc (announce)
+reparation|রেপারেশন|ক্ষতিপূরণ|payment for a wrong|The firm paid reparation to the victims.|re + par (prepare): put right
+repercussion|রিপারকাশন|পরোক্ষ ফলাফল|an indirect, often bad result|The decision had serious repercussion for workers.|re + percuss (strike): a blow that echoes
+replenish|রিপ্লেনিশ|আবার ভরে দেওয়া|to fill again|We must replenish the water supply.|re + plen (full)
+replete|রিপ্লিট|পরিপূর্ণ|full of something|The speech was replete with jokes.|re + plet (fill)
+reprehensible|রেপ্রিহেনসিবল|নিন্দনীয়|deserving blame|Lying to a friend is reprehensible.|re + prehend (seize): to be seized and blamed
+reprisal|রিপ্রাইজাল|প্রতিশোধমূলক ব্যবস্থা|an act of revenge|He feared reprisal for speaking out.|re + prise (take back)
+reproach|রিপ্রোচ|ভর্ৎসনা|to express disapproval|She will reproach him for being late.|re + proch (near): bring a fault near
+reprove|রিপ্রুভ|তিরস্কার করা|to scold gently|Mother will reprove him for the mess.|re + prove
+repudiate|রিপিউডিয়েট|প্রত্যাখ্যান করা|to reject firmly|The leader will repudiate the false claim.|repudium = divorce
+requisite|রেকুইজিট|অপরিহার্য|required|A passport is requisite for the trip.|re + quis (seek): sought as needed
+resolute|রেজোলিউট|দৃঢ়সংকল্প|firm in purpose|She was resolute in her decision.|re + solut (loosen): not loosened
+respite|রেসপিট|অবকাশ|a short rest|The rain gave a brief respite from the heat.|re + spect (look back): a pause to look back
+reticent|রেটিসেন্ট|স্বল্পভাষী|unwilling to speak freely|He was reticent about his past.|re + tic (silent)
+revere|রিভিয়ার|শ্রদ্ধা করা|to deeply respect|Students revere their old teacher.|re + ver (fear, awe)`,
+"Unit 36: rigorous to sentient":`rigorous|রিগরাস|কঠোর ও নিখুঁত|strict and thorough|They follow a rigorous training plan.|rig = stiff
+robust|রোবাস্ট|সবল|strong and healthy|The plant is robust and grows fast.|robur = oak: strong
+rogue|রোগ|বদমাশ|a dishonest person|The rogue cheated every customer.|rogue sounds like rug: pulls the rug
+rudimentary|রুডিমেন্টারি|প্রাথমিক|basic and undeveloped|He has only a rudimentary knowledge of French.|rud = raw
+rustic|রাস্টিক|গ্রাম্য|simple and country-like|They stayed in a rustic cabin.|rus = country
+saccharine|স্যাকারিন|অতি মিষ্টি, কৃত্রিম|too sweet|The saccharine song made me wince.|saccharin = artificial sweetener
+sacrilege|স্যাক্রিলেজ|পবিত্র বস্তুর অবমাননা|disrespect toward holy things|Damaging the shrine was a sacrilege.|sacr (holy) + leg (steal)
+sacrosanct|স্যাক্রোস্যাঙ্কট|পবিত্র ও অলঙ্ঘ্য|too important to be touched|Privacy is sacrosanct in this house.|sacr (holy) + sanct (holy)
+sagacious|সাগেইশাস|প্রাজ্ঞ|wise and sharp-minded|The sagacious elder solved the dispute.|sag = wise
+salient|সেলিয়েন্ট|সবচেয়ে চোখে পড়ার মতো|most noticeable|List the salient points of the lesson.|sal = leap: leaps out at you
+salutary|স্যালিউটারি|উপকারী|good for you|The trip had a salutary effect on him.|salut = health
+sanctimonious|স্যাঙ্কটিমোনিয়াস|ধার্মিকতার ভান করা|pretending to be morally superior|His sanctimonious speech annoyed everyone.|sanct (holy) + monious: acting holy
+sanguine|স্যাঙ্গুইন|আশাবাদী|cheerfully hopeful|She is sanguine about the results.|sangu = blood: a warm, red-cheeked mood
+scintillate|সিন্টিলেট|ঝলমল করা|to sparkle|Stars scintillate on a clear night.|scintilla = a spark
+scrupulous|স্ক্রুপিউলাস|অতি সৎ ও সতর্ক|very careful and honest|She keeps scrupulous accounts.|scrupulus = a small sharp stone that pricks the conscience
+scrutinize|স্ক্রুটিনাইজ|খুঁটিয়ে দেখা|to examine closely|The inspector will scrutinize every bill.|scrut = search through rags
+secular|সেকুলার|ধর্মনিরপেক্ষ|not connected with religion|The school offers a secular education.|saecul = age, this world
+sedition|সিডিশন|রাষ্ট্রদ্রোহিতা|speech or action inciting revolt|He was charged with sedition.|se (apart) + it (go): going apart from the state
+segregate|সেগ্রিগেট|আলাদা করে রাখা|to separate|Hospitals segregate patients with infections.|se (apart) + greg (flock)
+sentient|সেনশিয়েন্ট|অনুভূতিসম্পন্ন|able to feel and perceive|Animals are sentient beings.|sent = feel`,
+"Unit 37: sequester to steadfast":`sequester|সিকোয়েস্টার|আলাদা করে রাখা|to keep apart or isolate|The jury was sequestered during the trial.|sequest = a trustee, set apart
+serendipity|সেরেনডিপিটি|আকস্মিক সৌভাগ্য|a happy accident|Finding the old book was pure serendipity.|coined from the tale of the three princes of Serendip
+servile|সার্ভাইল|দাসসুলভ|too eager to obey|The servile clerk agreed to everything.|serv = slave
+sinister|সিনিস্টার|অশুভ|suggesting evil|A sinister shadow crossed the wall.|sinister = left: the unlucky side
+slander|স্ল্যান্ডার|মিথ্যা মানহানি করা|a false spoken statement that harms a name|He sued her for slander.|slander sounds like scandal
+sloth|স্লথ|আলস্য|laziness|Sloth keeps many people from success.|slow + th
+sobriety|সোব্রাইয়েটি|সংযম, সচেতনতা|calm seriousness, or not being drunk|He spoke with great sobriety.|sober → sobriety
+solicitous|সলিসিটাস|উদ্বিগ্নভাবে যত্নশীল|caring and concerned|The nurse was solicitous of the patient.|soli (whole) + cit (move): moved with concern
+solvent|সলভেন্ট|ঋণ শোধে সক্ষম|able to pay debts|The company is solvent again.|solv = loosen: free of debt
+soporific|সোপরিফিক|ঘুম পাড়ানো|causing sleep|The teacher's voice was soporific.|sop = sleep
+spawn|স্পন|জন্ম দেওয়া, ডিম পাড়া|to produce in large numbers|The hit song would spawn many copies.|spawn is what fish lay
+specious|স্পিশাস|ভুয়া যুক্তিসম্পন্ন|seeming right but false|He gave a specious argument.|spec = look: looks good
+sporadic|স্পোরাডিক|বিক্ষিপ্ত|happening now and then|Sporadic gunfire was heard at night.|spor = seed scattered here and there
+spurious|স্পিউরিয়াস|ভুয়া|not genuine|The article contained spurious claims.|spur = false
+squalor|স্কোয়ালার|নোংরা দুরবস্থা|dirty and wretched conditions|The family lived in squalor.|squal = dirty
+squander|স্কোয়ান্ডার|অপচয় করা|to waste|Don't squander your time on games.|squander = scatter foolishly
+stagnation|স্ট্যাগনেশন|স্থবিরতা|no movement or growth|Economic stagnation worried the nation.|stagn = pool of still water
+static|স্ট্যাটিক|স্থির|not moving or changing|Prices have been static for a year.|stat = stand
+staunch|স্টনচ|অবিচল|loyal and firm|He is a staunch supporter of the team.|staunch holds fast, stopping a leak
+steadfast|স্টেডফাস্ট|অটল|firm and unwavering|She stayed steadfast in her goal.|stead (place) + fast (fixed)`,
+"Unit 38: stigmatize to surreptitious":`stigmatize|স্টিগমাটাইজ|কলঙ্কিত করা|to mark as shameful|Society should not stigmatize the poor.|stigma = a mark burned on skin
+stipulate|স্টিপিউলেট|শর্ত হিসেবে নির্দিষ্ট করা|to set as a condition|The contract will stipulate the payment date.|stipul = a bargain
+stoic|স্টোয়িক|ধৈর্যশীল, নির্বিকার|calmly enduring pain|He was stoic about the loss.|Stoics taught calm acceptance
+stricture|স্ট্রিকচার|কঠোর সমালোচনা বা বিধিনিষেধ|a strong criticism or limit|The code places strictures on speech.|strict + ure
+strife|স্ট্রাইফ|বিবাদ|bitter conflict|The village was torn by strife.|strife = strive against each other
+stringent|স্ট্রিনজেন্ট|কঠোর|very strict|The factory follows stringent safety rules.|string: tied tight
+stymie|স্টাইমি|বাধা দেওয়া|to block progress|Lack of funds will stymie the plan.|from golf: a ball blocking the hole
+subjugate|সাবজুগেট|পদানত করা|to bring under control|The army tried to subjugate the region.|sub (under) + jug (yoke)
+sublime|সাব্লাইম|মহান, অনিন্দ্য|of great beauty or excellence|The view from the peak was sublime.|sub (up to) + lim (threshold)
+subordinate|সাবর্ডিনেট|অধস্তন|lower in rank|The manager gave tasks to a subordinate.|sub (under) + ordin (rank)
+substantive|সাবস্ট্যান্টিভ|সারগর্ভ|having real meaning|The talks produced no substantive result.|substan = what stands under
+subtle|সাটল|সূক্ষ্ম|delicate and hard to notice|There is a subtle difference in taste.|sub (under) + tel (web): finely woven
+subversive|সাবভার্সিভ|অন্তর্ঘাতমূলক|trying to undermine authority|The poem was banned as subversive.|sub + vers (turn): turn from below
+succinct|সাকসিংক্ট|সংক্ষিপ্ত ও স্পষ্ট|brief and clear|She gave a succinct answer.|sub + cinct (gird): belted tight
+succumb|সাকাম|হার মানা|to give in|He had to succumb to exhaustion.|sub + cumb (lie down)
+supercilious|সুপারসিলিয়াস|দাম্ভিক, তাচ্ছিল্যকারী|looking down on others|His supercilious smile annoyed us.|super + cili (eyelid): raised eyebrow
+superficial|সুপারফিশিয়াল|ভাসাভাসা|shallow, on the surface|The cut is only superficial.|super + fici (face): only the face
+superfluous|সুপারফ্লুয়াস|বাহুল্য|more than needed|Remove superfluous words from your essay.|super + flu (flow): overflowing
+surfeit|সারফিট|অতিরিক্ত যোগান|an excess|A surfeit of sweets made him ill.|sur + feit (make): overdone
+surreptitious|সারেপটিশাস|গোপন|done secretly|He took a surreptitious look at the answers.|sub + rept (snatch): snatched secretly`,
+"Unit 39: surrogate to transcend":`surrogate|সারোগেট|বদলি|a substitute|The teacher acted as a surrogate parent.|sub + rog (ask): appointed in place
+sycophant|সিকোফ্যান্ট|চাটুকার|a flatterer who seeks favor|The manager was surrounded by sycophant staff.|syco (fig) + phant (show)
+synthesis|সিনথেসিস|সংশ্লেষণ|combining parts into a whole|The essay is a synthesis of many ideas.|syn (together) + thesis
+tacit|ট্যাসিট|অব্যক্ত সম্মতি|understood without being said|They had a tacit agreement.|tacit = silent
+tangential|ট্যানজেনশিয়াল|প্রসঙ্গ-বহির্ভূত|only slightly connected|His remark was tangential to the topic.|tang = touch: touches only briefly
+tangible|ট্যানজিবল|বাস্তব, স্পর্শযোগ্য|able to be touched or seen|We need tangible proof.|tang = touch
+tantamount|ট্যান্টামাউন্ট|সমতুল্য|equal in effect|Silence is tantamount to agreement here.|tant (so much) + amount
+tautological|টটোলজিক্যাল|পুনরুক্তিপূর্ণ|saying the same thing twice|"Free gift" is tautological.|taut = the same + log (word)
+temerity|টেমেরিটি|ধৃষ্টতা|reckless boldness|He had the temerity to argue with the judge.|temer = rash
+temperate|টেম্পারেট|মিতাচারী, মৃদু|moderate|The region has a temperate climate.|temper = mix in right amounts
+tenable|টেনেবল|টেকসই (যুক্তি)|able to be defended|His argument is no longer tenable.|ten = hold
+tenacious|টেনেশাস|নাছোড়|holding on firmly|She is tenacious in her studies.|ten = hold
+tentative|টেনটেটিভ|অস্থায়ী, দ্বিধাজড়িত|not final or sure|We made a tentative plan for Friday.|tent = try
+tenuous|টেনিউয়াস|ক্ষীণ|very thin or weak|The link between the two events is tenuous.|tenu = thin
+terse|টার্স|সংক্ষিপ্ত ও রুক্ষ|brief and abrupt|He gave a terse reply.|ters = wiped clean of extra words
+theology|থিওলজি|ধর্মতত্ত্ব|the study of religion|He studies theology at the university.|theo (god) + logy
+tirade|টাইরেড|দীর্ঘ রাগান্বিত ভাষণ|a long angry speech|The coach launched into a tirade.|tir = draw out
+touchstone|টাচস্টোন|মাপকাঠি|a standard for judging|Honesty is the touchstone of a good leader.|a stone once used to test gold
+tout|টাউট|জোর প্রচার করা|to praise or promote loudly|The ad will tout the new phone.|tout sounds like shout
+transcend|ট্রান্সেন্ড|ছাড়িয়ে যাওয়া|to rise above limits|Great music can transcend language.|trans (across) + scend (climb)`,
+"Unit 40: transgress to vestige":`transgress|ট্রান্সগ্রেস|সীমা লঙ্ঘন করা|to go beyond a rule or limit|Never transgress the school rules.|trans (across) + gress (step)
+trepidation|ট্রেপিডেশন|শঙ্কা|fear and anxiety|She entered the exam hall with trepidation.|trep = tremble
+turpitude|টার্পিটিউড|নৈতিক হীনতা|wicked behavior|He was fired for moral turpitude.|turp = ugly
+ubiquitous|ইউবিকুইটাস|সর্বব্যাপী|found everywhere|Phones are ubiquitous today.|ubi = where: everywhere
+unconscionable|আনকনশনেবল|অন্যায্য, বিবেকহীন|shamefully unfair|The price rise was unconscionable.|un + conscience
+unctuous|আংকচুয়াস|তেলতেলে, মেকি-মধুর|too smooth and flattering|The unctuous salesman flattered everyone.|unct = oil: oily
+uniform|ইউনিফর্ম|একরূপ|the same throughout|The bricks are of uniform size.|uni (one) + form
+unremitting|আনরিমিটিং|অবিরাম|never stopping|She worked with unremitting effort.|un + remit (ease off)
+unwitting|আনউইটিং|অজান্তে|not aware|He was an unwitting helper in the scheme.|un + wit (know)
+urbane|আরবেইন|মার্জিত, নাগরিক|polished and polite|The urbane host welcomed everyone.|urb = city
+utilitarian|ইউটিলিটেরিয়ান|উপযোগিতাভিত্তিক|valuing usefulness over beauty|The room has plain, utilitarian furniture.|util = use
+utopia|ইউটোপিয়া|আদর্শ সমাজ|a perfect imaginary place|They dreamed of a utopia without hunger.|u (no) + topos (place): a place that does not exist
+vacillate|ভ্যাসিলেট|দোদুল্যমান হওয়া|to keep changing one's mind|Don't vacillate, make a decision.|vacill = sway
+vapid|ভ্যাপিড|নীরস|dull and lifeless|The talk was vapid and long.|vapid = flat like stale drink
+vehement|ভিহিমেন্ট|প্রবল|strong and passionate|He gave a vehement denial.|veh = carry: carried away by feeling
+venal|ভিনাল|ঘুষখোর|open to bribes|The venal officer took money for favors.|ven = for sale
+venerate|ভেনারেট|পূজনীয় জ্ঞান করা|to respect deeply|Villagers venerate the old teacher.|vener = love, worship
+verisimilitude|ভেরিসিমিলিটিউড|বাস্তবতার আভাস|the look of being real|The film has great verisimilitude.|veri (true) + simil (like)
+vernacular|ভার্ন্যাকুলার|মাতৃভাষা, আঞ্চলিক ভাষা|the everyday language of a region|The poem is written in the vernacular.|verna = a home-born slave
+vestige|ভেস্টিজ|অবশেষ|a trace of something gone|Only a vestige of the old wall remains.|vestig = footprint`,
+"Unit 41: vex to zealous":`vex|ভেক্স|বিরক্ত করা|to annoy|Loud noise began to vex the neighbors.|vex sounds like "x": it crosses you
+vicarious|ভাইকেরিয়াস|পরোক্ষ অনুভূতির|felt through someone else|He enjoyed a vicarious thrill watching the race.|vic = in place of
+vicissitude|ভিসিসিটিউড|ভাগ্যের উত্থান-পতন|a change of fortune|She faced many vicissitudes in life.|vic = change
+vilify|ভিলিফাই|কুৎসা রটানো|to speak badly of|The press did vilify him unfairly.|vil = cheap, vile
+vindicate|ভিন্ডিকেট|নির্দোষ প্রমাণ করা|to clear of blame|New evidence will vindicate him.|vin + dic (say): to say he is right
+vindictive|ভিন্ডিকটিভ|প্রতিহিংসাপরায়ণ|wanting revenge|The vindictive neighbor reported them.|vindict = revenge
+virulent|ভিরুলেন্ট|বিষাক্ত, তীব্র|extremely harmful or bitter|The virulent attack shocked the fans.|vir = poison
+visionary|ভিশনারি|দূরদর্শী|having great ideas for the future|The visionary leader planned the new city.|vision + ary
+vitiate|ভিশিয়েট|দূষিত করা, নষ্ট করা|to spoil or weaken|Dishonesty will vitiate the whole result.|vit = vice
+vitriolic|ভিট্রিওলিক|অম্লবর্ষী, তীব্র কটু|full of bitter criticism|The editor wrote a vitriolic reply.|vitriol = a strong acid
+vociferous|ভোসিফারাস|চিৎকারকারী|loud and insistent|The vociferous crowd demanded answers.|voc (voice) + fer (carry)
+volatile|ভোলাটাইল|অস্থির, উবে-যাওয়া|quick to change or explode|The market is volatile this week.|vol = fly
+volition|ভোলিশন|ইচ্ছাশক্তি|the power to choose|He left of his own volition.|vol = wish
+wanton|ওয়ান্টন|অকারণ ও নির্মম|cruel and without reason|The wanton destruction of the park angered all.|wan (lacking) + ton (trained)
+willful|উইলফুল|ইচ্ছাকৃত, একগুঁয়ে|done on purpose, or stubborn|It was a willful act of damage.|will + ful
+wistful|উইস্টফুল|আকুল, মনমরা|sadly longing|She gave a wistful look at the old house.|wist = longing
+zealous|জেলাস|উদ্যমী|full of eager energy|The zealous volunteers cleaned the beach.|zeal = eager passion`,
+"Unit 42: abstemious to compliant":`abstemious|অ্যাবস্টিমিয়াস|মিতাহারী, সংযমী|sparing, especially in eating and drinking|My abstemious grandfather never takes a second plate.|abs = away from too much
+accrete|অ্যাক্রিট|ধীরে ধীরে জমে বাড়া|to grow by gradual addition|Silt will accrete at the river mouth over many years.|ac (to) + cre (grow)
+amass|অ্যামাস|সঞ্চয় করা, জড়ো করা|to collect a large amount|He managed to amass a fortune from trading.|amass = make a mass
+ambulatory|অ্যাম্বিউলেটরি|হাঁটতে সক্ষম|able to walk|The patient was ambulatory two days after surgery.|amble = walk
+amity|অ্যামিটি|বন্ধুত্ব, সৌহার্দ্য|friendship|The two villages have lived in amity for decades.|ami = friend
+animated|অ্যানিমেটেড|প্রাণবন্ত|lively and full of movement|They had an animated discussion about cricket.|anima = life
+antiseptic|অ্যান্টিসেপটিক|জীবাণুমুক্ত, জীবাণুনাশক|free from germs, very clean|Clean the wound with an antiseptic solution.|anti (against) + septic (infection)
+arid|অ্যারিড|শুষ্ক, নীরস|extremely dry, or dull|Few crops grow in such arid land.|arid sounds like "a rid of water"
+authentic|অথেনটিক|খাঁটি, আসল|real, genuine|The museum confirmed that the letter was authentic.|authentic = from the real author
+authoritarian|অথরিটেরিয়ান|স্বৈরাচারী, কর্তৃত্ববাদী|demanding strict obedience|His authoritarian boss allowed no questions.|authority taken too far
+baleful|বেইলফুল|অশুভ, হিংস্র|menacing, harmful|The guard gave us a baleful stare.|bale = evil
+beneficent|বেনেফিসেন্ট|কল্যাণকর, পরোপকারী|doing good|A beneficent donor built the school.|bene (good) + fic (do)
+bereave|বিরিভ|প্রিয়জন হারানো, বঞ্চিত করা|to leave sad through a loss, especially a death|The flood may bereave many families.|bereaved = robbed of someone dear
+bias|বায়াস|পক্ষপাত|prejudice, a leaning to one side|A good judge must be free from bias.|bias = a slant
+brawn|ব্রন|পেশিশক্তি|muscles, physical strength|This job needs brains more than brawn.|brawn = big arms
+brook|ব্রুক|সহ্য করা|to tolerate|The teacher will brook no delay.|usually used as "brook no"
+chronology|ক্রোনোলজি|ঘটনাক্রম, কালপঞ্জি|the order of events in time|The report gives a chronology of the war.|chron = time
+coda|কোডা|সমাপনী অংশ|a closing passage, especially in music|The song ends with a quiet coda.|coda = tail
+compliant|কমপ্লায়েন্ট|অনুগত, নমনীয়|willing to obey or yield|The new worker was quiet and compliant.|comply = obey`,
+"Unit 43: conjoin to enthrall":`conjoin|কনজয়েন|যুক্ত করা, একত্র হওয়া|to join together|The two streams conjoin near the village.|con (together) + join
+contrite|কনট্রাইট|অনুতপ্ত|deeply sorry|He looked contrite after shouting at his mother.|contrite = crushed by guilt
+contumacious|কনটিউমেইশাস|অবাধ্য, উদ্ধত|stubbornly disobedient|The contumacious witness refused to answer.|contumacious = contrary
+correlate|কোরিলেট|সম্পর্কযুক্ত হওয়া|to show a relationship between two things|Study hours often correlate with results.|co + relate
+deplete|ডিপ্লিট|নিঃশেষ করা|to use up, to reduce|Overfishing will deplete the river.|de (opposite) + plete (fill)
+desecrate|ডেসিক্রেট|অপবিত্র করা|to damage or disrespect a holy place|No one should desecrate a place of worship.|de + sacred
+disavow|ডিসঅ্যাভাউ|অস্বীকার করা|to deny any connection with|The leader tried to disavow his earlier remarks.|dis (not) + avow (admit)
+discomfit|ডিসকামফিট|অপ্রস্তুত করা, বিব্রত করা|to confuse or embarrass|The sudden question seemed to discomfit him.|think of discomfort
+discourse|ডিসকোর্স|আলোচনা, বক্তৃতা|formal talk on a subject|The book improved public discourse on health.|course of talk
+disseminate|ডিসেমিনেট|ছড়িয়ে দেওয়া, প্রচার করা|to spread widely|We use the radio to disseminate flood warnings.|semin = seed
+dissonant|ডিসোন্যান্ট|বেসুরো, অসংগত|harsh in sound, in disagreement|The dissonant notes hurt my ears.|dis (apart) + son (sound)
+divergent|ডাইভারজেন্ট|ভিন্নমুখী|differing in opinion|The brothers hold divergent views on money.|di (apart) + verge (turn)
+divert|ডাইভার্ট|দিক পরিবর্তন করা|to change the direction of|Police had to divert traffic around the market.|di (away) + vert (turn)
+doggerel|ডগারেল|নিম্নমানের ছড়া|comic, badly made verse|He calls his own poems mere doggerel.|poetry fit for a dog
+drone|ড্রোন|একঘেয়ে সুরে বকে যাওয়া|to talk on in a dull way|The speaker continued to drone for an hour.|drone = a low, constant hum
+economical|ইকোনমিক্যাল|মিতব্যয়ী, সাশ্রয়ী|careful with money or resources|A bicycle is an economical way to travel.|economy = saving
+effluvium|ইফ্লুভিয়াম|দুর্গন্ধযুক্ত বাষ্প|an unpleasant vapor or smell|An effluvium rose from the blocked drain.|ef (out) + flu (flow)
+enhance|এনহ্যান্স|বৃদ্ধি করা, উন্নত করা|to make better|Good lighting will enhance the room.|enhance = raise higher
+enthrall|এনথ্রল|মুগ্ধ করা|to hold the full attention of|The magician can enthrall any child.|thrall = captive`,
+"Unit 44: erratic to gerrymander":`erratic|ইর‍্যাটিক|অনিয়মিত, খামখেয়ালি|unpredictable, not regular|The bus service here is erratic.|err = wander
+exigent|এক্সিজেন্ট|জরুরি|needing immediate action|The doctor left to handle an exigent case.|exigent = exit now, urgent
+exorbitance|এগজরবিট্যান্স|মাত্রাতিরিক্ততা|an excessively large amount|Tenants complained about the exorbitance of the rent.|ex (out) + orbit
+exposition|এক্সপোজিশন|ব্যাখ্যা, বিশদ বিবরণ|a detailed explanation|She gave a clear exposition of the theory.|expose an idea fully
+exuberant|এগজুবারেন্ট|উচ্ছ্বসিত, প্রাচুর্যময়|very joyful and energetic|The exuberant fans filled the streets.|uber = very much
+facilitate|ফ্যাসিলিটেট|সহজতর করা|to make easier|The new bridge will facilitate trade.|facil = easy
+fanatic|ফ্যানাটিক|অন্ধভক্ত, গোঁড়া|an extremely devoted follower|My cousin is a football fanatic.|a fan taken to extremes
+fickle|ফিকল|চঞ্চল, অস্থিরমতি|changing one's mind often|Public opinion can be fickle.|fickle flickers like a flame
+flag|ফ্ল্যাগ|নিস্তেজ হয়ে পড়া|to weaken or slow down|Our energy began to flag after noon.|a flag droops without wind
+flaunt|ফ্লন্ট|জাহির করা|to show off|He likes to flaunt his new phone.|flaunt = flash it
+flippant|ফ্লিপ্যান্ট|হালকা ও অশ্রদ্ধাপূর্ণ|not serious where one should be|His flippant answer annoyed the examiner.|flip = toss off lightly
+forbear|ফরবেয়ার|বিরত থাকা|to hold back from doing|I could not forbear from laughing.|bear it and wait
+foster|ফস্টার|লালন করা, উৎসাহ দেওয়া|to encourage the growth of|Clubs foster friendship among students.|a foster parent raises a child
+frivolous|ফ্রিভোলাস|তুচ্ছ, চপল|not serious|Don't waste time on frivolous arguments.|frivolous = full of fun, no weight
+fulsome|ফুলসাম|অতিরঞ্জিত, বিরক্তিকর রকম বেশি|excessive to the point of being disgusting|His fulsome praise sounded false.|too full
+gainsay|গেইনসে|অস্বীকার করা|to deny or contradict|Nobody can gainsay her honesty.|gain = against, say
+garner|গার্নার|সংগ্রহ করা, অর্জন করা|to gather and store|The film managed to garner much praise.|garner sounds like gather
+genial|জিনিয়াল|সদয়, হাসিখুশি|cheerful and friendly|Our genial host served tea.|a genie who smiles
+gerrymander|জেরিম্যান্ডার|সুবিধামতো নির্বাচনী সীমানা সাজানো|to redraw voting districts for political advantage|The party tried to gerrymander the districts.|named after Governor Gerry`,
+"Unit 45: goad to jeopardy":`goad|গোড|উসকে দেওয়া, খোঁচানো|to urge or provoke|His friends tried to goad him into fighting.|a goad is a cattle stick
+gullible|গালিবল|সহজে প্রতারিত হয় এমন|too ready to believe|Gullible buyers believed the fake offer.|a gull swallows anything
+hedonistic|হিডোনিস্টিক|ভোগবাদী|seeking pleasure above all|He left his hedonistic life behind.|hedon = pleasure
+heed|হিড|মনোযোগ দিয়ে মানা|to listen to and follow|Please heed the doctor's advice.|heed = hear and do
+hindrance|হিন্ড্র্যান্স|বাধা|something that gets in the way|Heavy bags are a hindrance on a hike.|hinder = block
+homeostasis|হোমিওস্টেসিস|অভ্যন্তরীণ ভারসাম্য|a body's tendency to keep a stable state|Sweating helps maintain homeostasis.|homeo (same) + stasis (standing)
+hone|হোন|শান দেওয়া, দক্ষতা বাড়ানো|to sharpen or improve|She practises daily to hone her skills.|a hone is a sharpening stone
+idiom|ইডিয়ম|বাগধারা|a phrase with its own special meaning|"Break the ice" is a common idiom.|idio = one's own
+impromptu|ইমপ্রম্পটু|প্রস্তুতি ছাড়া, তাৎক্ষণিক|done without preparation|He gave an impromptu speech.|in + prompt: on the spot
+improvident|ইমপ্রভিডেন্ট|অদূরদর্শী, অপব্যয়ী|not planning for the future|An improvident farmer sold all his seed.|im (not) + provide
+impudent|ইমপিউডেন্ট|ধৃষ্ট, বেয়াদব|rude and disrespectful|The impudent boy mocked his elder.|im (not) + pud (shame)
+inadvertent|ইনঅ্যাডভার্টেন্ট|অনিচ্ছাকৃত, অসাবধানতাবশত|done without intention|It was an inadvertent mistake.|in (not) + advert (turn attention)
+inchoate|ইনকোয়েট|অপরিণত, সবে শুরু হওয়া|just beginning, not yet formed|The plan is still inchoate.|in = just entering
+incursion|ইনকারশন|আকস্মিক অনুপ্রবেশ|a sudden hostile invasion|Soldiers stopped an incursion at the border.|in + cur (run)
+ineluctable|ইনিলাকটেবল|অনিবার্য|impossible to escape|Old age is an ineluctable fact.|in (not) + escape
+innumerable|ইনিউমারেবল|অগণিত|too many to count|There are innumerable stars in the sky.|in (not) + number
+insolvent|ইনসলভেন্ট|দেউলিয়া|unable to pay debts|The firm became insolvent last year.|in (not) + solve the debt
+intransigent|ইনট্রানসিজেন্ট|আপসহীন, একরোখা|refusing to compromise|Both sides remained intransigent.|in (not) + transact
+jeopardy|জেপার্ডি|বিপদ, ঝুঁকি|danger|The strike put many jobs in jeopardy.|Jeopardy! risks your score`,
+"Unit 46: kinship to paradox":`kinship|কিনশিপ|আত্মীয়তা|family relationship or close bond|She felt a kinship with other poets.|kin = relatives
+laconic|ল্যাকোনিক|স্বল্পভাষী, সংক্ষিপ্ত|using very few words|His laconic reply was just "Fine."|Laconians (Spartans) spoke little
+lax|ল্যাক্স|শিথিল, ঢিলেঢালা|not strict or careful|Security at the gate was lax.|lax = relax
+levee|লেভি|বাঁধ|an embankment that prevents flooding|The levee saved the village from the river.|lev = raise
+ligneous|লিগনিয়াস|কাষ্ঠল|like wood|Jute has a ligneous core.|lign = wood
+mandatory|ম্যান্ডেটরি|বাধ্যতামূলক|required by rule|Wearing a helmet is mandatory.|mand = order
+manifest|ম্যানিফেস্ট|সুস্পষ্ট|clear and obvious|Her joy was manifest on her face.|mani (hand): can be touched
+marred|মার্ড|ক্ষতিগ্রস্ত, নষ্ট|damaged or spoiled|Rain marred the whole ceremony.|mar sounds like "mark" that spoils
+maverick|ম্যাভারিক|স্বাধীনচেতা, প্রথাবিরোধী|one who does not follow the group|He is a maverick among scientists.|Maverick left his cattle unbranded
+meander|মিঅ্যান্ডার|এঁকেবেঁকে চলা|to wander slowly in curves|Rivers meander across the plain.|the Meander river in Turkey winds a lot
+merger|মার্জার|একীভূতকরণ|a joining of two into one|The merger created a bigger bank.|merge = combine
+motility|মোটিলিটি|চলনক্ষমতা|the power to move on its own|The test measures the motility of the cells.|mot = move
+neophyte|নিওফাইট|নবিশ, শিক্ষানবিশ|a beginner|I am a neophyte in programming.|neo = new
+nullify|নালিফাই|বাতিল করা, অকার্যকর করা|to cancel the effect of|One mistake can nullify all your effort.|null = nothing
+oscillate|অসিলেট|দোলা, ওঠানামা করা|to swing back and forth|The needle began to oscillate.|think of an oscillator circuit
+ossify|অসিফাই|হাড়ে পরিণত হওয়া, অনমনীয় হওয়া|to turn into bone, become rigid|Old habits may ossify with age.|oss = bone
+panegyric|প্যানিজিরিক|স্তুতি, গুণকীর্তন|lofty praise|The poet wrote a panegyric to the king.|a speech praising before all
+paradox|প্যারাডক্স|আপাত-বিরোধী সত্য|a statement that seems contradictory but may be true|It is a paradox that haste causes delay.|para (beyond) + dox (belief)`,
+"Unit 47: parallel to reciprocal":`parallel|প্যারালাল|সাদৃশ্য, তুলনা|a similarity or comparison|The writer draws a parallel between the two wars.|parallel lines run alike
+parsimony|পার্সিমনি|কৃপণতা|stinginess|His parsimony kept the house cold.|parsimony = part with no money
+partisan|পার্টিজান|পক্ষাবলম্বী, দলীয়|a strong supporter of one side|He is a loyal partisan of his party.|part = side
+pathology|প্যাথোলজি|রোগবিদ্যা|the study of diseases|She works in the pathology lab.|path (suffering) + logy (study)
+pedagogue|পেডাগগ|কড়া ও পুঁথিনির্ভর শিক্ষক|a strict, narrow teacher|The old pedagogue insisted on memorising.|ped = child
+peripheral|পেরিফেরাল|গৌণ, প্রান্তিক|not central or important|Cost is only a peripheral issue here.|peri = around the edge
+piquant|পিকান্ট|ঝাঁঝালো, মুখরোচক|pleasantly sharp in taste|The pickle has a piquant flavour.|piquant pricks the tongue
+placid|প্ল্যাসিড|শান্ত|calm and peaceful|The lake was placid in the morning.|plac = please, calm
+plumb|প্লাম|গভীরতা মাপা, তলিয়ে দেখা|to measure or explore the depth of|Scientists try to plumb the ocean.|plumb = a lead weight on a line
+predecessor|প্রেডিসেসর|পূর্বসূরি|one who came before|The new manager praised her predecessor.|pre = before
+pretentious|প্রিটেনশাস|ভানপূর্ণ, আত্মম্ভরী|trying to seem important|His pretentious words impressed no one.|pretend
+probity|প্রোবিটি|সততা|honesty and integrity|The officer is known for his probity.|prob = good, proven
+problematic|প্রবলেম্যাটিক|সমস্যাজনক, সন্দেহজনক|doubtful or causing difficulty|The results are problematic.|problem
+propinquity|প্রোপিংকুইটি|নৈকট্য|nearness|Propinquity made the neighbours friends.|prop = near
+pundit|পান্ডিট|বিশেষজ্ঞ, পণ্ডিত|an expert who gives opinions|Every pundit predicted a draw.|from the Sanskrit "pandit"
+pungent|পানজেন্ট|ঝাঁজালো, তীক্ষ্ণ|sharp in taste or smell|Mustard oil has a pungent smell.|pung = prick
+rampart|র‍্যামপার্ট|দুর্গপ্রাচীর|a defensive wall|Guards walked along the rampart.|a ramp of earth that guards
+reciprocal|রেসিপ্রোকাল|পারস্পরিক|given and received by both|Friendship needs reciprocal respect.|re (back) and pro (forward)`,
+"Unit 48: rejuvenate to squalid":`rejuvenate|রিজুভিনেট|পুনরুজ্জীবিত করা|to make young or fresh again|A short nap can rejuvenate you.|re (again) + juven (young)
+remorse|রিমোর্স|অনুশোচনা|deep regret for a wrong|He felt remorse for his harsh words.|re (again) + mors (bite): it bites again and again
+reprobate|রিপ্রোবেট|দুশ্চরিত্র লোক|a wicked, immoral person|The old reprobate cheated his own friends.|re (not) + probate (approve)
+repugnant|রিপাগন্যান্ট|ঘৃণ্য|causing strong dislike|Cruelty to animals is repugnant.|re (against) + pugn (fight)
+rescind|রিসিন্ড|রদ করা|to cancel officially|The board may rescind the order.|re + scind (cut)
+retract|রিট্র্যাক্ট|প্রত্যাহার করা|to take back|The paper had to retract the story.|re (back) + tract (pull)
+ribald|রিবল্ড|অশ্লীল রসিকতাপূর্ণ|vulgar in a joking way|His ribald jokes offended the guests.|ribald = rude and bold
+rivet|রিভেট|দৃষ্টি আটকে রাখা|to hold one's attention|The final over will rivet every viewer.|a rivet fixes metal in place
+sage|সেইজ|জ্ঞানী, প্রাজ্ঞ|wise from experience|Our teacher gave us sage advice.|a sage is an old wise person
+salubrious|স্যালুব্রিয়াস|স্বাস্থ্যকর|good for health|They moved to a salubrious hill town.|salu = health
+sanction|স্যাংকশন|অনুমোদন করা|to approve officially|The council will sanction the budget.|sanct = make holy, approve
+satiric|স্যাটিরিক|ব্যঙ্গাত্মক|using irony to mock|He drew a satiric cartoon.|satire = mockery
+saturnine|স্যাটার্নাইন|বিষণ্ন, গোমড়ামুখো|gloomy and sluggish|His saturnine face rarely smiled.|Saturn is the slow, gloomy planet
+savor|সেভার|তারিয়ে উপভোগ করা|to enjoy slowly|Sit down and savor your tea.|savor = flavor
+sinuous|সিনিউয়াস|আঁকাবাঁকা|having many curves|A sinuous road climbs the hill.|sine wave curves
+skeptical|স্কেপটিক্যাল|সন্দিহান|doubting|I am skeptical about that claim.|skeptic asks "really?"
+spendthrift|স্পেন্ডথ্রিফট|অপব্যয়ী|one who wastes money|The spendthrift lost his savings in a month.|spends his thrift
+squalid|স্কোয়ালিড|নোংরা, জঘন্য|dirty and wretched|The workers lived in squalid rooms.|squal sounds like "so foul"`,
+"Unit 49: stanza to welter":`stanza|স্ট্যানজা|কবিতার স্তবক|a group of lines in a poem|Read the first stanza aloud.|stan = stand, a stopping place
+sterile|স্টেরাইল|অনুর্বর, বন্ধ্যা|unable to produce anything|The talk was long but sterile.|sterilised = nothing grows
+sullen|সালেন|মুখভার, গোমড়া|silently gloomy|He sat sullen in the corner.|sullen sounds like sulk
+taut|টট|টানটান|tightly stretched|Keep the rope taut.|taut = tight
+tedious|টিডিয়াস|ক্লান্তিকর, একঘেয়ে|boring and tiring|Copying the data by hand is tedious.|tedi = tired
+temperament|টেম্পারামেন্ট|মেজাজ, স্বভাব|a person's nature|She has a calm temperament.|temper
+timbre|ট্যামবার|স্বরের গুণ|the quality of a sound apart from pitch|The flute has a soft timbre.|timbre tells instruments apart
+torpor|টরপর|জড়তা, অলসতা|sluggishness, inactivity|The heat left us in a torpor.|torp = numb
+tractable|ট্র্যাকটেবল|বাধ্য, সহজে সামলানো যায়|easy to control or manage|The problem became tractable with a computer.|tract = pull, easy to lead
+transitory|ট্রানজিটরি|ক্ষণস্থায়ী|not lasting long|The pain was only transitory.|trans = pass across
+truculent|ট্রাকিউলেন্ট|হিংস্র, ঝগড়াটে|aggressively hostile|The truculent customer shouted at everyone.|truck into a fight
+unprecedented|আনপ্রেসিডেন্টেড|অভূতপূর্ব|never happening before|The city saw unprecedented rain.|un + precede
+untoward|আনটোওয়ার্ড|অনভিপ্রেত, অশোভন|unfortunate or improper|Nothing untoward happened on the trip.|not going toward the good
+vacuous|ভ্যাকিউয়াস|অন্তঃসারশূন্য|lacking ideas or intelligence|The speech was full of vacuous promises.|vacuum = empty
+virtuoso|ভার্চুওসো|ওস্তাদ, গুণী শিল্পী|a master performer|The violin virtuoso amazed us.|virtue = great skill
+viscous|ভিসকাস|সান্দ্র, ঘন আঠালো|thick and sticky|Honey is more viscous than water.|viscosity from physics
+voluminous|ভলিউমিনাস|বিশাল, ঢিলেঢালা|very large or roomy|He carried a voluminous bag.|volume
+welter|ওয়েল্টার|বিশৃঙ্খল স্তূপ|a confused mass|I was lost in a welter of details.|welter = helter-skelter`
+};
+const BX={"pernicious": "গুজব দলের জন্য ধীরে ধীরে মারাত্মক ক্ষতিকর হতে পারে।", "perquisite": "পদটির একটি বাড়তি সুবিধা হলো বিনা খরচের গাড়ি।", "pertinent": "দয়া করে শুধু প্রাসঙ্গিক প্রশ্ন করুন।", "perturb": "অদ্ভুত শব্দটি আমাদের অস্থির করে তুলল।", "peruse": "সই করার আগে সে চুক্তিটি মনোযোগ দিয়ে পড়বে।", "pervade": "ঈদে শহরজুড়ে আনন্দের আমেজ ছড়িয়ে থাকে।", "petulant": "খিটখিটে ছেলেটি দড়াম করে দরজা বন্ধ করল।", "philistine": "শিল্পে অনাগ্রহী লোকটি কবিতা নিয়ে হাসল।", "pious": "ধর্মপ্রাণ নারী প্রতিদিন ভোরে প্রার্থনা করতেন।", "pivotal": "প্রকল্পে সে এক কেন্দ্রীয় ভূমিকা নিয়েছিল।", "plaintive": "কূপ থেকে একটি করুণ কান্না ভেসে এল।", "platitude": "সে সত্যিকারের সাহায্যের বদলে গতানুগতিক উপদেশ দিল।", "plebeian": "তার সাধারণ রুচি অভিজাতদের হাসাল।", "plethora": "অতিরিক্ত বিকল্প তাকে বিভ্রান্ত করল।", "poignant": "ছবির শেষটা ছিল মর্মস্পর্শী।", "polarize": "বিষয়টি ভোটারদের দুই মেরুতে ভাগ করবে।", "polemic": "তার প্রবন্ধটি ছিল অপচয়ের বিরুদ্ধে তীব্র যুক্তিতর্ক।", "portent": "কালো আকাশ ঝড়ের পূর্বলক্ষণ ছিল।", "postulate": "বিজ্ঞানীরা ধরে নেন মহাবিশ্ব প্রসারিত হচ্ছে।", "precedent": "রায়টি পরবর্তী মামলার জন্য নজির হলো।", "precept": "\"ক্ষতি কোরো না\" তার পথনির্দেশক নীতি।", "precipitate": "খবরটি হঠাৎ সংকট ডেকে আনতে পারে।", "precipitous": "তারা এক খাড়া পথ ধরে হাঁটল।", "preclude": "বৃষ্টি পিকনিক অসম্ভব করে দিতে পারে।", "precursor": "টেলিগ্রাফ ছিল টেলিফোনের অগ্রদূত।", "predilection": "মিষ্টির প্রতি তার বিশেষ পছন্দ আছে।", "preeminent": "সে তার যুগের শ্রেষ্ঠ কবি।", "preempt": "সমস্যা বাড়ার আগেই আমাদের ব্যবস্থা নিতে হবে।", "premise": "তার পরিকল্পনার ভিত্তিই ভুল।", "prepossess": "তার উষ্ণ হাসি বিচারকদের আগেই মুগ্ধ করবে।", "prerogative": "দল বাছাই করা অধিনায়কের বিশেষ অধিকার।", "prevail": "শেষ পর্যন্ত সত্যই জয়ী হবে।", "pristine": "হ্রদটি এখনো অক্ষত ও নির্মল আছে।", "prodigal": "অমিতব্যয়ী উত্তরাধিকারী এক বছরে সব সম্পদ উড়িয়ে দিল।", "prodigious": "তার স্মৃতিশক্তি অসাধারণ।", "prodigy": "ছেলেটি ছিল দাবায় এক প্রতিভাধর শিশু।", "profane": "অশ্রদ্ধাপূর্ণ ভাষার জন্য তাকে বকা হলো।", "profess": "সে খোলাখুলি সংগীতের প্রতি ভালোবাসা জানাল।", "proficient": "সে তিনটি ভাষায় দক্ষ।", "profligate": "উচ্ছৃঙ্খল ও অপব্যয়ী উত্তরাধিকারী জমিদারি ধ্বংস করল।", "profound": "ভাষণটি গভীর ছাপ ফেলল।", "profuse": "সে প্রচুর ধন্যবাদ জানাল।", "proletariat": "দলটি শ্রমজীবী শ্রেণির মুখপাত্র হওয়ার দাবি করল।", "proliferate": "নতুন স্টেশনের কাছে দোকান দ্রুত বাড়ছে।", "prolific": "সে একজন প্রচুর-লিখিয়ে লেখক।", "propensity": "তার বেশি কথা বলার প্রবণতা আছে।", "propitious": "ব্যবসা শুরুর জন্য সময়টা ছিল অনুকূল।", "proponent": "সে বিনামূল্যের শিক্ষার জোরালো সমর্থক।", "proprietary": "রেসিপিটি কোম্পানির নিজস্ব মালিকানাধীন।", "propriety": "অনুষ্ঠানে তারা শিষ্টাচার বজায় রাখল।", "proscribe": "স্কুল ক্লাসে ফোন নিষিদ্ধ করবে।", "proselytize": "সে কাউকে মত বদলাতে প্ররোচিত করেনি, শুধু শুনেছে।", "protagonist": "উপন্যাসের মূল চরিত্র এক তরুণ শিক্ষক।", "protract": "ফালতু কথায় সভা দীর্ঘ কোরো না।", "provincial": "তার সংকীর্ণ মনোভাব অতিথিদের অবাক করল।", "provisional": "সাময়িক ফলাফল পরে নিশ্চিত করা হবে।", "proximity": "বাড়ির কাছে স্কুল হওয়াটা সুবিধার।", "purported": "কথিত লেখক তা অস্বীকার করলেন।", "putative": "দলটির অনুমিত নেতা গ্রেপ্তার হলো।", "qualify": "সে ফাইনালের জন্য যোগ্য হবে।", "qualitative": "আমরা পাঠকের মতামতের একটি গুণগত পর্যালোচনা করলাম।", "querulous": "অভিযোগপ্রবণ ক্রেতা কেবলই দোষ খুঁজছিল।", "quixotic": "সব যানজট শেষ করার তার অবাস্তব পরিকল্পনা ব্যর্থ হলো।", "ramification": "আইনটির ছোট দোকানের ওপর নানা জটিল প্রভাব আছে।", "rancor": "ম্যাচের পর কোনো তিক্ততা ছিল না।", "rebuke": "শিক্ষক দেরিতে আসা যে কাউকে ভর্ৎসনা করবেন।", "rebut": "সে তথ্য দিয়ে দাবিটি খণ্ডন করতে চাইল।", "recalcitrant": "অবাধ্য খচ্চরটি নড়তে চাইল না।", "recant": "সাক্ষীকে আগের বয়ান প্রত্যাহার করতে হলো।", "reclusive": "নির্জনবাসী চিত্রকর কখনো সাক্ষাৎকার দিতেন না।", "recondite": "সে গণিতের এক দুর্বোধ্য শাখা নিয়ে পড়ে।", "recrimination": "সভাটি তিক্ত পাল্টা দোষারোপে শেষ হলো।", "redolent": "রান্নাঘরটি টাটকা রুটির গন্ধে ভরা ছিল।", "redundant": "অপ্রয়োজনীয় বাক্যটি মুছে ফেলো।", "refute": "তথ্যগুলো তার তত্ত্বকে ভুল প্রমাণ করে।", "reiterate": "আমি মূল কথাটা আবার বলি।", "relegate": "দলটিকে দ্বিতীয় বিভাগে নামিয়ে দেওয়া হলো।", "relentless": "নির্মম গরমে সবাই ক্লান্ত হয়ে পড়ল।", "remonstrate": "অভিভাবকরা অধ্যক্ষের কাছে প্রতিবাদ জানাতে এলেন।", "renaissance": "শহরে শিল্পের নবজাগরণ দেখা দিল।", "renounce": "সে জমির দাবি ছেড়ে দিল।", "reparation": "প্রতিষ্ঠানটি ক্ষতিগ্রস্তদের ক্ষতিপূরণ দিল।", "repercussion": "সিদ্ধান্তটির কর্মীদের ওপর গুরুতর প্রতিক্রিয়া পড়ল।", "replenish": "আমাদের পানির মজুত আবার ভরতে হবে।", "replete": "বক্তৃতাটি রসিকতায় পরিপূর্ণ ছিল।", "reprehensible": "বন্ধুকে মিথ্যা বলা নিন্দনীয়।", "reprisal": "মুখ খোলার জন্য সে প্রতিশোধের ভয় পাচ্ছিল।", "reproach": "সে দেরির জন্য তাকে ভর্ৎসনা করবে।", "reprove": "মা অগোছালো ভাবের জন্য তাকে বকবেন।", "repudiate": "নেতা ভুয়া দাবিটি জোর দিয়ে প্রত্যাখ্যান করবেন।", "requisite": "ভ্রমণের জন্য পাসপোর্ট অপরিহার্য।", "resolute": "সে নিজের সিদ্ধান্তে দৃঢ় ছিল।", "respite": "বৃষ্টি গরম থেকে সামান্য অবকাশ দিল।", "reticent": "সে অতীত নিয়ে কথা বলতে অনিচ্ছুক ছিল।", "revere": "ছাত্ররা তাদের প্রবীণ শিক্ষককে গভীর শ্রদ্ধা করে।", "rigorous": "তারা কঠোর প্রশিক্ষণ-পরিকল্পনা মানে।", "robust": "গাছটি সবল ও দ্রুত বাড়ে।", "rogue": "বদমাশটি প্রতিটি ক্রেতাকে ঠকাল।", "rudimentary": "ফরাসি ভাষায় তার শুধু প্রাথমিক জ্ঞান আছে।", "rustic": "তারা এক গ্রাম্য কুটিরে থাকল।", "saccharine": "অতি মিষ্টি গানটি আমাকে অস্বস্তিতে ফেলল।", "sacrilege": "পবিত্র স্থান নষ্ট করা ছিল অবমাননা।", "sacrosanct": "এই বাড়িতে গোপনীয়তা অলঙ্ঘ্য।", "sagacious": "প্রাজ্ঞ প্রবীণ বিবাদটি মিটিয়ে দিলেন।", "salient": "পাঠের সবচেয়ে গুরুত্বপূর্ণ বিষয়গুলো লেখো।", "salutary": "ভ্রমণটি তার ওপর উপকারী প্রভাব ফেলল।", "sanctimonious": "তার ধার্মিকতার ভানকরা বক্তৃতা সবাইকে বিরক্ত করল।", "sanguine": "সে ফলাফল নিয়ে আশাবাদী।", "scintillate": "পরিষ্কার রাতে তারা ঝলমল করে।", "scrupulous": "সে অতি সতর্ক ও সৎভাবে হিসাব রাখে।", "scrutinize": "পরিদর্শক প্রতিটি বিল খুঁটিয়ে দেখবেন।", "secular": "স্কুলটি ধর্মনিরপেক্ষ শিক্ষা দেয়।", "sedition": "তার বিরুদ্ধে রাষ্ট্রদ্রোহিতার অভিযোগ আনা হলো।", "segregate": "হাসপাতাল সংক্রমিত রোগীদের আলাদা রাখে।", "sentient": "প্রাণীরা অনুভূতিসম্পন্ন প্রাণী।", "sequester": "বিচারের সময় জুরিদের আলাদা রাখা হলো।", "serendipity": "পুরনো বইটি পাওয়াটা ছিল নিছক সৌভাগ্যের ঘটনা।", "servile": "দাসসুলভ কেরানি সব কিছুতে হ্যাঁ বলল।", "sinister": "এক অশুভ ছায়া দেয়ালের ওপর দিয়ে গেল।", "slander": "সে মুখে মিথ্যা মানহানির জন্য তার বিরুদ্ধে মামলা করল।", "sloth": "আলস্য অনেক মানুষকে সাফল্য থেকে দূরে রাখে।", "sobriety": "সে খুব গম্ভীর সংযমের সাথে কথা বলল।", "solicitous": "নার্স রোগীর প্রতি যত্নশীল ছিলেন।", "solvent": "কোম্পানিটি আবার ঋণ শোধের ক্ষমতা ফিরে পেয়েছে।", "soporific": "শিক্ষকের কণ্ঠ ঘুম পাড়ানোর মতো ছিল।", "spawn": "হিট গানটি অনেক অনুকরণের জন্ম দেবে।", "specious": "সে একটি ভুয়া অথচ বিশ্বাসযোগ্য-শোনা যুক্তি দিল।", "sporadic": "রাতে বিক্ষিপ্ত গুলির শব্দ শোনা গেল।", "spurious": "প্রবন্ধটিতে ভুয়া দাবি ছিল।", "squalor": "পরিবারটি নোংরা দুরবস্থায় বাস করত।", "squander": "খেলায় সময় অপচয় কোরো না।", "stagnation": "অর্থনৈতিক স্থবিরতা জাতিকে চিন্তায় ফেলল।", "static": "এক বছর ধরে দাম স্থির আছে।", "staunch": "সে দলের অবিচল সমর্থক।", "steadfast": "সে নিজের লক্ষ্যে অটল ছিল।", "stigmatize": "সমাজের উচিত গরিবকে কলঙ্কিত না করা।", "stipulate": "চুক্তিতে টাকা দেওয়ার তারিখ শর্ত হিসেবে থাকবে।", "stoic": "সে ক্ষতির মুখেও নির্বিকার ছিল।", "stricture": "বিধিটি কথা বলার ওপর কড়া নিষেধ আরোপ করেছে।", "strife": "গ্রামটি বিবাদে ছিন্নভিন্ন হলো।", "stringent": "কারখানাটি কঠোর নিরাপত্তা-বিধি মানে।", "stymie": "অর্থের অভাব পরিকল্পনাটিকে আটকে দেবে।", "subjugate": "সেনাবাহিনী অঞ্চলটিকে পদানত করতে চাইল।", "sublime": "শৃঙ্গ থেকে দৃশ্যটি ছিল অনিন্দ্য সুন্দর।", "subordinate": "ম্যানেজার একজন অধস্তনকে কাজ দিলেন।", "substantive": "আলোচনা থেকে কোনো সারগর্ভ ফল এল না।", "subtle": "স্বাদে একটি সূক্ষ্ম পার্থক্য আছে।", "subversive": "কবিতাটি অন্তর্ঘাতমূলক বলে নিষিদ্ধ হলো।", "succinct": "সে সংক্ষিপ্ত ও স্পষ্ট উত্তর দিল।", "succumb": "ক্লান্তির কাছে তাকে হার মানতে হলো।", "supercilious": "তার তাচ্ছিল্যের হাসি আমাদের বিরক্ত করল।", "superficial": "ক্ষতটি শুধু ওপরের চামড়ায়।", "superfluous": "রচনা থেকে বাহুল্য শব্দ বাদ দাও।", "surfeit": "অতিরিক্ত মিষ্টি তাকে অসুস্থ করল।", "surreptitious": "সে গোপনে উত্তরগুলোর দিকে তাকাল।", "surrogate": "শিক্ষক বদলি অভিভাবকের ভূমিকা নিলেন।", "sycophant": "ম্যানেজারকে চাটুকার কর্মীরা ঘিরে রাখত।", "synthesis": "প্রবন্ধটি নানা ধারণার সংশ্লেষণ।", "tacit": "তাদের মধ্যে একটি অব্যক্ত সম্মতি ছিল।", "tangential": "তার মন্তব্য প্রসঙ্গের সঙ্গে সামান্যই যুক্ত ছিল।", "tangible": "আমাদের বাস্তব প্রমাণ দরকার।", "tantamount": "এখানে নীরবতা সম্মতির সমতুল্য।", "tautological": "\"বিনামূল্যের উপহার\" একটি পুনরুক্তিপূর্ণ প্রকাশ।", "temerity": "সে বিচারকের সঙ্গে তর্ক করার ধৃষ্টতা দেখাল।", "temperate": "অঞ্চলটির আবহাওয়া মৃদু।", "tenable": "তার যুক্তি আর টেকে না।", "tenacious": "পড়াশোনায় সে নাছোড় লেগে থাকে।", "tentative": "আমরা শুক্রবারের জন্য একটি অস্থায়ী পরিকল্পনা করলাম।", "tenuous": "ঘটনা দুটির যোগসূত্র ক্ষীণ।", "terse": "সে ছোট্ট রুক্ষ উত্তর দিল।", "theology": "সে বিশ্ববিদ্যালয়ে ধর্মতত্ত্ব পড়ে।", "tirade": "কোচ দীর্ঘ রাগান্বিত বক্তৃতা শুরু করলেন।", "touchstone": "সততাই ভালো নেতার মাপকাঠি।", "tout": "বিজ্ঞাপনটি নতুন ফোনের জোর প্রচার চালাবে।", "transcend": "ভালো সংগীত ভাষার সীমা ছাড়িয়ে যেতে পারে।", "transgress": "কখনো স্কুলের নিয়ম লঙ্ঘন কোরো না।", "trepidation": "সে শঙ্কা নিয়ে পরীক্ষার হলে ঢুকল।", "turpitude": "নৈতিক হীনতার জন্য সে বরখাস্ত হলো।", "ubiquitous": "আজকাল ফোন সর্বত্র দেখা যায়।", "unconscionable": "দাম বাড়ানো ছিল বিবেকহীন কাজ।", "unctuous": "তেলতেলে সেলসম্যান সবাইকে তোষামোদ করল।", "uniform": "ইটগুলো একই আকারের।", "unremitting": "সে অবিরাম পরিশ্রম করল।", "unwitting": "সে অজান্তেই এই ছকের সহায়ক হয়ে গেল।", "urbane": "মার্জিত আয়োজক সবাইকে স্বাগত জানালেন।", "utilitarian": "ঘরটিতে সাদামাটা, কাজের আসবাব আছে।", "utopia": "তারা ক্ষুধামুক্ত এক আদর্শ সমাজের স্বপ্ন দেখত।", "vacillate": "দোদুল্যমান হয়ো না, সিদ্ধান্ত নাও।", "vapid": "বক্তৃতাটি ছিল নীরস ও দীর্ঘ।", "vehement": "সে প্রবলভাবে অস্বীকার করল।", "venal": "ঘুষখোর কর্মকর্তা সুবিধা দিতে টাকা নিলেন।", "venerate": "গ্রামবাসী প্রবীণ শিক্ষককে পূজনীয় জ্ঞান করে।", "verisimilitude": "ছবিটিতে বাস্তবতার দারুণ আভাস আছে।", "vernacular": "কবিতাটি আঞ্চলিক ভাষায় লেখা।", "vestige": "পুরনো দেয়ালের শুধু সামান্য অবশেষ আছে।", "vex": "জোর শব্দ প্রতিবেশীদের বিরক্ত করতে লাগল।", "vicarious": "রেস দেখে সে পরোক্ষ উত্তেজনা পেল।", "vicissitude": "জীবনে সে নানা ওঠানামা পার করেছে।", "vilify": "পত্রিকাগুলো অন্যায়ভাবে তার কুৎসা রটাল।", "vindicate": "নতুন প্রমাণ তাকে নির্দোষ প্রমাণ করবে।", "vindictive": "প্রতিহিংসাপরায়ণ প্রতিবেশী তাদের নামে অভিযোগ করল।", "virulent": "তীব্র আক্রমণে সমর্থকরা স্তম্ভিত হলো।", "visionary": "দূরদর্শী নেতা নতুন শহরের পরিকল্পনা করলেন।", "vitiate": "অসততা পুরো ফলাফল নষ্ট করবে।", "vitriolic": "সম্পাদক একটি তীব্র কটু জবাব লিখলেন।", "vociferous": "চিৎকারকারী জনতা জবাব দাবি করল।", "volatile": "এই সপ্তাহে বাজার অস্থির।", "volition": "সে নিজের ইচ্ছাতেই চলে গেল।", "wanton": "পার্কের অকারণ ধ্বংস সবাইকে ক্ষুব্ধ করল।", "willful": "এটি ছিল ইচ্ছাকৃতভাবে ক্ষতি করা।", "wistful": "সে পুরনো বাড়িটির দিকে আকুল চোখে তাকাল।", "zealous": "উদ্যমী স্বেচ্ছাসেবীরা সৈকত পরিষ্কার করল।", "conjure": "বৃষ্টির গন্ধ শৈশবের স্মৃতি মনে ফুটিয়ে তোলে।", "connoisseur": "আমার মামা ভালো চায়ের সমঝদার।", "consecrate": "তারা প্রার্থনা করে নতুন হলঘরটি উৎসর্গ করবে।", "consensus": "দলটি তারিখ নিয়ে সর্বসম্মতিতে পৌঁছাল।", "consonant": "তার কাজ তার কথার সঙ্গে সঙ্গতিপূর্ণ।", "construe": "আমার নীরবতাকে সম্মতি ভেবো না।", "contentious": "জমির অধিকার একটি বিতর্কিত বিষয়।", "contiguous": "বাংলাদেশ তিন দিকে ভারতের সঙ্গে সংলগ্ন।", "contingent": "আমাদের ভ্রমণ ভালো আবহাওয়ার ওপর নির্ভরশীল।", "contrived": "ছবির শেষটা কৃত্রিম মনে হলো।", "conventional": "সে ব্যাংকিংয়ের মতো প্রচলিত পেশা বেছে নিল।", "convivial": "নৈশভোজে আনন্দমুখর পরিবেশ ছিল।", "corollary": "ঘাটতির স্বাভাবিক পরিণতি দামবৃদ্ধি।", "cosmopolitan": "ঢাকা একটি বিশ্বজনীন শহর হয়ে উঠছে।", "countenance": "শিক্ষক নকল মেনে নেবেন না।", "coup": "সেনা নেতারা হঠাৎ ক্ষমতা দখলের ছক কষলেন।", "covenant": "দুই ক্লাব মাঠ ভাগ করার চুক্তি সই করল।", "covert": "পুলিশ একটি গোপন অভিযান চালাল।", "covet": "সে বন্ধুর নতুন ফোনটির প্রতি লোভ করতে লাগল।", "credulous": "সহজে বিশ্বাসী ক্রেতারা ভুয়া অফারে ঠকল।", "criterion": "সৎ হওয়াই নেতা বাছাইয়ের আমাদের প্রধান মাপকাঠি।", "cryptic": "সে দরজায় এক রহস্যময় চিরকুট রেখে গেল।", "culinary": "সে প্যারিসে রন্ধনশিল্প পড়েছে।", "culminate": "উৎসবটি এক বিশাল কনসার্টে শেষ চূড়ায় পৌঁছাবে।", "curtail": "বৃষ্টির কারণে ম্যাচ ছোট করতে হলো।", "cynic": "সন্দেহবাদী মনে করে সবাই লাভের জন্যই কাজ করে।", "daunt": "খাড়া চড়াই পর্বতারোহীদের দমাতে পারল না।", "debacle": "পণ্যের উদ্বোধনটি ছিল চরম বিপর্যয়।", "debauchery": "রাজকুমারের উচ্ছৃঙ্খল ভোগবিলাস দরবারকে স্তম্ভিত করল।", "decadent": "অবক্ষয়ী সাম্রাজ্য ধীরে ধীরে ভেঙে পড়ল।", "decimate": "বন্যা ফসলের বিরাট অংশ নষ্ট করে দেবে।", "decorous": "অতিথিরা চুপচাপ ও শোভন ছিলেন।", "deduce": "কাদামাখা জুতো দেখে বুঝলাম সে হেঁটে বাড়ি গেছে।", "defame": "প্রবন্ধটি মন্ত্রীর মানহানির চেষ্টা করল।", "definitive": "এটি বিষয়টির সবচেয়ে প্রামাণ্য নির্দেশিকা।", "degenerate": "ঝগড়াটি হাতাহাতিতে নেমে যেতে লাগল।", "deleterious": "ধূমপান স্বাস্থ্যের জন্য ক্ষতিকর।", "delineate": "প্রতিবেদনটি আমাদের পরিকল্পনার রূপরেখা দেবে।", "delude": "ঝুঁকি নিয়ে নিজেকে ভুল বুঝিয়ো না।", "deluge": "অফিসে অভিযোগের প্লাবন এল।", "demagogue": "জনতাভোলানো নেতা সবাইকে সব কিছুর প্রতিশ্রুতি দিলেন।", "denizen": "বাঘ সুন্দরবনের বাসিন্দা।", "depravity": "গল্পটিতে অত্যাচারীর নৈতিক অধঃপতন বর্ণিত হয়েছে।", "deprecate": "সে নিজের প্রতিভাকে ছোট করে দেখে।", "derogatory": "সে তার সম্পর্কে একটি অবমাননাকর মন্তব্য করল।", "desiccate": "রোদ মাটি শুকিয়ে ফেলবে।", "despondent": "পরীক্ষায় ফেল করে সে মনমরা হয়ে গেল।", "despot": "স্বৈরশাসক সব সমালোচকের মুখ বন্ধ করলেন।", "destitute": "বন্যা অনেক পরিবারকে নিঃস্ব করে দিল।", "desultory": "তারা এলোমেলো গল্প করল।", "dextrous": "দক্ষ দর্জি এক ঘণ্টায় জামা শেষ করল।", "dialectical": "সক্রেটিস তর্কভিত্তিক পদ্ধতিতে শেখাতেন।", "dictum": "তার নীতিবাক্য ছিল কিছুই অপচয় না করা।", "diffident": "লাজুক ছেলেটি কদাচিৎ হাত তুলত।", "digress": "আমাকে এক মুহূর্ত প্রসঙ্গ থেকে সরতে দিন।", "dilettante": "সে শৌখিন, সব শখ একবার করে ছুঁয়ে দেখে।", "discreet": "সারপ্রাইজ পার্টি নিয়ে মুখ বন্ধ রেখো।", "discrete": "পরীক্ষায় দুটি আলাদা অংশ আছে।", "discriminate": "স্কুল মেয়েদের প্রতি বৈষম্য করতে পারে না।", "disdain": "সে সস্তা উপহারটি অবজ্ঞার চোখে দেখল।", "disinterested": "আমাদের একজন নিরপেক্ষ বিচারক দরকার।", "disparate": "দুই ভাইয়ের আগ্রহ সম্পূর্ণ ভিন্ন।", "dissipate": "দুপুরের মধ্যে কুয়াশা মিলিয়ে যাবে।", "dissolution": "ক্লাবটি ভেঙে যাওয়ায় আমরা দুঃখ পেলাম।", "distend": "গ্যাস বেলুনকে ফুলিয়ে তোলে।", "distinguish": "তুমি কি দাঁড়কাক আর পাতিকাক আলাদা করে চেনো?", "doctrinaire": "গোঁড়া পরিকল্পনাকারী বাস্তব সমস্যা অগ্রাহ্য করলেন।", "domestic": "বিমান সংস্থাটি শুধু অভ্যন্তরীণ ফ্লাইট চালায়।", "dormant": "আগ্নেয়গিরিটি বহু বছর সুপ্ত আছে।", "duplicity": "তার দ্বিমুখী আচরণ বন্ধুদের হারাল।", "ebullient": "উচ্ছ্বল জনতা সারা রাত চিৎকার করল।", "edify": "বক্তৃতাটি ছাত্রদের মনকে সমৃদ্ধ করার জন্য।", "efface": "সময় সেই দিনের স্মৃতি মুছতে পারে না।", "egalitarian": "তারা একটি সাম্যের সমাজের স্বপ্ন দেখে।", "egocentric": "আত্মকেন্দ্রিক খেলোয়াড় কখনো বল পাস দিত না।", "egregious": "হিসাবে একটি জঘন্য ভুল ছিল।", "elicit": "রসিকতাটি হাসি আদায় করতে পারল না।", "elliptical": "গ্রহটি ডিম্বাকার কক্ষপথে ঘোরে।", "emigrate": "অনেক তরুণ ভালো কাজের জন্য দেশ ছেড়ে যায়।", "eminent": "এক বিখ্যাত বিজ্ঞানী আমাদের স্কুলে এলেন।", "empirical": "আমাদের অনুমান নয়, পরীক্ষালব্ধ প্রমাণ দরকার।", "encroach": "নদী গ্রামটিকে গ্রাস করতে শুরু করল।", "endemic": "কিছু অর্কিড শুধু এই পাহাড়েই পাওয়া যায়।", "enfranchise": "আইনটি তরুণদের ভোটাধিকার দেবে।", "engender": "ন্যায্য আচরণ আস্থা সৃষ্টি করবে।", "enormity": "আমরা দুর্যোগের ভয়াবহতা অনুভব করলাম।", "epigram": "তার প্রবন্ধ একটি চটুল উক্তিতে শেষ হলো।", "epitome": "সে দয়ার মূর্ত প্রতীক।", "equanimity": "সে সংকট শান্ত মনে মোকাবিলা করল।", "equitable": "তারা মুনাফার ন্যায্য ভাগে রাজি হলো।", "espouse": "সে নিরাপদ পানির আন্দোলনকে সমর্থন করবে।", "ethereal": "গায়িকার কণ্ঠ ছিল অতি সূক্ষ্ম, স্বর্গীয়।", "euphemism": "\"চলে গেছেন\" হলো \"মারা গেছেন\"-এর সুমিষ্ট প্রকাশ।", "evanescent": "রামধনুটি ছিল ক্ষণস্থায়ী।", "exacting": "কড়া কোচ নিখুঁত অনুশীলন আশা করেন।", "exalt": "কবিতাটি যুদ্ধের বীরদের উচ্চে তুলে ধরবে।", "exemplify": "তার কাজ সততার উদাহরণ হবে।", "exhaustive": "তারা বাড়িটি পুঙ্খানুপুঙ্খ তল্লাশি করল।", "exhort": "অধিনায়ক দলকে আরও চেষ্টা করতে জোর উৎসাহ দেবেন।", "existential": "ছবিটি অস্তিত্ব নিয়ে প্রশ্ন তোলে।", "expatriate": "অনেক প্রবাসী দেশে টাকা পাঠান।", "expedient": "বাজেট কাটা সুবিধাজনক হলেও অন্যায্য ছিল।", "explicit": "দেরিতে জমা দেওয়ার নিয়ম সুস্পষ্ট।", "extol": "সমালোচকরা লেখকের স্বচ্ছ ভঙ্গির উচ্চ প্রশংসা করেন।", "extraneous": "প্রবন্ধ থেকে অপ্রাসঙ্গিক খুঁটিনাটি বাদ দাও।", "extrapolate": "এই হিসাব থেকে আমরা আগামী বছরের বিক্রি অনুমান করতে পারি।", "extricate": "উদ্ধারকারীরা চালককে মুক্ত করতে চেষ্টা করল।", "extrovert": "আমার বোন বহির্মুখী, পার্টি ভালোবাসে।", "exult": "দল গোল দিলে সমর্থকরা উল্লাস করে।", "fabrication": "তার গল্পটি পুরোপুরি বানোয়াট ছিল।", "facetious": "গুরুতর সভায় ঠাট্টা কোরো না।", "faction": "একটি বিদ্রোহী উপদল দল থেকে বেরিয়ে গেল।", "farcical": "সাক্ষী ঘুমিয়ে পড়ায় বিচারটি হাস্যকর হয়ে উঠল।", "fatuous": "সে আবহাওয়া নিয়ে একটি নির্বোধ মন্তব্য করল।", "fauna": "দ্বীপটির প্রাণীকুল সমৃদ্ধ।", "fecund": "ব-দ্বীপের মাটি উর্বর।", "felicity": "দম্পতি পরম সুখে বাস করত।", "fervor": "সে প্রবল আবেগে গান গাইল।", "fetter": "ভয় সৃজনশীলতাকে বেঁধে ফেলতে পারে।", "figurative": "\"সময় উড়ে যায়\" একটি রূপক ভাষা।", "finesse": "সে সূক্ষ্ম দক্ষতায় বিবাদটি সামলাল।", "flout": "যেসব চালক সংকেত অমান্য করে তারা দুর্ঘটনার ঝুঁকিতে থাকে।", "foible": "দেরি করাই তার একমাত্র ছোট দুর্বলতা।", "foment": "গুজব আতঙ্ক উসকে দিতে পারে।", "forego": "ঝড়ের আগে প্রায়ই নীরবতা আসে।", "forsake": "সে কখনো বন্ধুদের ত্যাগ করবে না।", "founder": "নতুন তহবিল না পেলে ব্যবসাটি ডুবে যেতে পারে।", "fraternal": "দুটি ক্লাবের মধ্যে ভ্রাতৃসুলভ বন্ধন আছে।", "frenetic": "রাতের খাবারের সময় রান্নাঘরে উন্মত্ত ব্যস্ততা ছিল।", "furtive": "সে তার নোটের দিকে চোরা চাহনি দিল।", "gauche": "তার জোরে বলা রসিকতাটি বেশ অমার্জিত ছিল।", "genre": "রহস্য তার প্রিয় ধরন।", "gesticulate": "তর্কের সময় সে জোরে হাত নাড়তে লাগল।", "glut": "আমের অতিরিক্ত যোগানে দাম কমে গেল।", "grandiloquent": "আড়ম্বরপূর্ণ ভাষণ শ্রোতাদের বিরক্ত করল।", "grandiose": "সে একটি টাওয়ার বানানোর উচ্চাভিলাষী পরিকল্পনা জানাল।", "gratuitous": "ছবিটিতে অকারণ সহিংসতা আছে।", "gravity": "সে পরিস্থিতির গুরুত্ব বুঝল।", "guile": "সে শক্তিতে নয়, ছলনায় খেলা জিতল।", "hapless": "হতভাগ্য যাত্রী আবার ট্রেন ফেলল।", "harbinger": "প্রথম কোকিলের ডাক বসন্তের অগ্রদূত।", "hegemony": "সাম্রাজ্যটি সমুদ্রে আধিপত্য রাখত।", "heresy": "নতুন ধারণাটিকে ধর্মবিরোধী মত বলা হলো।", "hermetic": "খাবার বায়ুরোধী বয়ামে রাখো।", "heyday": "কলটি ১৯৬০-এর দশকে তার স্বর্ণযুগে ছিল।", "hiatus": "দীর্ঘ বিরতির পর ব্যান্ডটি ফিরল।", "hierarchy": "সেনাবাহিনীতে কঠোর স্তরবিন্যাস আছে।", "histrionic": "তার নাটকীয় কান্না কাউকে ঠকাল না।", "homily": "বাবা সততা নিয়ে এক নীতিকথা শোনালেন।", "homogeneous": "ক্লাসটি নতুনদের এক সমজাতীয় দল।", "husbandry": "পশুপালন তার পারিবারিক ব্যবসা।", "hypothetical": "চলো একটি কাল্পনিক ঘটনা নিয়ে আলোচনা করি।", "iconoclast": "তরুণ প্রতিবাদী প্রতিটি পুরনো নিয়ম নিয়ে প্রশ্ন তুলল।", "ideology": "দলের মতাদর্শ সাম্যের ওপর দাঁড়িয়ে।", "idiosyncrasy": "মোজা পরে ঘুমানো তার নিজস্ব অদ্ভুত স্বভাব।", "idyllic": "তারা হ্রদের ধারে স্বপ্নের মতো সুন্দর এক সপ্তাহ কাটাল।", "ignominy": "সে কলঙ্ক নিয়ে পদ ছাড়ল।", "illicit": "পুলিশ সীমান্তে অবৈধ পণ্য জব্দ করল।", "immigrate": "তার বাবা-মা কানাডায় এসে বসবাসের সিদ্ধান্ত নিলেন।", "immutable": "প্রকৃতির নিয়ম অপরিবর্তনীয়।", "impeccable": "তার আচরণ নিখুঁত।", "imperial": "সাম্রাজ্যের প্রাসাদটি দর্শকদের জন্য খোলা।", "impervious": "কোটটি বৃষ্টিতে ভেজে না।", "impetuous": "তার হঠকারী সিদ্ধান্ত সমস্যা ডেকে আনল।", "implement": "স্কুল আগামী সপ্তাহে নতুন নিয়ম চালু করবে।", "impugn": "প্রমাণ ছাড়া তার সততা নিয়ে প্রশ্ন তুলো না।", "inane": "অর্থহীন প্রশ্ন করা বন্ধ করো।", "inaugurate": "মেয়র নতুন সেতুটি উদ্বোধন করবেন।", "incandescent": "দীপ্তিমান বাল্বটি উষ্ণ আলো ছড়াল।", "incantation": "জাদুকর বিড়বিড় করে মন্ত্র পড়ল।", "incense": "অন্যায্য রায় সমর্থকদের ক্ষুব্ধ করবে।", "incessant": "অবিরাম শব্দে আমরা জেগে রইলাম।", "incisive": "সে একটি তীক্ষ্ণ প্রশ্ন করল।", "incongruous": "সৈকতে টাই পরাটা বেমানান দেখাল।", "incorrigible": "সংশোধনের অযোগ্য ছেলেটি কখনো হোমওয়ার্ক করত না।", "increment": "তার বেতন বছরে বছরে বাড়ে।", "indignant": "মিথ্যা অভিযোগে সে ক্ষুব্ধ হলো।", "indolent": "অলস কেরানি ডেস্কেই ঘুমাল।", "indulgent": "প্রশ্রয়দাতা বাবা-মা সন্তানকে নষ্ট করেন।", "ineffable": "খবর শুনে তারা অবর্ণনীয় আনন্দ পেল।", "inert": "দেহটি ঘাসের ওপর নিশ্চল পড়ে রইল।", "inexorable": "নদীর অপ্রতিরোধ্য জলবৃদ্ধি শহর ডুবিয়ে দিল।", "infamous": "কুখ্যাত চোর শেষ পর্যন্ত ধরা পড়ল।", "infer": "ভেজা রাস্তা দেখে বুঝলাম বৃষ্টি হয়েছে।", "ingenuous": "সরল শিশুটি পুরো সত্যি বলল।", "inherent": "যে কোনো ব্যবসায় ঝুঁকি অন্তর্নিহিত।", "injunction": "আদালত কারখানাটির বিরুদ্ধে নিষেধাজ্ঞা জারি করল।", "inordinate": "সে খেলায় অতিরিক্ত সময় ব্যয় করল।", "insatiable": "বইয়ের প্রতি তার অতৃপ্ত ক্ষুধা।", "insinuate": "তুমি কি ইঙ্গিত দিচ্ছ যে আমি নকল করেছি?", "insipid": "স্যুপটি ছিল বিস্বাদ।", "insolent": "ঔদ্ধত্যপূর্ণ ছেলেটি শিক্ষকের মুখে মুখে জবাব দিল।", "instigate": "ঝগড়াটা কে উসকে দেবে?", "insular": "সংকীর্ণমনা গ্রামটি বাইরের লোককে অবিশ্বাস করত।", "insurgent": "বিদ্রোহী বাহিনী শহর দখল করল।", "integral": "সাফল্যের জন্য দলগত কাজ অপরিহার্য।", "integrate": "স্কুল প্রতিটি ক্লাসে কম্পিউটার যুক্ত করবে।", "intractable": "যুদ্ধটি ছিল সমাধানের অতীত এক জটিল সমস্যা।", "intrinsic": "সততার নিজস্ব সহজাত মূল্য আছে।", "introspective": "সে শান্ত, আত্মমগ্ন ছাত্র।", "invective": "জনতা রেফারির দিকে গালাগাল ছুড়ল।", "inveterate": "সে পাকা জুয়াড়ি।", "irascible": "রাগী বৃদ্ধ শিশুদের ওপর চেঁচালেন।", "ironic": "দমকল অফিসেই আগুন লাগাটা ছিল বিদ্রূপাত্মক ব্যাপার।", "irrevocable": "সিদ্ধান্তটি আর ফেরানো যাবে না।", "itinerant": "ভ্রাম্যমাণ ডাক্তার গ্রামে গ্রামে ঘুরলেন।", "juxtapose": "ছবিটি ধনী ও গরিবের ঘর পাশাপাশি দেখাবে।", "kinetic": "চলমান বলের গতিশক্তি থাকে।", "labyrinth": "আমরা গলির গোলকধাঁধায় হারিয়ে গেলাম।", "lampoon": "পত্রিকাটি মন্ত্রীকে ব্যঙ্গ করবে।", "languish": "টাকার অভাবে প্রকল্পটি ম্লান হয়ে পড়ল।", "largess": "ধনী লোকটির উদার দানে পুরো গ্রাম খেল।", "laud": "সমালোচকরা ছবির অভিনয়ের প্রশংসা করছেন।", "legacy": "সে দয়ার এক উত্তরাধিকার রেখে গেল।", "lethargy": "ভারী দুপুরের খাবারের পর জড়তা এল।", "levity": "সে নীরস সভায় একটু হালকা মেজাজ আনল।", "libel": "পত্রিকাটির বিরুদ্ধে মানহানির মামলা হলো।", "litigate": "তারা মীমাংসার বদলে মামলা লড়তে চাইল।", "lugubrious": "শোকসভায় বিষণ্ণ সুর বাজল।", "luminous": "সে রাতে চাঁদ ছিল আলোকোজ্জ্বল।", "machination": "প্রতিদ্বন্দ্বীদের ষড়যন্ত্রে সে শেষ হয়ে গেল।", "magnanimous": "মহানুভব বিজয়ী পরাজিতকে প্রশংসা করলেন।", "malaise": "শহরজুড়ে একটা অস্বস্তি নেমে এল।", "malfeasance": "কর্মকর্তা অসদাচরণের জন্য বরখাস্ত হলেন।", "malignant": "ডাক্তার আশঙ্কা করলেন বৃদ্ধিটি মারাত্মক।", "malinger": "সে স্কুল এড়াতে অসুস্থতার ভান করতে চাইল।", "malleable": "সোনা একটি নমনীয় ধাতু।", "mandate": "ভোটাররা দলটিকে স্পষ্ট জনরায় দিল।", "manifesto": "দলটি নির্বাচনী ইশতেহার প্রকাশ করল।", "marshal": "সে বলার আগে নিজের চিন্তা গুছিয়ে নিল।", "martial": "ক্যারাটে একটি যুদ্ধবিদ্যা।", "martyr": "শহীদের আত্মত্যাগ প্রতি বছর স্মরণ করা হয়।", "matriculate": "সে জুলাইয়ে বিশ্ববিদ্যালয়ে ভর্তি হবে।", "maudlin": "অতি আবেগপ্রবণ গানটিতে সবাই বিরক্ত হলো।", "maxim": "\"সততাই সর্বোত্তম পন্থা\" একটি নীতিবাক্য।", "mediate": "একজন নিরপেক্ষ প্রবীণ বিবাদে মধ্যস্থতা করবেন।", "mellifluous": "গায়কের কণ্ঠ মধুঝরা।", "mendicant": "এক ভিক্ষুক মন্দিরের দরজায় বসে ছিল।", "mentor": "আমার পথপ্রদর্শক আমাকে লেখা শিখিয়েছেন।", "mercenary": "ভাড়াটে সৈনিক সবচেয়ে বেশি টাকার জন্য লড়ল।", "metamorphosis": "শুঁয়োপোকার রূপান্তর শেষ হয় প্রজাপতিতে।", "microcosm": "গ্রামটি দেশের এক ক্ষুদ্র সংস্করণ।", "minuscule": "একটি অতি ক্ষুদ্র পোকা পাতার ওপর দিয়ে হাঁটল।", "misanthropic": "মানুষবিদ্বেষী লেখক একা থাকতেন।", "mollify": "বিনয়ী ক্ষমা চাওয়ায় ক্রেতা শান্ত হলেন।", "monolithic": "একশিলা ব্যবস্থাটি পরিবর্তনে বাধা দিল।", "moribund": "মুমূর্ষু শিল্পটির নতুন ধারণা দরকার।", "morose": "ম্যাচ হারার পর সে গোমড়া হয়ে গেল।", "mortify": "তার নাম ভুলে যাওয়া আমাকে চরম লজ্জায় ফেলবে।", "munificent": "এক অতি উদার দাতা গ্রন্থাগারটি বানিয়ে দিলেন।", "myriad": "অসংখ্য তারায় রাতের আকাশ ভরে গেল।", "narcissism": "তার আত্মমুগ্ধতা তার সাথে কাজ করা কঠিন করে তুলল।", "nebulous": "পরিকল্পনা নিয়ে তার ধারণা শুধু ঝাপসা।", "nefarious": "খলনায়কের একটি জঘন্য পরিকল্পনা ছিল।", "neologism": "\"selfie\" একসময় নতুন শব্দ ছিল।", "nepotism": "স্বজনপ্রীতিতে অফিসটি আত্মীয়ে ভরে গেল।", "nominal": "জাদুঘর নামমাত্র টিকিট নেয়।", "nostalgia": "পুরনো গান আমাকে অতীতের জন্য মন কেমন করে তোলে।", "notorious": "রাস্তাটি দুর্ঘটনার জন্য কুখ্যাত।", "novel": "মেলার জন্য তার একটি অভিনব ধারণা ছিল।", "nuance": "অনুবাদকদের প্রতিটি সূক্ষ্ম পার্থক্য ধরতে হয়।", "obdurate": "একগুঁয়ে বাড়িওয়ালা শুনতে রাজি হলেন না।", "obfuscate": "কঠিন শব্দে তথ্য ঘোলাটে কোরো না।", "oblique": "সে ব্যর্থতার প্রতি পরোক্ষ ইঙ্গিত দিল।", "oblivion": "বৃদ্ধ কবি বিস্মৃতিতে হারিয়ে গেলেন।", "obsequious": "তোষামোদে নত ওয়েটার বারবার মাথা নোয়াল।", "obtuse": "সে এত স্থূলবুদ্ধি যে ইঙ্গিত বোঝে না।", "officious": "খবরদারি করা প্রহরী বারবার আদেশ দিচ্ছিল।", "onerous": "দীর্ঘ ফর্মটি পূরণ ছিল কষ্টসাধ্য কাজ।", "opulent": "তারা এক বিলাসবহুল হোটেলে উঠল।", "orthodox": "শিক্ষা নিয়ে তার মত প্রথাগত।", "ostensible": "বাহ্যিক কারণ ছিল অসুস্থতা।", "pacify": "ঘুমপাড়ানি গান শিশুকে শান্ত করবে।", "palliate": "ওষুধ ব্যথা সাময়িক কমাতে পারে।", "palpable": "ঘরের উত্তেজনা স্পষ্ট বোঝা যাচ্ছিল।", "paltry": "কাজটির জন্য সে তুচ্ছ কিছু টাকা পেল।", "panacea": "টাকা সব সমস্যার সমাধান নয়।", "paradigm": "গবেষণাটি শিক্ষার একটি নতুন আদর্শ কাঠামো তৈরি করল।", "parochial": "পত্রিকাটির দৃষ্টিভঙ্গি সংকীর্ণ।", "parody": "অনুষ্ঠানটি পুরনো ছবির ব্যঙ্গানুকৃতি।", "parsimonious": "অতি কৃপণ চাচা কখনো উপহার দিতেন না।", "patent": "আবিষ্কারের স্বত্ব আবিষ্কারকের কাছে আছে।", "paternal": "সে তরুণ কর্মীদের পিতৃসুলভ পরামর্শ দিল।", "patriarch": "পরিবারের প্রধান সবাইকে আশীর্বাদ করলেন।", "patrician": "অভিজাত পরিবারটি অর্ধেক শহরের মালিক ছিল।", "patronize": "আমার সাথে অনুগ্রহের সুরে কথা বোলো না, আমি ঠিক বুঝি।", "pedantic": "পণ্ডিতি স্বভাবের শিক্ষক প্রতিটি কমা শুধরে দিলেন।", "pedestrian": "তার রচনাটি স্পষ্ট কিন্তু সাদামাটা।", "pejorative": "\"অলস\" শব্দটি অবমাননাসূচক হতে পারে।", "penchant": "পুরনো ছবির প্রতি তার একটা ঝোঁক আছে।", "penitent": "অনুতপ্ত ছেলেটি সবার কাছে ক্ষমা চাইল।", "pensive": "সে জানালার ধারে চিন্তামগ্ন হয়ে বসে রইল।", "peremptory": "সে চলে যাওয়ার এক কর্তৃত্বপূর্ণ আদেশ দিল।", "perfunctory": "সে প্রতিবেদনটির দিকে দায়সারা চোখ বোলাল।", "peripatetic": "ঘুরে বেড়ানো গৃহশিক্ষক কয়েকটি গ্রামে পড়াতেন।", "periphery": "শহরের প্রান্তে বস্তি ছড়িয়ে আছে।", "perjury": "সাক্ষী মিথ্যা সাক্ষ্যের জন্য জেলে গেল।", "permeate": "মশলার গন্ধ পুরো বাড়িতে ছড়িয়ে পড়বে।", "abash": "হঠাৎ প্রশ্ন নার্ভাস বক্তাকে লজ্জায় ফেলতে পারে।", "abdicate": "বৃদ্ধ রাজা পুত্রের পক্ষে সিংহাসন ছেড়ে দিলেন।", "abhor": "আমি পশুর প্রতি নিষ্ঠুরতাকে ঘৃণা করি।", "abject": "বন্যার পর তারা শোচনীয় দুর্দশায় দিন কাটাল।", "abnegate": "সে পরিবারের জন্য নিজের আরাম ত্যাগ করল।", "abortive": "নদী পার হওয়ার তাদের বিফল চেষ্টা পিছু হটায় শেষ হলো।", "abridge": "প্রকাশক কিশোর পাঠকদের জন্য উপন্যাসটি সংক্ষিপ্ত করবে।", "absolute": "বোনের ওপর আমার পূর্ণ আস্থা আছে।", "absolve": "প্রতিবেদনটি চালককে সব দোষ থেকে মুক্ত করবে।", "abstinent": "ডায়েটের সময় সে চিনি থেকে দূরে থাকল।", "abstract": "স্বাধীনতা একটি বিমূর্ত ধারণা।", "abstruse": "কোয়ান্টাম তত্ত্বের বক্তৃতাটি আমাদের কাছে বড় দুর্বোধ্য ছিল।", "abysmal": "দলের অতি নিম্নমানের রক্ষণ ম্যাচ হারাল।", "accolade": "গবেষণার জন্য সে অনেক সম্মাননা পেল।", "accost": "স্টেশনের কাছে এক অচেনা লোক আমাদের সাথে গায়ে পড়ে কথা বলতে এল।", "acerbic": "তার কটু জবাবে ঘর চুপ হয়ে গেল।", "acquiesce": "দীর্ঘ বিতর্কের পর তাকে মেনে নিতে হলো।", "acrid": "ঝাঁঝালো ধোঁয়ায় রান্নাঘর ভরে গেল।", "acrimonious": "সভাটি তিক্ত ঝগড়ায় শেষ হলো।", "acute": "হাঁটুতে সে তীব্র ব্যথা অনুভব করল।", "adamant": "ম্যানেজার সময়সীমা নিয়ে অনড় ছিলেন।", "address": "মন্ত্রী বন্যার সমস্যা নিয়ে কথা বলবেন।", "adherent": "সে সাদাসিধে জীবনের অনুসারী।", "adroit": "নিপুণ গোলরক্ষক তিনটি শট ঠেকাল।", "adulation": "গায়িকা ভক্তদের অতিরিক্ত স্তুতি উপভোগ করল।", "adulterate": "কিছু বিক্রেতা দুধে পানি মিশিয়ে ভেজাল করে।", "adverse": "প্রতিকূল আবহাওয়ায় ফ্লাইট দেরি হলো।", "affectation": "তার বিদেশি উচ্চারণটি ছিল লোকদেখানো।", "affinity": "ভাষার প্রতি তার সহজাত টান আছে।", "affluent": "তারা একটি সমৃদ্ধ পাড়ায় থাকে।", "agenda": "কর্মসূচির প্রথম বিষয় হলো বাজেট।", "aggregate": "মোট স্কোরই বিজয়ী ঠিক করল।", "agnostic": "সে নিজেকে অজ্ঞেয়বাদী বলে, নাস্তিক নয়।", "agrarian": "বাংলার কৃষিভিত্তিক ঐতিহ্য দীর্ঘদিনের।", "alacrity": "সে সানন্দে তৎক্ষণাৎ কাজটি নিল।", "allege": "পুলিশের অভিযোগ, সে টাকা নিয়েছে।", "allocate": "স্কুল বই কেনার জন্য তহবিল বরাদ্দ করবে।", "alloy": "ব্রোঞ্জ তামা ও টিনের সংকর।", "allusion": "তার বক্তৃতায় এক পুরনো লোককথার ইঙ্গিত ছিল।", "altruism": "স্বেচ্ছাসেবকদের পরার্থপরতা সবাইকে ছুঁয়ে গেল।", "ambience": "ক্যাফেটির পরিবেশ উষ্ণ।", "ambivalent": "বিদেশে যাওয়া নিয়ে আমি দ্বিধায় আছি।", "amenable": "সে আমাদের পরামর্শে রাজি ছিল।", "amenity": "সুইমিং পুল হোটেলটির একটি ভালো সুবিধা।", "amnesty": "সরকার বকেয়া করের জন্য সাধারণ ক্ষমা ঘোষণা করল।", "amoral": "নবজাতক নীতিবোধহীন, অনৈতিক নয়।", "amorous": "কবিতাটি প্রেমময় শব্দে ভরা।", "amorphous": "মেঘটি একটি আকারহীন ধূসর স্তূপ হয়ে গেল।", "anachronism": "১৮০০ সালের ছবিতে ফোন একটি কালবিরুদ্ধ ব্যাপার।", "analogy": "শিক্ষক হৃৎপিণ্ডকে পাম্পের সাথে তুলনা করলেন।", "anarchy": "ঝড়ের পর বাজারে অরাজকতা দেখা দিল।", "anecdote": "সে স্কুলজীবনের একটি মজার ঘটনা বলল।", "anguish": "খবর শুনে সে যন্ত্রণায় কাঁদল।", "animosity": "দুই পরিবারের মধ্যে বিদ্বেষ ছিল।", "antecedent": "রেডিও টেলিভিশনের পূর্বসূরি।", "antithesis": "আশা হলো হতাশার সম্পূর্ণ বিপরীত।", "apartheid": "দক্ষিণ আফ্রিকার বর্ণবৈষম্যমূলক ব্যবস্থা ১৯৯০-এর দশকে শেষ হয়।", "aphorism": "\"তাড়াহুড়োয় কাজ নষ্ট\" একটি প্রচলিত প্রবাদ।", "apocalypse": "ছবিতে মহাপ্রলয়ের পরের পৃথিবী দেখানো হয়েছে।", "apocryphal": "তার শৈশবের গল্পটি সম্ভবত অপ্রমাণিত।", "apotheosis": "গানটি ছিল তার ক্যারিয়ারের চূড়ান্ত শিখর।", "appease": "কোচ ক্ষুব্ধ সমর্থকদের শান্ত করতে চাইলেন।", "appreciate": "পুরনো মুদ্রার মূল্য সময়ের সাথে বাড়তে পারে।", "apprehensive": "ফলাফলের আগে আমি শঙ্কিত ছিলাম।", "approbation": "পরিকল্পনাটি কমিটির অনুমোদন পেল।", "appropriate": "সে ধারণাটি নিজের বলে দখল করতে চাইল।", "aptitude": "গণিতে তার সহজাত যোগ্যতা আছে।", "arbiter": "প্রবীণ ব্যক্তি বিবাদে মীমাংসাকারী হলেন।", "arcane": "ক্লাবটি কিছু গূঢ় রীতি মানে।", "archaic": "\"thou\" শব্দটি এখন সেকেলে।", "archetype": "শার্লক হোমস চতুর গোয়েন্দার আদিরূপ।", "ardent": "সে ক্রিকেটের উদ্দীপ্ত ভক্ত।", "aristocratic": "তার আচরণে অভিজাত ভাব আছে।", "artful": "চতুর ছেলেটি কথার জোরে বিপদ এড়াল।", "artifice": "ছলনায় সে তার বিশ্বাস জিতল।", "ascendancy": "নতুন দলটি শহরে প্রাধান্য পেল।", "assiduous": "অধ্যবসায়ী ছাত্র কখনো রিভিশন বাদ দেয় না।", "assimilate": "নতুন ধারণা আত্মস্থ করতে সময় লাগে।", "assuage": "একটি মিষ্টি কথা ভয় প্রশমিত করতে পারে।", "atheist": "নাস্তিক কোনো ঈশ্বরে বিশ্বাস করে না।", "attrition": "প্রতিষ্ঠানটি স্বাভাবিক ঝরে পড়ার মাধ্যমে কর্মী কমাল।", "audacity": "আরও চাওয়ার ধৃষ্টতা তার ছিল।", "auspicious": "মৌসুমটি শুভ সূচনা পেল।", "autocratic": "স্বৈরাচারী বস কারও মত জানতে চান না।", "autonomous": "অঞ্চলটি স্বায়ত্তশাসিত।", "avow": "সে নিজের ভুল খোলাখুলি স্বীকার করল।", "avuncular": "স্নেহশীল কোচ দলকে উৎসাহ দিলেন।", "awry": "পরিকল্পনা বেঠিক হয়ে গেল।", "axiom": "সমগ্র তার অংশের চেয়ে বড়, এটি স্বতঃসিদ্ধ।", "bane": "মশা গ্রীষ্মের অভিশাপ।", "bastion": "পুরনো দুর্গটি হানাদারদের বিরুদ্ধে রক্ষাদুর্গ ছিল।", "beget": "সহিংসতা আরও সহিংসতার জন্ম দেয়।", "belabor": "একই কথা বারবার টেনো না।", "beleaguer": "অভিযোগে মেয়র জর্জরিত।", "belie": "শান্ত মুখ তার ভয় আড়াল করল।", "belittle": "কারও চেষ্টাকে ছোট করে দেখো না।", "bemused": "অদ্ভুত প্রশ্নে সে হতবুদ্ধি দেখাল।", "bequest": "গ্রন্থাগার উইলসূত্রে কিছু বই পেল।", "bereaved": "শোকার্ত পরিবার প্রতিবেশীদের ধন্যবাদ জানাল।", "beset": "প্রকল্পটি নানা দেরিতে জর্জরিত।", "blasphemy": "কিছু দর্শক নাটকটির বিরুদ্ধে ধর্মনিন্দার অভিযোগ আনল।", "blatant": "ওটা ছিল নির্লজ্জ মিথ্যা।", "blight": "ধসা রোগে আলুর ফসল নষ্ট হলো।", "blithe": "সে নিশ্চিন্তে হাত নেড়ে চলে গেল।", "bourgeois": "সে তাদের মধ্যবিত্ত রুচি নিয়ে ঠাট্টা করল।", "bovine": "গরুর পাল গাছের নিচে বিশ্রাম নিল।", "broach": "রাতের খাবারে আমি বিষয়টি তুলব।", "bucolic": "তারা গ্রামে এক শান্ত সপ্তাহান্ত কাটাল।", "bureaucracy": "আমলাতান্ত্রিক জটিলতায় অনুমোদন দেরি হলো।", "burgeon": "শহরের জনসংখ্যা দ্রুত বাড়তে লাগল।", "burlesque": "ছবিটি পুরনো গোয়েন্দা ছবির ব্যঙ্গাত্মক নকল।", "cacophony": "হর্নের কর্কশ শব্দে রাস্তা ভরে গেল।", "cadence": "তার কণ্ঠে মৃদু ছন্দ ছিল।", "callow": "এক অনভিজ্ঞ কেরানি ভুলটি করল।", "candor": "আপনার অকপটতার জন্য ধন্যবাদ।", "capitalism": "পুঁজিবাদ ব্যক্তিগত মালিকানার ওপর নির্ভর করে।", "capitulate": "সেনাবাহিনীকে আত্মসমর্পণ করতে হলো।", "caricature": "কার্টুনিস্ট মেয়রের ব্যঙ্গচিত্র আঁকলেন।", "castigate": "সম্পাদক অলস লেখকদের কড়া সমালোচনা করবেন।", "catalyst": "প্রতিবাদটি সংস্কারের অনুঘটক হলো।", "categorical": "সে সুনিশ্চিতভাবে অস্বীকার করল।", "catharsis": "লেখা তার জন্য আবেগমোচন হলো।", "catholic": "গানে তার রুচি সর্বজনীন।", "caustic": "কস্টিক সোডা ত্বক পোড়াতে পারে।", "celibacy": "সন্ন্যাসী ব্রহ্মচর্যের শপথ নিলেন।", "cerebral": "দাবা বুদ্ধিনির্ভর খেলা।", "chagrin": "লজ্জার কথা, সে উত্তরটি ভুলে গেল।", "charisma": "নেতার ব্যক্তিত্ব ভিড় টানল।", "charlatan": "ভণ্ড হাতুড়ে নকল ওষুধ বিক্রি করত।", "chasm": "দুই পাহাড়ের মাঝে এক চওড়া খাদ।", "chastise": "কোচ দেরির জন্য খেলোয়াড়দের তিরস্কার করলেন।", "chicanery": "তারা আইনি ছলচাতুরিতে জিতল।", "chimera": "স্থায়ী খ্যাতি এক অলীক স্বপ্ন প্রমাণিত হলো।", "choleric": "খিটখিটে শেফ সবাইকে ধমক দিলেন।", "chronicle": "বইটি গ্রামের ইতিহাসের ঘটনাপঞ্জি।", "circuitous": "আমরা ঘুরপথে বাড়ি ফিরলাম।", "circumlocution": "ঘুরিয়ে বলায় খারাপ খবরটি ঢাকা পড়ল।", "circumscribe": "এখানে নিয়ম আমাদের স্বাধীনতাকে সীমিত করে।", "circumspect": "ব্যক্তিগত তথ্য দেওয়ার সময় সতর্ক থেকো।", "circumvent": "কেউ কেউ নিয়ম এড়িয়ে যেতে চায়।", "civil": "ভিন্নমত হলেও ভদ্র থাকো।", "clemency": "বিচারক তরুণ অপরাধীর প্রতি দয়া দেখালেন।", "cliché": "\"সময়ই সব ক্ষত সারায়\" একটি বহুব্যবহৃত বুলি।", "clique": "একদল ছাত্র গোষ্ঠী করে একসাথে খেত।", "coalesce": "ছোট দলগুলো মিলে একটি আন্দোলনে পরিণত হলো।", "cognitive": "পড়া জ্ঞানগত দক্ষতা বাড়ায়।", "cognizant": "ঝুঁকি সম্পর্কে সচেতন থেকো।", "coherent": "সে সুসংগত উত্তর দিল।", "colloquial": "\"gonna\" শব্দটি কথ্য।", "collusion": "ব্যবসায়ীদের দাম বাড়াতে গোপন যোগসাজশের অভিযোগ উঠল।", "commensurate": "বেতন দক্ষতার সমানুপাতিক হওয়া উচিত।", "compelling": "সে পরিবর্তনের পক্ষে জোরালো যুক্তি দিল।", "compendium": "বইটি রান্নার সংকলন।", "complement": "ভাত ও ডাল একে অপরের পরিপূরক।", "complicity": "জালিয়াতিতে অংশ থাকার কথা সে অস্বীকার করল।", "comprehensive": "নির্দেশিকাটি সর্বাঙ্গীণ পর্যালোচনা দেয়।", "comprise": "দলটি এগারো জন খেলোয়াড় নিয়ে গঠিত হবে।", "conciliatory": "সে মীমাংসার ইঙ্গিত দিল।", "concord": "প্রতিবেশীরা সম্প্রীতিতে বাস করত।", "concurrent": "একই সময়ের দুটি অনুষ্ঠান একই হলে সংঘাতে পড়ল।", "condescend": "নতুনদের সাথে অবজ্ঞাভরে কথা বোলো না।", "conducive": "শান্ত ঘর পড়াশোনার সহায়ক।", "confluence": "শহরটি দুই নদীর মিলনস্থলে গড়ে উঠল।", "congenial": "সভাটি ছিল আন্তরিক ও সুখকর।", "congenital": "ডাক্তার জন্মগত সমস্যার পরীক্ষা করলেন।", "congregate": "প্রতি শুক্রবার মানুষ বাজারে জড়ো হয়।", "conjecture": "কারণ নিয়ে আমরা শুধু অনুমান করতে পারি।", "abate": "ঝড় কমে যাওয়ার জন্য আমরা অপেক্ষা করলাম।", "aberration": "একটি কম নম্বর তার রেকর্ডে ব্যতিক্রম ছিল।", "abstain": "দুজন সদস্য ভোট দেওয়া থেকে বিরত থাকলেন।", "acumen": "তার ব্যবসায়িক বুদ্ধি দোকানটি বাঁচাল।", "admonish": "শিক্ষককে হইচই করা ক্লাসকে সতর্ক করতে হলো।", "adversity": "দুর্দিনেও সে আশাবাদী ছিল।", "aesthetic": "বাগানটির নান্দনিক আকর্ষণ অনেক।", "affable": "অমায়িক কেরানি সবাইকে সাহায্য করলেন।", "alleviate": "এই ওষুধ ব্যথা কমাবে।", "aloof": "সে ভিড় থেকে দূরে নির্লিপ্ত হয়ে দাঁড়িয়ে রইল।", "ambiguous": "তার দ্ব্যর্থক উত্তর আমাদের বিভ্রান্ত করল।", "ameliorate": "নতুন নালা সমস্যাটির উন্নতি করবে।", "amiable": "আমাদের সদালাপী প্রতিবেশী সবসময় হাসেন।", "anomaly": "এখানে তুষারপাত হবে এক অস্বাভাবিক ঘটনা।", "antipathy": "উচ্চ শব্দের গানে তার বিরাগ আছে।", "arbitrary": "জরিমানাটি পুরোপুরি খেয়ালখুশিমতো মনে হলো।", "arduous": "চড়াইটি ছিল দীর্ঘ ও শ্রমসাধ্য।", "articulate": "তিনি একজন সুস্পষ্টভাষী বক্তা।", "ascetic": "সন্ন্যাসী কৃচ্ছ্রসাধনের জীবন কাটাতেন।", "astute": "বিচক্ষণ ক্রেতা খুঁটিনাটি যাচাই করে।", "audacious": "তারা একটি দুঃসাহসী পরিকল্পনা করল।", "austere": "ঘরটি ছিল ছোট ও অনাড়ম্বর।", "banal": "ছবিটির শেষটা ছিল গতানুগতিক।", "belligerent": "লোকটি যুদ্ধংদেহী হয়ে চিৎকার করল।", "bolster": "ভালো নম্বর তোমার আত্মবিশ্বাস জোরদার করবে।", "brevity": "শ্রোতারা তার বক্তৃতার সংক্ষিপ্ততা পছন্দ করল।", "cajole": "সে মিষ্টি কথায় বাবাকে ভ্রমণে রাজি করাতে চাইল।", "capricious": "খামখেয়ালি আবহাওয়া আমাদের বনভোজন নষ্ট করল।", "censure": "পরিষদ সদস্যটিকে নিন্দা জানাতে ভোট দিল।", "coerce": "কেউ তোমাকে সই করতে বাধ্য করতে পারে না।", "cogent": "সে একটি জোরালো যুক্তি দিল।", "complacent": "একটি জয়ে আমাদের আত্মতুষ্ট হওয়া উচিত নয়।", "concise": "একটি সংক্ষিপ্ত ও স্পষ্ট উত্তর লেখো।", "condone": "আমরা নকল করাকে মেনে নিতে পারি না।", "conspicuous": "তার লাল টুপিটি সহজে চোখে পড়ছিল।", "contempt": "সে মিথ্যাবাদীদের কথা অবজ্ঞাভরে বলল।", "conundrum": "নতুন ছাত্রদের থাকার ব্যবস্থা একটি জটিল সমস্যা।", "copious": "সে প্রচুর নোট নিল।", "corroborate": "দুজন সাক্ষী তার কথার সমর্থন দিতে পারেন।", "cursory": "ভাসাভাসা দেখায় ভুলটি ধরা পড়েনি।", "dearth": "প্রশিক্ষিত নার্সের অভাব রয়েছে।", "debilitate": "জ্বর একটি শিশুকে দুর্বল করে দিতে পারে।", "decorum": "গ্রন্থাগারে শিষ্টাচার বজায় রাখুন।", "deference": "বড়দের সম্মানে আমরা উঠে দাঁড়ালাম।", "deride": "নতুন শিক্ষার্থীকে উপহাস করা নিষ্ঠুরতা।", "desolate": "দ্বীপটি ছিল ঠান্ডা ও জনশূন্য।", "deter": "বড় জরিমানা অসতর্ক চালকদের নিবৃত্ত করে।", "didactic": "গল্পটি শিশুদের জন্য বড় বেশি উপদেশমূলক।", "discern": "কুয়াশার মধ্যে আমি একটি নৌকা ঠাহর করতে পারলাম।", "disparage": "সৎ কাজকে খাটো করে দেখো না।", "dogmatic": "সে এত গোঁড়া যে কথা শোনে না।", "dubious": "প্রস্তাবটি আমার কাছে সন্দেহজনক লাগছে।", "eclectic": "তার গানের রুচি নানা ধরনের।", "elusive": "সে রাতে ঘুম যেন ধরা দিচ্ছিল না।", "emulate": "তরুণ খেলোয়াড়রা অধিনায়কের মতো হতে চেষ্টা করে।", "enigma": "তার হঠাৎ নীরবতা একটি রহস্য।", "enumerate": "আমি কারণগুলো একে একে বলি।", "equivocal": "মন্ত্রী একটি দ্বিমুখী উত্তর দিলেন।", "erudite": "পণ্ডিত অধ্যাপক অনেক সূত্র উল্লেখ করলেন।", "esoteric": "আলোচনাটি ছিল অল্প লোকের বোধগম্য বিষয়ে।", "exemplary": "তার আচরণ ছিল অনুকরণীয়।", "exonerate": "নতুন প্রমাণ তাকে দোষমুক্ত করতে পারে।", "expedite": "অনলাইন ফর্ম প্রক্রিয়াটি দ্রুত করবে।", "fastidious": "সে পরিষ্কার কাপড় নিয়ে খুঁতখুঁতে।", "feasible": "পরিকল্পনাটি কি এক মাসে করা সম্ভব?", "fervent": "তিনি নারী শিক্ষার একজন ঐকান্তিক সমর্থক।", "flagrant": "এটি ছিল নিয়মের প্রকাশ্য লঙ্ঘন।", "fortuitous": "আমাদের দেখা হওয়াটা ছিল পুরোপুরি আকস্মিক।", "futile": "তার সাথে তর্ক করা বৃথা।", "garrulous": "বকবকে নাপিত থামলেনই না।", "hackneyed": "রচনায় বহু ব্যবহৃত বাক্যাংশ এড়িয়ে চলো।", "hamper": "ভারী বৃষ্টি উদ্ধারকাজে বাধা দিতে পারে।", "haughty": "তার উদ্ধত সুর আমাদের আহত করল।", "hypocrisy": "নিজে ঠকিয়ে সততার উপদেশ দেওয়া ভণ্ডামি।", "impartial": "রেফারিকে অবশ্যই নিরপেক্ষ হতে হবে।", "impede": "খারাপ রাস্তা ব্যবসা ব্যাহত করে।", "implicit": "তার কথায় একটি অন্তর্নিহিত সতর্কবাণী ছিল।", "indifferent": "ফলাফল নিয়ে তাকে উদাসীন মনে হলো।", "indigenous": "পাট একটি গুরুত্বপূর্ণ দেশীয় ফসল।", "inept": "অদক্ষ মিস্ত্রি অবস্থা আরও খারাপ করল।", "inevitable": "পরিবর্তন অনিবার্য।", "innate": "ছবি আঁকায় তার সহজাত প্রতিভা আছে।", "innocuous": "এটি ছিল একটি নিরীহ রসিকতা।", "intrepid": "নির্ভীক ডুবুরি আরও গভীরে গেল।", "jeopardize": "নম্বরের জন্য স্বাস্থ্য বিপন্ন কোরো না।", "judicious": "সময়ের সুবিবেচনাপূর্ণ ব্যবহার করো।", "lament": "কৃষকরা ফসল হারানোয় আক্ষেপ করেন।", "lethargic": "গরমে আমরা অবসন্ন হয়ে পড়লাম।", "lucid": "তিনি একটি প্রাঞ্জল ব্যাখ্যা দিলেন।", "meticulous": "সে অতি যত্নে হিসাব রাখে।", "mundane": "একঘেয়ে কাজে সে ক্লান্ত ছিল।", "nonchalant": "পরীক্ষার আগে সে নিরুদ্বিগ্ন ছিল।", "novice": "একজন নবিশও এই পদ রাঁধতে পারে।", "ominous": "আমরা দেয়ালে একটি অশুভ ফাটলের শব্দ শুনলাম।", "opaque": "জানালাটি অস্বচ্ছ কাচের তৈরি।", "ostentatious": "সে একটি লোকদেখানো সোনার চেইন পরেছিল।", "paucity": "তথ্যের স্বল্পতা গবেষণাটিকে দুর্বল করে।", "placate": "বোনকে শান্ত করতে সে মিষ্টি কিনল।", "pragmatic": "আমাদের একটি বাস্তবসম্মত সমাধান দরকার।", "prudent": "কিছু টাকা জমানো বিচক্ষণতার কাজ।", "deceive": "ভুয়া অফার অনেক ক্রেতাকে ঠকায়।", "credible": "এই খবরের জন্য বিশ্বাসযোগ্য সূত্র দরকার।", "incredulous": "দাম শুনে তাকে অবিশ্বাসী দেখাল।", "veracity": "বিচারক গল্পটির সত্যতা নিয়ে প্রশ্ন তুললেন।", "fabricate": "সে একটি অজুহাত বানাতে চেষ্টা করল।", "elated": "পরীক্ষায় পাস করে সে উল্লসিত হলো।", "apathy": "ভোটারদের উদাসীনতা নেতাদের চিন্তায় ফেলল।", "empathy": "ভালো নার্স সহমর্মিতা দেখান।", "anxious": "ইন্টারভিউয়ের আগে সে উদ্বিগ্ন ছিল।", "serene": "ভোরে গ্রামের পুকুরটি প্রশান্ত দেখাচ্ছিল।", "chronic": "শহরে দীর্ঘদিনের যানজট সমস্যা আছে।", "contemporary": "জাদুঘরে সমসাময়িক শিল্প দেখানো হয়।", "precede": "ঝড়ের আগে প্রায়ই কালো মেঘ দেখা যায়।", "perennial": "বন্যা এখানকার প্রতি বছরের সমস্যা।", "imminent": "কালো আকাশ বলছিল বৃষ্টি আসন্ন।", "generous": "আমার উদার খালা সবকিছু ভাগ করে নেন।", "avarice": "অর্থলোভে সে বন্ধু হারাল।", "bestow": "কলেজ তাকে একটি পদক দেবে।", "hoard": "যে ব্যবসায়ীরা চাল মজুত করে তারা দাম বাড়ায়।", "lavish": "তারা জাঁকজমকপূর্ণ বিয়ের ভোজ দিল।", "benevolent": "দয়ালু দোকানদার বন্যার্তদের খাবার দিলেন।", "malevolent": "সে প্রতিদ্বন্দ্বীর দিকে বিদ্বেষভরা হাসি দিল।", "benign": "ডাক্তার বললেন, চাকাটি ক্ষতিকর নয়।", "malicious": "কেউ তার নামে বিদ্বেষপূর্ণ গুজব ছড়াল।", "benefactor": "এক অজানা দাতা তার পড়ার খরচ দিলেন।", "loquacious": "আমার বাচাল চাচা পুরো সিনেমা জুড়ে কথা বললেন।", "taciturn": "স্বল্পভাষী চালক শুধু মাথা নাড়লেন।", "eloquent": "তার সুন্দর বাগ্মী ভাষণ শ্রোতাদের নাড়া দিল।", "verbose": "শব্দবহুল প্রতিবেদনটি এক পাতাতেই আঁটত।", "candid": "তোমার অকপট মতামত দাও।", "diligent": "পরিশ্রমী ছাত্র প্রতিদিন রিভিশন করে।", "frugal": "মিতব্যয়ী অভ্যাস তাকে জমি কিনতে সাহায্য করেছে।", "arrogant": "অহংকারী খেলোয়াড়টি পরামর্শ নিতে রাজি হলো না।", "gregarious": "সে মিশুক, তাই সব ক্লাবে যোগ দেয়।", "obstinate": "একগুঁয়ে বাচ্চাটি খেতেই চাইল না।", "mitigate": "গাছ গ্রীষ্মের গরম কমাতে সাহায্য করে।", "exacerbate": "চুলকালে র‍্যাশ আরও খারাপ হবে।", "ephemeral": "ইন্টারনেটের খ্যাতি প্রায়ই ক্ষণস্থায়ী।", "augment": "আয় বাড়াতে সে রাতে টিউশনি করে।", "obsolete": "টাইপরাইটার প্রায় অচল হয়ে গেছে।", "abstemious": "আমার মিতাহারী দাদা কখনো দ্বিতীয়বার প্লেট নেন না।", "accrete": "বহু বছরে নদীর মোহনায় পলি জমে বাড়বে।", "amass": "তিনি ব্যবসা থেকে বিপুল সম্পদ জড়ো করতে পেরেছিলেন।", "ambulatory": "অস্ত্রোপচারের দুদিন পর রোগী হাঁটতে পারছিলেন।", "amity": "দুই গ্রাম কয়েক দশক ধরে সৌহার্দ্যে বাস করছে।", "animated": "তারা ক্রিকেট নিয়ে প্রাণবন্ত আলোচনা করল।", "antiseptic": "জীবাণুনাশক দ্রবণ দিয়ে ক্ষতটি পরিষ্কার করো।", "arid": "এমন শুষ্ক জমিতে খুব কম ফসল হয়।", "authentic": "জাদুঘর নিশ্চিত করল যে চিঠিটি আসল।", "authoritarian": "তার কর্তৃত্ববাদী বস কোনো প্রশ্ন করতে দিতেন না।", "baleful": "প্রহরী আমাদের দিকে হিংস্র দৃষ্টিতে তাকাল।", "beneficent": "একজন পরোপকারী দাতা স্কুলটি বানিয়ে দিলেন।", "bereave": "বন্যা অনেক পরিবারকে স্বজনহারা করতে পারে।", "bias": "একজন ভালো বিচারককে পক্ষপাতমুক্ত হতে হবে।", "brawn": "এই কাজে পেশিশক্তির চেয়ে বুদ্ধি বেশি দরকার।", "brook": "শিক্ষক কোনো দেরি সহ্য করবেন না।", "chronology": "প্রতিবেদনটিতে যুদ্ধের ঘটনাক্রম দেওয়া আছে।", "coda": "গানটি একটি শান্ত সমাপনী অংশ দিয়ে শেষ হয়।", "compliant": "নতুন কর্মীটি শান্ত ও অনুগত ছিল।", "conjoin": "দুটি খাল গ্রামের কাছে এসে মিলিত হয়।", "contrite": "মায়ের সাথে চেঁচামেচির পর তাকে অনুতপ্ত দেখাচ্ছিল।", "contumacious": "অবাধ্য সাক্ষী উত্তর দিতে অস্বীকার করল।", "correlate": "পড়ার সময় প্রায়ই ফলাফলের সাথে সম্পর্কযুক্ত থাকে।", "deplete": "অতিরিক্ত মাছ ধরা নদীকে মাছশূন্য করে দেবে।", "desecrate": "কারো উপাসনালয় অপবিত্র করা উচিত নয়।", "disavow": "নেতা তার আগের মন্তব্য অস্বীকার করার চেষ্টা করলেন।", "discomfit": "হঠাৎ প্রশ্নটি তাকে অপ্রস্তুত করল বলে মনে হলো।", "discourse": "বইটি স্বাস্থ্য নিয়ে জনআলোচনাকে সমৃদ্ধ করেছে।", "disseminate": "বন্যার সতর্কবার্তা ছড়াতে আমরা রেডিও ব্যবহার করি।", "dissonant": "বেসুরো সুরগুলো আমার কানে লাগছিল।", "divergent": "টাকা নিয়ে দুই ভাইয়ের মত ভিন্নমুখী।", "divert": "পুলিশকে বাজার ঘুরিয়ে যান চলাচল সরাতে হলো।", "doggerel": "তিনি নিজের কবিতাকে নিছক বাজে ছড়া বলেন।", "drone": "বক্তা এক ঘণ্টা ধরে একঘেয়ে বকে গেলেন।", "economical": "সাইকেল যাতায়াতের একটি সাশ্রয়ী উপায়।", "effluvium": "বন্ধ নর্দমা থেকে দুর্গন্ধযুক্ত বাষ্প উঠছিল।", "enhance": "ভালো আলো ঘরটির সৌন্দর্য বাড়াবে।", "enthrall": "জাদুকর যেকোনো শিশুকে মুগ্ধ করে রাখতে পারেন।", "erratic": "এখানকার বাস সার্ভিস অনিয়মিত।", "exigent": "ডাক্তার একটি জরুরি রোগী দেখতে চলে গেলেন।", "exorbitance": "ভাড়াটেরা ভাড়ার মাত্রাতিরিক্ততা নিয়ে অভিযোগ করল।", "exposition": "তিনি তত্ত্বটির স্পষ্ট ব্যাখ্যা দিলেন।", "exuberant": "উচ্ছ্বসিত ভক্তরা রাস্তা ভরে ফেলল।", "facilitate": "নতুন সেতু বাণিজ্য সহজ করবে।", "fanatic": "আমার কাজিন ফুটবলের অন্ধভক্ত।", "fickle": "জনমত বড় অস্থির হতে পারে।", "flag": "দুপুরের পর আমাদের উদ্যম কমতে শুরু করল।", "flaunt": "সে তার নতুন ফোন জাহির করতে পছন্দ করে।", "flippant": "তার হালকা উত্তরে পরীক্ষক বিরক্ত হলেন।", "forbear": "আমি না হেসে থাকতে পারলাম না।", "foster": "ক্লাবগুলো ছাত্রদের মধ্যে বন্ধুত্ব গড়ে তোলে।", "frivolous": "তুচ্ছ তর্কে সময় নষ্ট করো না।", "fulsome": "তার বাড়াবাড়ি প্রশংসা মেকি শোনাচ্ছিল।", "gainsay": "তার সততা কেউ অস্বীকার করতে পারে না।", "garner": "ছবিটি অনেক প্রশংসা কুড়াতে পেরেছিল।", "genial": "আমাদের হাসিখুশি গৃহকর্তা চা দিলেন।", "gerrymander": "দলটি সুবিধামতো নির্বাচনী এলাকা সাজানোর চেষ্টা করল।", "goad": "বন্ধুরা তাকে মারামারিতে উসকানোর চেষ্টা করল।", "gullible": "সরল ক্রেতারা ভুয়া অফারটি বিশ্বাস করল।", "hedonistic": "তিনি তার ভোগবাদী জীবন ছেড়ে দিলেন।", "heed": "দয়া করে ডাক্তারের পরামর্শ মেনে চলুন।", "hindrance": "পাহাড়ে হাঁটার সময় ভারী ব্যাগ একটি বাধা।", "homeostasis": "ঘাম দেহের অভ্যন্তরীণ ভারসাম্য রাখতে সাহায্য করে।", "hone": "দক্ষতা শাণিত করতে সে রোজ অনুশীলন করে।", "idiom": "\"Break the ice\" একটি প্রচলিত বাগধারা।", "impromptu": "তিনি প্রস্তুতি ছাড়াই বক্তব্য দিলেন।", "improvident": "এক অদূরদর্শী কৃষক সব বীজ বিক্রি করে দিল।", "impudent": "বেয়াদব ছেলেটি বড়কে ব্যঙ্গ করল।", "inadvertent": "এটি ছিল একটি অনিচ্ছাকৃত ভুল।", "inchoate": "পরিকল্পনাটি এখনো অপরিণত।", "incursion": "সৈন্যরা সীমান্তে একটি অনুপ্রবেশ রুখে দিল।", "ineluctable": "বার্ধক্য এক অনিবার্য সত্য।", "innumerable": "আকাশে অগণিত তারা আছে।", "insolvent": "প্রতিষ্ঠানটি গত বছর দেউলিয়া হয়ে যায়।", "intransigent": "দুই পক্ষই আপসহীন রইল।", "jeopardy": "ধর্মঘট অনেক চাকরিকে ঝুঁকিতে ফেলল।", "kinship": "অন্য কবিদের সাথে সে এক আত্মিক বন্ধন অনুভব করল।", "laconic": "তার সংক্ষিপ্ত উত্তর ছিল শুধু \"ঠিক আছে\"।", "lax": "গেটে নিরাপত্তা ঢিলেঢালা ছিল।", "levee": "বাঁধটি গ্রামটিকে নদী থেকে রক্ষা করল।", "ligneous": "পাটের ভেতরে কাষ্ঠল অংশ থাকে।", "mandatory": "হেলমেট পরা বাধ্যতামূলক।", "manifest": "তার মুখে আনন্দ স্পষ্ট ছিল।", "marred": "বৃষ্টি পুরো অনুষ্ঠানটি মাটি করল।", "maverick": "বিজ্ঞানীদের মধ্যে তিনি এক স্বাধীনচেতা মানুষ।", "meander": "সমভূমিতে নদীগুলো এঁকেবেঁকে চলে।", "merger": "একীভূতকরণে একটি বড় ব্যাংক তৈরি হলো।", "motility": "পরীক্ষাটি কোষের চলনক্ষমতা মাপে।", "neophyte": "আমি প্রোগ্রামিংয়ে একজন নবিশ।", "nullify": "একটি ভুল তোমার সব চেষ্টা বৃথা করতে পারে।", "oscillate": "কাঁটাটি দুলতে শুরু করল।", "ossify": "বয়সের সাথে পুরোনো অভ্যাস অনড় হয়ে যেতে পারে।", "panegyric": "কবি রাজার স্তুতি লিখলেন।", "paradox": "তাড়াহুড়ায় দেরি হয়, এটি এক আপাত-বিরোধী সত্য।", "parallel": "লেখক দুই যুদ্ধের মধ্যে সাদৃশ্য টানেন।", "parsimony": "তার কৃপণতায় ঘরটি ঠান্ডাই থাকত।", "partisan": "তিনি তার দলের একনিষ্ঠ সমর্থক।", "pathology": "সে রোগবিদ্যার ল্যাবে কাজ করে।", "pedagogue": "বুড়ো কড়া শিক্ষক মুখস্থের ওপর জোর দিতেন।", "peripheral": "খরচ এখানে কেবল গৌণ বিষয়।", "piquant": "আচারটির ঝাঁঝালো স্বাদ আছে।", "placid": "সকালে হ্রদটি শান্ত ছিল।", "plumb": "বিজ্ঞানীরা সমুদ্রের গভীরতা মাপার চেষ্টা করেন।", "predecessor": "নতুন ম্যানেজার তার পূর্বসূরির প্রশংসা করলেন।", "pretentious": "তার ভানপূর্ণ কথায় কেউ মুগ্ধ হলো না।", "probity": "কর্মকর্তাটি তার সততার জন্য পরিচিত।", "problematic": "ফলাফলগুলো সমস্যাজনক।", "propinquity": "কাছাকাছি থাকায় প্রতিবেশীরা বন্ধু হয়ে গেল।", "pundit": "প্রত্যেক বিশেষজ্ঞ ড্রয়ের পূর্বাভাস দিলেন।", "pungent": "সরিষার তেলের ঝাঁজালো গন্ধ আছে।", "rampart": "প্রহরীরা দুর্গপ্রাচীর ধরে হাঁটছিল।", "reciprocal": "বন্ধুত্বে পারস্পরিক সম্মান দরকার।", "rejuvenate": "অল্প ঘুম তোমাকে চাঙা করে তুলতে পারে।", "remorse": "কটু কথার জন্য তার অনুশোচনা হলো।", "reprobate": "দুশ্চরিত্র লোকটি নিজের বন্ধুদেরই ঠকাত।", "repugnant": "প্রাণীর প্রতি নিষ্ঠুরতা ঘৃণ্য।", "rescind": "বোর্ড আদেশটি রদ করতে পারে।", "retract": "পত্রিকাটিকে খবরটি প্রত্যাহার করতে হলো।", "ribald": "তার অশ্লীল রসিকতায় অতিথিরা বিরক্ত হলেন।", "rivet": "শেষ ওভার প্রত্যেক দর্শককে আটকে রাখবে।", "sage": "আমাদের শিক্ষক প্রাজ্ঞ পরামর্শ দিলেন।", "salubrious": "তারা একটি স্বাস্থ্যকর পাহাড়ি শহরে চলে গেল।", "sanction": "পরিষদ বাজেটটি অনুমোদন করবে।", "satiric": "সে একটি ব্যঙ্গাত্মক কার্টুন আঁকল।", "saturnine": "তার গোমড়া মুখে হাসি দেখা যেত না।", "savor": "বসে তোমার চা তারিয়ে উপভোগ করো।", "sinuous": "একটি আঁকাবাঁকা রাস্তা পাহাড়ে উঠে গেছে।", "skeptical": "আমি ওই দাবি নিয়ে সন্দিহান।", "spendthrift": "অপব্যয়ী লোকটি এক মাসে সব সঞ্চয় উড়িয়ে দিল।", "squalid": "শ্রমিকরা নোংরা ঘরে থাকত।", "stanza": "প্রথম স্তবকটি জোরে পড়ো।", "sterile": "আলোচনাটি দীর্ঘ হলেও নিষ্ফলা ছিল।", "sullen": "সে কোণে মুখভার করে বসে রইল।", "taut": "দড়িটা টানটান রাখো।", "tedious": "হাতে তথ্য নকল করা ক্লান্তিকর।", "temperament": "তার স্বভাব শান্ত।", "timbre": "বাঁশির স্বরের গুণ কোমল।", "torpor": "গরমে আমরা জড়তায় আচ্ছন্ন হলাম।", "tractable": "কম্পিউটার দিয়ে সমস্যাটি সামলানো সহজ হলো।", "transitory": "ব্যথাটি ছিল ক্ষণস্থায়ী।", "truculent": "ঝগড়াটে ক্রেতাটি সবার ওপর চেঁচাল।", "unprecedented": "শহরটি অভূতপূর্ব বৃষ্টি দেখল।", "untoward": "ভ্রমণে অনভিপ্রেত কিছু ঘটেনি।", "vacuous": "বক্তৃতাটি ফাঁপা প্রতিশ্রুতিতে ভরা ছিল।", "virtuoso": "বেহালার ওস্তাদ আমাদের বিস্মিত করলেন।", "viscous": "মধু পানির চেয়ে বেশি সান্দ্র।", "voluminous": "সে একটি বিশাল ব্যাগ বহন করছিল।", "welter": "আমি খুঁটিনাটির জটলায় হারিয়ে গেলাম।"};
+const GAP=[0,1,3,7,14,30],KEY='shobdoghor';
+let S={p:{},own:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.p&&s.own)S=s}catch(e){}
+const isDark=()=>S.theme?S.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(window.onSave)onSave()};
+const base=Object.entries(UNITS).flatMap(([u,t])=>t.split('\n').map(l=>{const [w,pr,bn,en,ex,m]=l.split('|');return{u,w,pr,bn,en,ex,m}}));
+const all=()=>base.concat(S.own.map(o=>({...o,u:'My words'})));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+const PAGES={home:'Today',learn:'Learn',cards:'Flashcards',quiz:'Quiz',match:'Match',roots:'Word roots',weak:'Weak words',add:'Add & backup'};
+let page='home',unit=Object.keys(UNITS)[0],queue=[],q=null,score=[0,0],pts=0,left=15;
+let M=null,ac=null;
+function tone(ok){if(S.mute)return;try{ac=ac||new AudioContext();(ok?[660,880]:[220,170]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.16)})}catch(e){}}
+function party(){for(let i=0;i<60;i++){const e=document.createElement('i');e.className='bit';e.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 60%);animation-delay:${Math.random()*.4}s`;document.body.append(e);setTimeout(()=>e.remove(),2200)}}
+const streak=()=>S.last>=day()-1?S.streak||0:0;
+function earn(n){if(S.last!==day()){S.streak=streak()+1;S.last=day()}const before=Math.floor((S.xp||0)/100);S.xp=(S.xp||0)+n;if(Math.floor(S.xp/100)>before)party();save()}
+function newMatch(){const w=mix(inUnit());M={left:mix(w),right:mix(w),done:[],sel:null,miss:null,tries:0}}
+function mark(w,ok){tone(ok);earn(ok?10:2);const o=S.p[w]||{b:0};o.b=ok?Math.min(o.b+1,5):1;o.due=day()+(ok?GAP[o.b]:0);o.weak=!ok;o.t=Date.now();S.p[w]=o;save()}
+function say(w,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=rate||1;speechSynthesis.speak(u)}catch(e){}}
+const detail=x=>`<div><b>${esc(x.bn)}</b></div><div>${esc(x.en)}</div>${x.ex?`<p><i>${esc(x.ex)}</i><br><span class="mut">${esc(BX[x.w]||'')}</span><br><button data-say="${esc(x.ex)}">🔊 Hear in a sentence</button> <button data-say="${esc(x.ex)}" data-rate-say="0.6">🐢 Slow</button></p>`:''}<div class="mut">💡 ${esc(x.m)}</div>`;
+const head=x=>`<span class="word">${esc(x.w)}</span> <button data-say="${esc(x.w)}" aria-label="Hear pronunciation">🔊</button><div class="mut">${esc(x.pr)}</div>`;
+const units=()=>`<select id="unit">${[...new Set(all().map(x=>x.u))].map(u=>`<option ${u===unit?'selected':''}>${esc(u)}</option>`).join('')}</select>`;
+const inUnit=()=>all().filter(x=>x.u===unit);
+function go(p){page=p;if(p==='match')newMatch();if(p==='cards')queue=inUnit().filter(x=>!S.p[x.w]||S.p[x.w].due<=day());if(p==='quiz'){score=[0,0];pts=0;todo=mix(inUnit());misses=[];newQ()}render()}
+function answer(i){q.pick=i;const ok=i>=0&&q.opts[i].w===q.x.w;score[0]+=ok;score[1]++;if(ok)pts+=10+left;if(ok&&score[0]%5===0)party();if(pts>(S.best||0))S.best=pts;if(!ok)misses.push({x:q.x,chose:i<0?'Time up':q.opts[i][q.key]});mark(q.x.w,ok);render();const cur=q;if(ok)setTimeout(()=>{if(page==='quiz'&&q===cur){newQ();render()}},900)}
+setInterval(()=>{if(page!=='quiz'||q.done||q.pick!==null||document.hidden)return;left--;if(left<=0)answer(-1);else $('time').textContent=left},1000);
+let todo=[],misses=[];
+function newQ(){left=15;if(!todo.length){q={done:true};if(score[1]&&!misses.length)party();return}const x=todo.shift(),re=new RegExp(x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+const blank=Math.random()<.5&&re.test(x.ex);
+q={x,text:blank?x.ex.replace(re,'_____'):`What does "${x.w}" mean?`,key:blank?'w':'en',pick:null};
+q.opts=mix([x,...mix(all().filter(y=>y.w!==x.w&&y.en!==x.en)).slice(0,3)])}
+const ICONS=['🌱','💬','🧠','🔄','🔍','❤️','⏳','🎁','⭐'];
+function tiles(q){q=q.trim().toLowerCase();const W=all(),us=[...new Set(W.map(x=>x.u))].map((u,i)=>({u,i}));let l=q?us.filter(o=>o.u.toLowerCase().includes(q)||W.some(x=>x.u===o.u&&x.w.toLowerCase().includes(q))):us;const more=false;return l.map(o=>{const ws=W.filter(x=>x.u===o.u),n=ws.filter(x=>S.p[x.w]).length;return`<button data-unit="${esc(o.u)}"><span>${ICONS[o.i%ICONS.length]}</span><b>${esc(o.u)}</b><br><small class="mut">${n}/${ws.length} started</small></button>`}).join('')+(more?`<p class="mut">Showing 12 of ${us.length} units. Search to find the rest.</p>`:'')||'<p class="mut">No match.</p>'}
+function paint(){if(S.theme)document.documentElement.dataset.mode=S.theme;$('theme').textContent=isDark()?'☀️ Light':'🌙 Dark';
+$('need').hidden=!!user;$('auth').textContent=user?'Sign out':'Sign in with Google';$('sync').textContent=[user?user.email||user.displayName:'',syncMsg].filter(Boolean).join(' · ')}
+function render(){paint();app.dataset.page=page;document.querySelector('footer').hidden=page!=='home';
+$('nav').innerHTML=Object.entries(PAGES).map(([k,v])=>`<button data-go="${k}" class="${k===page?'on':''}">${v}</button>`).join('');
+let h='';
+if(page==='home'){const W=all(),done=W.filter(x=>(S.p[x.w]||{}).b>=4).length,due=W.filter(x=>S.p[x.w]&&S.p[x.w].due<=day()).length,xp=S.xp||0,icons=['🌱','💬','🧠','🔄','🔍','❤️','⏳','🎁','⭐'];
+h=`<div class="card hero"><h2>Level ${Math.floor(xp/100)+1} word explorer</h2><progress max="100" value="${xp%100}" aria-label="XP to next level"></progress><div>${100-xp%100} XP to the next level</div>
+<div class="stats"><div><b>🔥 ${streak()}</b>day streak</div><div><b>⚡ ${xp}</b>XP</div><div><b>🏆 ${done}/${W.length}</b>mastered</div></div><div>${due} words due for review</div></div>
+<h2>Pick a unit</h2><input id="uq" placeholder="Search a word or unit, e.g. abate or Unit 20" aria-label="Search units"><div class="tiles" id="tiles">${tiles('')}</div>
+<button id="mute">${S.mute?'🔇 Sound off':'🔊 Sound on'}</button>`}
+if(page==='learn')h=units()+inUnit().map(x=>`<div class="card">${head(x)}${detail(x)}<input data-mine="${esc(x.w)}" value="${esc((S.mine||{})[x.w])}" placeholder="Write your own sentence with this word" aria-label="Your sentence with ${esc(x.w)}"></div>`).join('')+`<button class="main" data-go="cards">Now test yourself</button>`;
+if(page==='cards'){const x=queue[0];h=units()+(x?`<p class="mut">${queue.length} left · tap the card to flip</p><div class="scene"><div class="flipper" id="fc"><div class="card face">${head(x)}<p style="font-size:60px">💭</p><p class="mut">Can you recall it?</p></div><div class="card face back" id="back" inert><div class="word">${esc(x.w)}</div>${detail(x)}</div></div></div>
+<button class="main" id="flip">Flip card</button><div class="row" id="rate" hidden><button data-rate="0">✗ I missed it</button><button class="main" data-rate="1">✓ I knew it</button></div><p class="mut">After flipping: swipe right if you knew it, left if not.</p>`:`<div class="card">🎉 No more cards due in this unit today.<br><button class="main" data-go="match">Play the matching game</button></div>`)}
+if(page==='match'){const over=M.done.length===M.left.length,btn=(x,side)=>`<button class="${M.done.includes(x.w)?'gone':M.sel===side+x.w?'sel':M.miss===side+x.w?'wrong':''}" data-m="${side}" data-w="${esc(x.w)}">${esc(side==='L'?x.w:x.bn)}</button>`;
+h=units()+`<p class="mut">Match each word with its Bangla meaning. Wrong tries: ${M.tries}</p><div class="match">${M.left.map((x,i)=>btn(x,'L')+btn(M.right[i],'R')).join('')}</div>`+(over?`<div class="card"><h2>🎉 All matched!</h2><button class="main" data-go="match">Play again</button></div>`:'')}
+if(page==='quiz'&&q.done){h=units()+`<div class="card"><h2>Quiz finished</h2><p class="word">${score[0]} / ${score[1]}</p><p class="mut">Points ${pts} · Best ${S.best||0}</p><button class="main" data-go="quiz">Play again</button></div><div class="shahada"><div class="ar" lang="ar" dir="rtl">لَا إِلٰهَ إِلَّا ٱللّٰهُ مُحَمَّدٌ رَسُولُ ٱللّٰهِ</div><p>"There is no deity worthy of worship except Allah, and Muhammad is the Messenger of Allah"</p></div>`+(misses.length?`<h2>Your mistakes (${misses.length})</h2>`+misses.map(m=>`<div class="card">${head(m.x)}<p class="mut">Your answer: ${esc(m.chose)}</p>${detail(m.x)}</div>`).join(''):`<div class="card">🎉 No mistakes. Well done!</div>`)}
+if(page==='quiz'&&!q.done){h=units()+`<p class="mut">Question ${score[1]+(q.pick===null?1:0)} of ${score[1]+todo.length+(q.pick===null?1:0)} · Correct ${score[0]} / ${score[1]} · Points ${pts} · Best ${S.best||0}${q.pick===null?` · ⏱ <b id="time">${left}</b> s`:''}</p><div class="card"><h2>${esc(q.text)}</h2>${q.opts.map((o,i)=>`<button class="opt ${q.pick===null?'':o.w===q.x.w?'right':i===q.pick?'wrong':''}" data-pick="${i}">${esc(o[q.key])}</button>`).join('')}</div>`;
+if(q.pick!==null)h+=`<div class="card" role="status"><b>${q.pick<0?'⏱ Time up':q.opts[q.pick].w===q.x.w?'✅ Correct':'❌ Wrong'}</b>: ${esc(q.x.w)} = ${esc(q.x.en)} · ${esc(q.x.bn)}${q.pick<0||q.opts[q.pick].w!==q.x.w?'<br><button class="main" id="next">Next</button>':''}</div>`}
+if(page==='roots'){const R=[['bene','good',['benevolent','benefactor']],['mal','bad',['malevolent','malicious']],['loqu','speak',['loquacious','eloquent']],['cred','believe',['credible','incredulous']],['path','feeling',['apathy','empathy']],['chron / tempor','time',['chronic','contemporary']]];
+h=`<p class="mut">Learn one root and unlock several words.</p>`+R.map(([r,m,ws])=>`<div class="card"><span class="word">${r}</span> = ${m}${ws.map(w=>{const x=base.find(y=>y.w===w);return`<p><b>${w}</b> <button data-say="${w}" aria-label="Hear ${w}">🔊</button><br>${esc(x.en)} · ${esc(x.bn)}</p>`}).join('')}</div>`).join('')}
+if(page==='weak'){const w=all().filter(x=>(S.p[x.w]||{}).weak);h=w.length?w.map(x=>`<div class="card">${head(x)}${detail(x)}<button data-ok="${esc(x.w)}">I know it now</button></div>`).join(''):`<div class="card">No weak words yet. Words you miss will appear here.</div>`}
+if(page==='add')h=`<form class="card" id="form"><h2>Add your own word</h2><input name="w" placeholder="English word" required><input name="pr" placeholder="Pronunciation"><input name="bn" placeholder="Bangla meaning" required><input name="en" placeholder="Simple English meaning" required><input name="ex" placeholder="Your example sentence"><input name="m" placeholder="Memory tip"><button class="main">Add word</button><div id="msg"></div></form>
+<div class="card"><h2>Backup</h2><textarea id="data" rows="4" placeholder="Paste backup text here"></textarea><div class="row"><button id="copy">Copy backup</button><button id="load">Restore</button></div><div id="bmsg"></div></div>`;
+if(app.dataset.page!==page){app.style.animation='none';app.offsetWidth;app.style.animation='';app.dataset.page=page}app.innerHTML=h}
+function flip(){const t=$('fc').classList.toggle('turned');$('back').inert=!t;$('rate').hidden=false;$('flip').textContent='Flip card'}
+function rate(ok){const x=queue.shift();mark(x.w,ok);if(!ok)queue.push(x);else if(!queue.length)party();render()}
+function pickMatch(side,w){M.miss=null;if(!M.sel||M.sel[0]===side)M.sel=side+w;else if(M.sel.slice(1)===w){M.done.push(w);M.sel=null;tone(true);earn(5);if(M.done.length===M.left.length)party()}else{M.miss=side+w;M.sel=null;M.tries++;tone(false)}render()}
+let x0=null;
+app.addEventListener('pointerdown',e=>{x0=e.target.closest('.scene')&&!e.target.closest('button')?e.clientX:null});
+app.addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)<10)flip();else if(Math.abs(dx)>70&&!$('rate').hidden)rate(dx>0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.go){go(d.go);scrollTo(0,0)}
+else if(d.say)say(d.say,+d.rateSay);
+else if(d.unit){unit=d.unit;go('learn');scrollTo(0,0)}
+else if(b.id==='theme'){S.theme=isDark()?'light':'dark';save();paint()}
+else if(b.id==='mute'){S.mute=!S.mute;save();render()}
+else if(d.m){pickMatch(d.m,d.w)}
+else if(b.id==='flip'){flip()}
+else if(d.rate){rate(d.rate==='1')}
+else if(d.pick&&q.pick===null)answer(+d.pick);
+else if(b.id==='next'){newQ();render()}
+else if(d.ok){S.p[d.ok].weak=false;save();render()}
+else if(b.id==='copy'){const t=JSON.stringify(S);$('data').value=t;const no=()=>{$('data').select();$('bmsg').textContent='Select the text and copy it yourself.'};try{navigator.clipboard.writeText(t).then(()=>$('bmsg').textContent='Copied.',no)}catch(e){no()}}
+else if(b.id==='load'){try{const s=JSON.parse($('data').value);if(!s.p||!Array.isArray(s.own))throw 0;S=s;save();$('bmsg').textContent='Restored.'}catch(e){$('bmsg').textContent='That backup text is not valid.'}}});
+app.addEventListener('input',e=>{if(e.target.id==='uq'){$('tiles').innerHTML=tiles(e.target.value);return}const w=e.target.dataset.mine;if(w){S.mine=S.mine||{};S.mine[w]=e.target.value;save()}});
+app.addEventListener('change',e=>{if(e.target.id==='unit'){unit=e.target.value;go(page)}});
+app.addEventListener('submit',e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));o.w=o.w.trim();o.u='My words';
+if(!o.w||all().some(x=>x.w.toLowerCase()===o.w.toLowerCase())){$('msg').textContent='The word is empty or already added.';return}
+S.own.push(o);save();e.target.reset();$('msg').textContent='Added.'});
+// ---- Google login + cloud progress (Firebase) ----
+// Firebase web config (public identifiers; access is protected by the Firestore rules)
+const FIREBASE_CONFIG={apiKey:'AIzaSyDXZoHCjWxNps6ZVDAe7ZnelW_v_dB43rc',authDomain:'shobdoghor.firebaseapp.com',projectId:'shobdoghor',appId:'1:589540181528:web:6a679fa7b02d093efb656d'};
+let fb=null,user=null,syncMsg='',timer=null,synced=false;
+const note=m=>{syncMsg=m;paint()};
+function merge(a,b){ // a = this device, b = cloud
+const p={...b.p};for(const [w,o] of Object.entries(a.p||{}))if(!p[w]||(o.t||0)>=(p[w].t||0))p[w]=o;
+const own=[...a.own];for(const o of b.own||[])if(!own.some(x=>x.w.toLowerCase()===o.w.toLowerCase()))own.push(o);
+const s={...b,...a,p,own,mine:{...b.mine,...a.mine},xp:Math.max(a.xp||0,b.xp||0),best:Math.max(a.best||0,b.best||0)};
+if((b.last||0)>(a.last||0)){s.last=b.last;s.streak=b.streak}else if(b.last===a.last)s.streak=Math.max(a.streak||0,b.streak||0);
+return s}
+async function sync(){const u=user;if(!u)return;try{
+const ref=fb.doc(fb.db,'users',u.uid);
+const out=await fb.runTransaction(fb.db,async t=>{const d=await t.get(ref),c=d.exists()?JSON.parse(d.data().data):{p:{},own:[]};
+// another account used this device before: do not mix the two
+const s=S.uid&&S.uid!==u.uid?c:merge(S,c);s.uid=u.uid;t.set(ref,{data:JSON.stringify(s),updated:Date.now()});return s});
+if(user!==u)return;const first=!synced;synced=true;
+// keep anything answered while the request was running
+S=S.uid&&S.uid!==u.uid?out:merge(S,out);S.uid=u.uid;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+syncMsg='Progress saved to cloud.';first&&page==='home'?render():paint();
+}catch(e){note('Cloud save failed ('+(e.code||e.message)+'). Progress is still on this device.')}}
+window.onSave=()=>{if(!user)return;clearTimeout(timer);timer=setTimeout(sync,2000)};
+async function initCloud(){if(!FIREBASE_CONFIG)return;try{
+const v='https://www.gstatic.com/firebasejs/13.4.0/firebase-';
+const [A,B,C]=await Promise.all(['app','auth','firestore'].map(n=>import(v+n+'.js')));
+const app_=A.initializeApp(FIREBASE_CONFIG);
+fb={...B,...C,auth:B.getAuth(app_),db:C.getFirestore(app_)};
+fb.onAuthStateChanged(fb.auth,u=>{user=u;synced=false;syncMsg=u?'Syncing…':'';paint();if(u)sync()});
+}catch(e){note('Could not reach Google. Check your internet and reload.')}}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-auth]'))return;
+if(!FIREBASE_CONFIG)return note('Login is not set up yet: add your Firebase config in the file.');
+if(!fb)return note('Still connecting, try again in a moment.');
+if(user)return fb.signOut(fb.auth);
+fb.signInWithPopup(fb.auth,new fb.GoogleAuthProvider()).catch(x=>note('Sign-in failed: '+(x.code||x.message)))});
+initCloud();
+render();
+</script>
+</body>
+</html>
